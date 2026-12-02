@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- SEGURANÇA: só permite conexões com o Supabase da TORR e com as CDNs usadas.
      Impede que um script injetado envie dados para outro servidor. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://mdcbrvyatrvnfsqvpqgg.supabase.co https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://mdcbrvyatrvnfsqvpqgg.supabase.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <!-- SEGURANÇA: impede que o sistema seja aberto dentro de outro site (clickjacking) -->
@@ -134,6 +134,180 @@ body.menu-oculto .main { padding-top:60px; }
 .page.active { display:block; }
 .page-title { font-size:20px; font-weight:700; margin-bottom:4px; color:#1f2937; }
 .page-sub { font-size:13px; color:var(--text2); margin-bottom:28px; }
+/* ══ Análise de Extrato Financeiro ══ */
+#page-analise-extrato { --ae-banco:#9a3412; --ae-banco-bg:#fff1e6; --ae-sis:#475569; --ae-sis-bg:#F1F5F9; --ae-ok:#15803D; --ae-ok-bg:#ECFDF3; --ae-err:#B42318; --ae-err-bg:#FEF3F2; --ae-warn:#B54708; --ae-warn-bg:#FFFAEB; --ae-line:#e7e5e4; --ae-mut:#667085; }
+#page-analise-extrato .ae-card { background:#fff; border:1px solid var(--ae-line); border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+#page-analise-extrato .ae-passo { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#344054; text-transform:uppercase; letter-spacing:.6px; margin-bottom:12px; }
+#page-analise-extrato .ae-passo span { width:20px; height:20px; border-radius:50%; background:#ea580c; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:0; }
+#page-analise-extrato .ae-passo em { font-style:normal; font-weight:500; text-transform:none; letter-spacing:0; color:var(--ae-mut); margin-left:4px; }
+#page-analise-extrato .ae-campo label { display:block; font-size:11.5px; font-weight:600; color:#475467; margin-bottom:5px; }
+#page-analise-extrato .ae-campo select, #page-analise-extrato .ae-campo input[type=date] { height:36px; padding:6px 10px; font-size:13px; background:#fff; border:1px solid #D0D5DD; border-radius:8px; }
+#page-analise-extrato .ae-campo small { display:block; font-size:11px; color:var(--ae-mut); margin-top:4px; line-height:1.35; }
+/* 1. fonte */
+#page-analise-extrato .ae-fonte { display:grid; grid-template-columns:260px minmax(0,1fr); gap:16px; align-items:stretch; }
+#page-analise-extrato .ae-drop { height:100%; min-height:74px; border:1.5px dashed #98A2B3; border-radius:10px; background:#F9FAFB; display:flex; align-items:center; justify-content:center; gap:12px; cursor:pointer; padding:10px 16px; text-align:left; transition:.15s; }
+#page-analise-extrato .ae-drop:hover, #page-analise-extrato .ae-drop.over { border-color:#ea580c; background:#fff7ed; }
+#page-analise-extrato .ae-drop .ic { font-size:26px; }
+#page-analise-extrato .ae-drop b { display:block; font-size:13.5px; color:#101828; }
+#page-analise-extrato .ae-drop small { font-size:12px; color:var(--ae-mut); }
+#page-analise-extrato .ae-arq { display:flex; align-items:center; gap:14px; border:1px solid var(--ae-line); border-radius:10px; padding:10px 14px; background:#FCFCFD; min-height:74px; }
+#page-analise-extrato .ae-arq .ic { width:40px; height:40px; border-radius:8px; background:#FEE4E2; color:#B42318; font-weight:800; font-size:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+#page-analise-extrato .ae-arq .ic.ofx { background:#fff1e6; color:#9a3412; }
+#page-analise-extrato .ae-arq .info { flex:1; min-width:0; }
+#page-analise-extrato .ae-arq .info b { display:block; font-size:13.5px; color:#101828; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#page-analise-extrato .ae-arq .info span { font-size:12px; color:var(--ae-mut); }
+#page-analise-extrato .ae-arq .acoes { display:flex; gap:6px; flex-shrink:0; }
+#page-analise-extrato .ae-btn { border:1px solid #D0D5DD; background:#fff; color:#344054; border-radius:8px; padding:6px 12px; font:600 12px inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+#page-analise-extrato .ae-btn:hover { background:#F9FAFB; border-color:#98A2B3; }
+#page-analise-extrato .ae-btn.perigo { color:var(--ae-err); }
+#page-analise-extrato .ae-selo { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:20px; margin-top:4px; }
+#page-analise-extrato .ae-selo.ok { background:var(--ae-ok-bg); color:var(--ae-ok); }
+#page-analise-extrato .ae-selo.err { background:var(--ae-err-bg); color:var(--ae-err); }
+#page-analise-extrato .ae-msg-erro { border:1px solid #FECDCA; background:var(--ae-err-bg); color:var(--ae-err); border-radius:10px; padding:10px 14px; font-size:12.5px; margin-top:8px; }
+/* 2. filtros */
+#page-analise-extrato .ae-filtros { display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; }
+#page-analise-extrato .ae-seg { display:inline-flex; border:1px solid #D0D5DD; border-radius:8px; overflow:hidden; background:#fff; }
+#page-analise-extrato .ae-seg button { border:none; background:transparent; padding:0 14px; height:34px; font:600 12.5px inherit; font-family:inherit; color:#344054; cursor:pointer; border-right:1px solid #D0D5DD; white-space:nowrap; }
+#page-analise-extrato .ae-seg button:last-child { border-right:none; }
+#page-analise-extrato .ae-seg button:hover { background:#F9FAFB; }
+#page-analise-extrato .ae-seg button.ativo { background:#ea580c; color:#fff; }
+#page-analise-extrato .ae-mais { margin-left:auto; border:none; background:none; color:#ea580c; font:600 12.5px inherit; font-family:inherit; cursor:pointer; padding:8px 4px; }
+#page-analise-extrato .ae-mais:hover { text-decoration:underline; }
+#page-analise-extrato .ae-avancado { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:14px 18px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--ae-line); }
+/* 3. resultado */
+#page-analise-extrato .ae-veredito { display:flex; gap:14px; align-items:center; border-radius:10px; padding:14px 16px; margin-bottom:14px; border:1px solid; }
+#page-analise-extrato .ae-veredito .ic { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; flex-shrink:0; color:#fff; }
+#page-analise-extrato .ae-veredito h3 { margin:0 0 3px; font-size:16.5px; color:#101828; }
+#page-analise-extrato .ae-veredito p { margin:0; font-size:12.5px; color:#475467; line-height:1.5; }
+#page-analise-extrato .ae-veredito.ok { background:var(--ae-ok-bg); border-color:#ABEFC6; } #page-analise-extrato .ae-veredito.ok .ic { background:#17B26A; }
+#page-analise-extrato .ae-veredito.atencao { background:var(--ae-warn-bg); border-color:#FEDF89; } #page-analise-extrato .ae-veredito.atencao .ic { background:#F79009; }
+#page-analise-extrato .ae-veredito.alerta { background:var(--ae-err-bg); border-color:#FECDCA; } #page-analise-extrato .ae-veredito.alerta .ic { background:#F04438; }
+#page-analise-extrato .ae-res-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start; }
+#page-analise-extrato table.ae-cmp { width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--ae-line); border-radius:10px; overflow:hidden; font-variant-numeric:tabular-nums; }
+#page-analise-extrato table.ae-cmp th { position:static; background:#F9FAFB; color:#475467; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; padding:9px 14px; text-align:right; border-bottom:1px solid var(--ae-line); }
+#page-analise-extrato table.ae-cmp th:first-child { text-align:left; }
+#page-analise-extrato table.ae-cmp th.bc { color:var(--ae-banco); }
+#page-analise-extrato table.ae-cmp td { padding:10px 14px; font-size:13px; text-align:right; border-bottom:1px solid #F2F4F7; color:#101828; white-space:nowrap; }
+#page-analise-extrato table.ae-cmp td:first-child { text-align:left; font-weight:600; color:#344054; white-space:normal; }
+#page-analise-extrato table.ae-cmp td small { display:block; font-size:10.5px; color:var(--ae-mut); font-weight:500; }
+#page-analise-extrato table.ae-cmp tr.tot td { background:#F9FAFB; font-weight:700; border-bottom:none; }
+#page-analise-extrato table.ae-cmp tr.saldo td { border-top:1px solid var(--ae-line); background:#FCFCFD; }
+#page-analise-extrato .ae-dif { font-weight:700; }
+#page-analise-extrato .ae-dif small { font-weight:500 !important; }
+#page-analise-extrato .ae-dif.ok { color:var(--ae-ok); } #page-analise-extrato .ae-dif.err { color:var(--ae-err); }
+#page-analise-extrato .ae-ind { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+#page-analise-extrato .ae-tile { border:1px solid var(--ae-line); border-radius:10px; padding:11px 13px; background:#fff; }
+#page-analise-extrato .ae-tile .t { font-size:11px; font-weight:600; color:#475467; }
+#page-analise-extrato .ae-tile .v { font-size:20px; font-weight:700; color:#101828; margin-top:2px; font-variant-numeric:tabular-nums; }
+#page-analise-extrato .ae-tile .v small { font-size:12px; font-weight:500; color:var(--ae-mut); }
+#page-analise-extrato .ae-tile .s { font-size:11.5px; color:var(--ae-mut); margin-top:2px; font-variant-numeric:tabular-nums; }
+#page-analise-extrato .ae-tile .barra { height:6px; background:#F2F4F7; border-radius:4px; margin-top:7px; overflow:hidden; }
+#page-analise-extrato .ae-tile .barra i { display:block; height:100%; border-radius:4px; background:#17B26A; }
+#page-analise-extrato .ae-tile.clic { cursor:pointer; transition:.15s; }
+#page-analise-extrato .ae-tile.clic:hover { box-shadow:0 4px 12px rgba(16,24,40,.08); transform:translateY(-1px); }
+#page-analise-extrato .ae-tile.banco { border-left:4px solid #F79009; } #page-analise-extrato .ae-tile.sis { border-left:4px solid #7A5AF8; }
+#page-analise-extrato .ae-tile .ver { font-size:11px; color:#ea580c; font-weight:600; margin-top:4px; }
+#page-analise-extrato .ae-notas { margin-top:12px; display:flex; flex-direction:column; gap:4px; }
+#page-analise-extrato .ae-notas div { font-size:12px; color:var(--ae-mut); line-height:1.45; }
+#page-analise-extrato .ae-notas b { color:#344054; }
+/* 4. detalhamento */
+#page-analise-extrato .ae-abas { display:flex; gap:2px; border-bottom:1px solid var(--ae-line); margin-bottom:12px; }
+#page-analise-extrato .ae-aba { border:none; background:none; padding:9px 14px; font:600 13px inherit; font-family:inherit; color:var(--ae-mut); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+#page-analise-extrato .ae-aba:hover { color:#101828; }
+#page-analise-extrato .ae-aba.ativa { color:#ea580c; border-bottom-color:#ea580c; }
+#page-analise-extrato .ae-aba .n { display:inline-block; min-width:20px; padding:0 6px; margin-left:6px; border-radius:10px; background:#F2F4F7; color:#344054; font-size:11px; line-height:18px; }
+#page-analise-extrato .ae-aba .n.err { background:#FEE4E2; color:var(--ae-err); }
+#page-analise-extrato .ae-toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+#page-analise-extrato .ae-toolbar .dica { font-size:12px; color:var(--ae-mut); margin-right:auto; }
+#page-analise-extrato .ae-toolbar select, #page-analise-extrato .ae-toolbar input[type=text] { width:auto; height:32px; padding:4px 10px; font-size:12.5px; background:#fff; border:1px solid #D0D5DD; border-radius:8px; }
+#page-analise-extrato .ae-toolbar input[type=text] { width:240px; }
+#page-analise-extrato .ae-chk { display:inline-flex; align-items:center; gap:6px; margin:0; font-size:12.5px; font-weight:600; color:#344054; cursor:pointer; }
+#page-analise-extrato .ae-chk input { width:auto; margin:0; }
+#page-analise-extrato table.ae-t { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+#page-analise-extrato table.ae-t th { position:static; background:#F9FAFB; color:#475467; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; padding:8px 10px; border-bottom:1px solid var(--ae-line); white-space:nowrap; text-align:left; }
+#page-analise-extrato table.ae-t th.r, #page-analise-extrato table.ae-t td.r { text-align:right; }
+#page-analise-extrato table.ae-t th.c, #page-analise-extrato table.ae-t td.c { text-align:center; }
+#page-analise-extrato table.ae-t thead tr.grp th { background:#fff; border-bottom:none; padding-bottom:2px; text-align:center; font-size:10.5px; }
+#page-analise-extrato table.ae-t thead tr.grp th.bc span { display:block; border-bottom:2px solid #ea580c; color:var(--ae-banco); padding-bottom:3px; }
+#page-analise-extrato table.ae-t thead tr.grp th.sis span { display:block; border-bottom:2px solid #98A2B3; color:var(--ae-sis); padding-bottom:3px; }
+#page-analise-extrato table.ae-t td { padding:9px 10px; border-bottom:1px solid #F2F4F7; color:#101828; vertical-align:middle; }
+#page-analise-extrato table.ae-t td.bc { background:#fffcfa; }
+#page-analise-extrato table.ae-t tbody tr:hover td { background:#fafaf9; }
+#page-analise-extrato table.ae-t tfoot td { background:#F9FAFB; font-weight:700; border-top:1px solid var(--ae-line); border-bottom:none; }
+#page-analise-extrato table.ae-t td.desc b { font-weight:600; color:#101828; display:block; }
+#page-analise-extrato table.ae-t td.desc small { color:var(--ae-mut); font-size:11px; }
+#page-analise-extrato table.ae-t td.mut, #page-analise-extrato .mut { color:#98A2B3; }
+#page-analise-extrato .ent { color:var(--ae-ok); font-weight:600; } #page-analise-extrato .sai { color:var(--ae-err); font-weight:600; }
+#page-analise-extrato tr.ae-dia { cursor:pointer; }
+#page-analise-extrato tr.ae-dia td:first-child { font-weight:600; white-space:nowrap; }
+#page-analise-extrato tr.ae-dia .seta { display:inline-block; width:14px; color:#98A2B3; font-size:10px; }
+#page-analise-extrato tr.ae-dia.aberto td { background:#fff7ed !important; }
+#page-analise-extrato .ae-pill { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+#page-analise-extrato .ae-pill.ok { background:var(--ae-ok-bg); color:var(--ae-ok); }
+#page-analise-extrato .ae-pill.err { background:var(--ae-err-bg); color:var(--ae-err); }
+#page-analise-extrato .ae-pill.banco { background:#FFFAEB; color:#B54708; }
+#page-analise-extrato .ae-pill.sis { background:#F4F3FF; color:#5925DC; }
+#page-analise-extrato .ae-pill.data { background:#EFF8FF; color:#175CD3; }
+#page-analise-extrato .ae-pill.soma { background:#F0F9FF; color:#026AA2; }
+#page-analise-extrato .ae-pill.neutro { background:#F2F4F7; color:#475467; }
+#page-analise-extrato .ae-orig { display:inline-block; min-width:52px; text-align:center; font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; }
+#page-analise-extrato .ae-orig.E { background:var(--ae-banco-bg); color:var(--ae-banco); } #page-analise-extrato .ae-orig.S { background:var(--ae-sis-bg); color:var(--ae-sis); }
+#page-analise-extrato .ae-sub-pend { font-size:11px; color:var(--ae-mut); margin-top:3px; }
+#page-analise-extrato tr.ae-det > td { background:#F8FAFC !important; padding:12px 14px 16px 26px; border-bottom:1px solid var(--ae-line); cursor:default; }
+#page-analise-extrato .ae-bloco { background:#fff; border:1px solid var(--ae-line); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+#page-analise-extrato .ae-bloco > h5, #page-analise-extrato .ae-bloco > summary { margin:0; padding:9px 12px; font-size:12px; font-weight:700; color:#344054; background:#FCFCFD; border-bottom:1px solid #F2F4F7; display:flex; gap:8px; align-items:center; }
+#page-analise-extrato .ae-bloco > summary { cursor:pointer; list-style:none; border-bottom:none; }
+#page-analise-extrato .ae-bloco[open] > summary { border-bottom:1px solid #F2F4F7; }
+#page-analise-extrato .ae-bloco > summary::before { content:'▸'; color:#98A2B3; font-size:10px; }
+#page-analise-extrato .ae-bloco[open] > summary::before { content:'▾'; }
+#page-analise-extrato .ae-bloco h5 small, #page-analise-extrato .ae-bloco summary small { font-weight:500; color:var(--ae-mut); }
+#page-analise-extrato .ae-bloco table.ae-t td { padding:7px 10px; }
+#page-analise-extrato .ae-vazio-mini { padding:10px 12px; font-size:12px; color:var(--ae-mut); }
+#page-analise-extrato .ae-pista { font-size:11.5px; color:#B54708; max-width:340px; }
+#page-analise-extrato .ae-corr { font-size:11.5px; color:#475467; max-width:340px; }
+#page-analise-extrato .ae-secao { margin-bottom:18px; }
+#page-analise-extrato .ae-secao-cab { display:flex; align-items:flex-start; gap:12px; padding:10px 12px; border-radius:10px 10px 0 0; border:1px solid var(--ae-line); border-bottom:none; }
+#page-analise-extrato .ae-secao-cab.banco { background:#FFFAEB; } #page-analise-extrato .ae-secao-cab.sis { background:#F4F3FF; }
+#page-analise-extrato .ae-secao-cab h4 { margin:0; font-size:13.5px; color:#101828; }
+#page-analise-extrato .ae-secao-cab p { margin:2px 0 0; font-size:12px; color:#475467; }
+#page-analise-extrato .ae-secao-cab .tot { margin-left:auto; text-align:right; font-size:12px; color:#475467; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#page-analise-extrato .ae-secao-cab .tot b { display:block; font-size:15px; color:#101828; }
+#page-analise-extrato .ae-secao .ae-tabwrap { border:1px solid var(--ae-line); border-radius:0 0 10px 10px; overflow:auto; }
+#page-analise-extrato .ae-vazio { padding:28px; text-align:center; color:var(--ae-mut); font-size:13px; }
+#page-analise-extrato .ae-legenda { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--ae-line); font-size:11.5px; color:var(--ae-mut); align-items:center; }
+@media (max-width:1100px) { #page-analise-extrato .ae-res-grid { grid-template-columns:1fr; } #page-analise-extrato .ae-fonte { grid-template-columns:1fr; } }
+#page-analise-extrato .ae-dif small { display:block; font-size:10.5px; color:var(--ae-mut); font-weight:500; }
+#page-analise-extrato .ae-scroll { overflow-x:auto; }
+#page-analise-extrato table.ae-cmp th { white-space:nowrap; }
+#page-analise-extrato table.ae-t td.desc { min-width:240px; }
+/* lado a lado */
+#page-analise-extrato .ae-seg-sm button { height:30px; padding:0 11px; font-size:12px; }
+#page-analise-extrato table.ae-lado td { vertical-align:top; padding:8px 10px; }
+#page-analise-extrato table.ae-lado td.dt { white-space:nowrap; width:92px; }
+#page-analise-extrato table.ae-lado { table-layout:fixed; min-width:1050px; }
+#page-analise-extrato table.ae-lado td.r { white-space:nowrap; }
+#page-analise-extrato table.ae-lado .ae-ln { line-height:20px; height:20px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#page-analise-extrato table.ae-lado td.ae-meio { width:28px; padding-left:4px; padding-right:4px; font-size:14px; }
+#page-analise-extrato table.ae-lado td.ae-meio .v { color:#17B26A; font-weight:700; } #page-analise-extrato table.ae-lado td.ae-meio .x { color:#F04438; font-weight:700; }
+#page-analise-extrato table.ae-lado td.ae-vaz { color:#98A2B3; font-style:italic; font-size:12px; background:repeating-linear-gradient(135deg,#FAFAFA 0 8px,#F4F5F7 8px 16px); }
+#page-analise-extrato table.ae-lado tr.ae-nao td.sit { background:#FFFBFA; }
+#page-analise-extrato table.ae-lado tr.ae-div td.sit { background:#FFFCF5; }
+#page-analise-extrato table.ae-lado td.ae-cand { background:#FFFAEB; color:#93370D; }
+#page-analise-extrato table.ae-lado td.ae-cand .ent, #page-analise-extrato table.ae-lado td.ae-cand .sai { color:#B54708; }
+#page-analise-extrato table.ae-lado td.ae-meio .w { color:#F79009; font-weight:800; }
+#page-analise-extrato table.ae-lado tr.ae-gdata td { background:#f5f4f2 !important; font-weight:700; color:#101828; padding:8px 10px; border-top:1px solid #e7e5e4; }
+#page-analise-extrato table.ae-lado tr.ae-gdata .ds { color:#667085; font-weight:500; margin-left:4px; }
+#page-analise-extrato table.ae-lado tr.ae-gdata .res { float:right; font-weight:500; color:#475467; font-size:12px; }
+#page-analise-extrato table.ae-lado tr.ae-gdata .res .err { color:#B42318; } #page-analise-extrato table.ae-lado tr.ae-gdata .res .ok { color:#067647; }
+#page-analise-extrato .ae-dtdif { color:#B54708; font-weight:600; border-bottom:1px dashed #F79009; cursor:help; }
+#page-analise-extrato .ae-mot { font-size:11.5px; line-height:1.45; margin-top:4px; color:#475467; }
+#page-analise-extrato .ae-mot b { color:#101828; }
+#page-analise-extrato .ae-mot.achou { color:#B54708; } #page-analise-extrato .ae-mot.achou b { color:#93370D; }
+#page-analise-extrato .ae-mot.nome { color:#6941C6; } #page-analise-extrato .ae-mot.nome b { color:#53389E; }
+#page-analise-extrato .ae-mot.nada, #page-analise-extrato .ae-mot.data { color:#667085; }
+#page-analise-extrato .ae-selo.neutro { background:#f5f4f2; color:#57534e; }
+#page-analise-extrato .ae-conf { color:#dc2626; font-weight:800; cursor:help; }
+#page-analise-extrato .ae-arq .info .ae-selo { margin-right:4px; }
 
 /* ── CARDS / TABLES ── */
 .card { background:#fff; border:1px solid var(--border); border-radius:var(--radius2); padding:24px; margin-bottom:20px; box-shadow:0 1px 4px rgba(26,62,122,0.06); }
@@ -2057,7 +2231,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
         <span>Contas a Pagar</span>
         <span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-pagar" style="max-height:600px">
+      <div class="nav-group-items" id="grp-pagar" style="max-height:660px">
         <div class="nav-sub-item" onclick="showPage('bancos')" id="nav-bancos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           Bancos / Caixas
@@ -2065,6 +2239,10 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
         <div class="nav-sub-item" onclick="showPage('transferencias')" id="nav-transferencias">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
           Transferência entre Contas
+        </div>
+        <div class="nav-sub-item" onclick="showPage('analise-extrato')" id="nav-analise-extrato">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>
+          Análise de Extrato
         </div>
         <div class="nav-sub-item" onclick="showPage('fornecedores')" id="nav-fornecedores">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -2713,6 +2891,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
           <button class="btn-pdf" onclick="abrirPdfDia('lancreceber')" style="background:#0f766e">📅 PDF por Dia</button>
           <button class="btn btn-secondary" onclick="abrirClassificarSemCategoria()">📌 Vendas sem categoria → Receita Bruta</button>
           <button class="btn btn-secondary" onclick="abrirModalCategoriaMassa('lancreceber')">🏷️ Categoria em Massa</button>
+          <button class="btn btn-secondary" onclick="nfeRecEscolherArquivo()" title="Importa o XML da NF-e de venda e preenche o lançamento a receber">🧾 Importar XML NF-e</button>
           <button class="btn btn-secondary" onclick="abrirModalImport('receber')">📥 Importar Extrato</button>
           <button class="btn-novo" id="btn-novo-lr" onclick="abrirModalLancReceber()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo
@@ -3472,6 +3651,78 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
     </div>
 
     <!-- ══ CONTROLE DE CHEQUES (carteira) ══ -->
+    <!-- ══ ANÁLISE DE EXTRATO FINANCEIRO (tela de estudo — não altera dados) ══ -->
+    <div class="page" id="page-analise-extrato">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Análise de Extrato Financeiro</div>
+          <div class="page-sub" style="margin-bottom:0">Confronto entre o extrato do banco e os lançamentos do sistema · tela de estudo, nenhum dado é alterado</div>
+        </div>
+        <div class="acoes-topo">
+          <button class="btn-pdf" id="ae-btn-excel" style="display:none" onclick="aeExportarExcel()" title="Planilha com o resumo dia a dia e todos os lançamentos">📊 Exportar Excel</button>
+        </div>
+      </div>
+
+      <!-- 1. Extrato e conta -->
+      <section class="ae-card">
+        <div class="ae-passo"><span>1</span>Extrato e conta</div>
+        <div class="ae-fonte">
+          <div class="ae-campo ae-campo-conta"><label>Conta no sistema</label><select id="ae-banco" onchange="aeTrocarBanco()"></select></div>
+          <div class="ae-arquivo" id="ae-arquivo-box"></div>
+        </div>
+        <input type="file" id="ae-arquivo" accept=".pdf,.ofx,.OFX,application/pdf" onchange="aeImportar(this.files[0]); this.value=''" hidden />
+      </section>
+
+      <div id="ae-corpo" style="display:none">
+        <!-- 2. O que analisar -->
+        <section class="ae-card">
+          <div class="ae-passo"><span>2</span>O que analisar</div>
+          <div class="ae-filtros">
+            <div class="ae-campo"><label>Período</label>
+              <div class="ae-seg" data-op="abr">
+                <button data-v="todo" onclick="aeSetOp('abr','todo')">Todo o extrato</button><button data-v="dia" onclick="aeSetOp('abr','dia')">Um dia</button><button data-v="periodo" onclick="aeSetOp('abr','periodo')">Período</button>
+              </div></div>
+            <div class="ae-campo ae-f-dia"><label>Dia</label><input type="date" id="ae-dia" onchange="aeRender()" /></div>
+            <div class="ae-campo ae-f-per"><label>De</label><input type="date" id="ae-de" onchange="aeRender()" /></div>
+            <div class="ae-campo ae-f-per"><label>Até</label><input type="date" id="ae-ate" onchange="aeRender()" /></div>
+            <div class="ae-campo"><label>Data do lançamento no sistema</label>
+              <div class="ae-seg" data-op="por">
+                <button data-v="venc" onclick="aeSetOp('por','venc')">Vencimento</button><button data-v="pgto" onclick="aeSetOp('por','pgto')">Pagamento / Recebimento</button>
+              </div></div>
+            <button class="ae-mais" id="ae-btn-mais" onclick="aeAlternarOpcoes()">⚙ Mais opções</button>
+          </div>
+          <div class="ae-avancado" id="ae-avancado" style="display:none">
+            <div class="ae-campo"><label>Situação no sistema</label>
+              <select data-op="sit" onchange="aeSetOp('sit',this.value)"><option value="real">Só pagos e recebidos</option><option value="todos">Incluir em aberto</option></select>
+              <small>Em aberto só entram comparando por vencimento.</small></div>
+            <div class="ae-campo"><label>Lançamentos sem conta</label>
+              <select data-op="semb" onchange="aeSetOp('semb',this.value)"><option value="">Não considerar</option><option value="1">Considerar</option></select>
+              <small>Pagos/recebidos sem banco informado.</small></div>
+            <div class="ae-campo"><label>Aplicações e resgates</label>
+              <select data-op="rdc" onchange="aeSetOp('rdc',this.value)"><option value="">Deixar fora</option><option value="1">Incluir na comparação</option></select>
+              <small>Ex.: resgate de CDB, aplicação automática — dinheiro que vai e volta da aplicação.</small></div>
+            <div class="ae-campo"><label>Tolerância de data</label>
+              <select data-op="tol" onchange="aeSetOp('tol',this.value)"><option value="0">Mesmo dia</option><option value="1">Até 1 dia</option><option value="3">Até 3 dias</option><option value="5">Até 5 dias</option><option value="10">Até 10 dias</option><option value="31">Até 31 dias</option></select>
+              <small>Quanto o pagamento pode se afastar do vencimento.</small></div>
+            <div class="ae-campo"><label>Créditos agrupados</label>
+              <select data-op="grp" onchange="aeSetOp('grp',this.value)"><option value="1">Procurar somas</option><option value="">Não procurar</option></select>
+              <small>Ex.: um crédito de cobrança = vários boletos do dia.</small></div>
+          </div>
+        </section>
+
+        <!-- 3. Resultado -->
+        <section class="ae-card" id="ae-resultado"></section>
+
+        <!-- 4. Detalhamento -->
+        <section class="ae-card">
+          <div class="ae-passo"><span>4</span>Detalhamento</div>
+          <div class="ae-abas" id="ae-abas"></div>
+          <div class="ae-toolbar" id="ae-toolbar"></div>
+          <div id="ae-conteudo"></div>
+        </section>
+      </div>
+    </div>
+
     <div class="page" id="page-cheques">
       <div class="page-header">
         <div><div class="page-title">Controle de Cheques</div><div class="page-sub" style="margin-bottom:0">Cheques de terceiros em carteira — entram ao receber uma venda com cheque e saem quando são depositados ou usados num pagamento</div></div>
@@ -4095,9 +4346,12 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
     <div class="el-head">
       <div class="el-head-ico" style="background:#dcfce7;color:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
       <div><div class="modal-title">Novo Lançamento — Recebimento</div><div class="el-head-sub">Venda ou receita a receber do cliente</div></div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="nfeRecEscolherArquivo()" style="margin-left:auto;margin-right:8px" title="Preencher a partir do XML da NF-e de venda (ou arraste o arquivo .xml para esta janela)">🧾 Importar XML NF-e</button>
       <button type="button" class="el-x" onclick="fecharModalLancReceber()" title="Fechar">✕</button>
     </div>
+    <input type="file" id="nfe-xml-file-rec" accept=".xml,text/xml,application/xml" multiple style="display:none" onchange="nfeRecLerArquivos(this.files)" />
     <div class="el-body">
+      <div id="lr-nfe-info" style="display:none;margin-bottom:16px;padding:10px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #16a34a;border-radius:8px;font-size:12.5px;color:#14532d;line-height:1.5"></div>
       <div class="form-group" style="display:none"><label>Empresa *</label><select id="lr-empresa" class="sel-empresa"><option value="">Selecione...</option></select></div>
 
       <div class="el-sec">
@@ -5594,6 +5848,7 @@ const PAGES_CONFIG = [
   { id:'dashboard',         label:'Dashboard',           grupo:'geral'   },
   { id:'bancos',            label:'Bancos / Caixas',     grupo:'pagar'   },
   { id:'transferencias',    label:'Transferência entre Contas', grupo:'pagar' },
+  { id:'analise-extrato',   label:'Análise de Extrato Financeiro', grupo:'pagar' },
   { id:'fluxo-futuro',      label:'Fluxo de Caixa Futuro',grupo:'pagar'  },
   { id:'fluxo-diario',      label:'Fluxo de Caixa Diário',grupo:'pagar'  },
   { id:'fornecedores',      label:'Despesas/Fornecedor',  grupo:'pagar'   },
@@ -6253,7 +6508,7 @@ function showPage(p) {
   // Verificar permissão (exceto admin e páginas de administração)
   if (p !== 'usuarios' && p !== 'empresas' && p !== 'aprovacoes' && currentUser && currentUser.role !== 'admin') {
     const allowed = currentUser.pages || [];
-    if (!allowed.includes(p) && !(p === 'cobranca' && allowed.includes('areceber'))) { alert('Acesso não permitido para seu perfil.'); return; }
+    if (!allowed.includes(p) && !(p === 'cobranca' && allowed.includes('areceber')) && !(p === 'analise-extrato' && allowed.includes('bancos'))) { alert('Acesso não permitido para seu perfil.'); return; }
   }
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.nav-item, .nav-sub-item').forEach(el => el.classList.remove('active'));
@@ -6269,6 +6524,7 @@ function showPage(p) {
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
+  if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
   if (p === 'fluxo-diario')   renderFluxoDiario();
   if (p === 'fornecedores')   renderFornecedores();
@@ -6318,6 +6574,7 @@ function renderPaginaAtual() {
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
+  if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
   if (p === 'fluxo-diario')   renderFluxoDiario();
   if (p === 'fornecedores')   renderFornecedores();
@@ -6536,7 +6793,7 @@ function abrirModalLancReceber() {
   lrResumo('lr');
   openModal('modal-novo-lr');
 }
-function fecharModalLancReceber() { clearLancReceber(); closeModal('modal-novo-lr'); }
+function fecharModalLancReceber() { clearLancReceber(); closeModal('modal-novo-lr'); _nfeRecAoCancelar(); }
 // ── Lançamento a Receber (novo / editar): botões de status e resumo ──
 function lrSetRec(px, v, inicial) {
   const sel = document.getElementById(px + '-recebido'); if (!sel) return;
@@ -7922,6 +8179,7 @@ function nfeParseXml(texto) {
   }
   const ide = um(inf, 'ide'), emit = um(inf, 'emit'), dest = um(inf, 'dest');
   const enderEmit = um(emit, 'enderEmit');
+  const enderDest = um(dest, 'enderDest');
   const tot = um(inf, 'ICMSTot');
   const prot = um(doc, 'infProt');
 
@@ -7960,7 +8218,14 @@ function nfeParseXml(texto) {
         filho(enderEmit, 'CEP') ? 'CEP ' + filho(enderEmit, 'CEP') : ''].filter(Boolean).join(' - ') : '',
       email: filho(emit, 'email')
     },
-    dest: { doc: filho(dest, 'CNPJ') || filho(dest, 'CPF'), nome: filho(dest, 'xNome') },
+    dest: {
+      doc: filho(dest, 'CNPJ') || filho(dest, 'CPF') || filho(dest, 'idEstrangeiro'),
+      nome: filho(dest, 'xNome'), ie: filho(dest, 'IE'), email: filho(dest, 'email'),
+      fone: filho(enderDest, 'fone'),
+      endereco: enderDest ? [filho(enderDest, 'xLgr') + (filho(enderDest, 'nro') ? ', ' + filho(enderDest, 'nro') : ''),
+        filho(enderDest, 'xBairro'), filho(enderDest, 'xMun') + (filho(enderDest, 'UF') ? '/' + filho(enderDest, 'UF') : ''),
+        filho(enderDest, 'CEP') ? 'CEP ' + filho(enderDest, 'CEP') : ''].filter(Boolean).join(' - ') : ''
+    },
     itens, dups, pags,
     fatLiq: fat ? _nfeNum(filho(fat, 'vLiq')) : 0,
     total: {
@@ -8073,11 +8338,11 @@ function _nfeSetSelect(id, valor) {
   return true;
 }
 
-function _nfeMontarObs(nfe) {
+function _nfeMontarObs(nfe, venda) {
   const L = [];
   L.push(`NF-e ${nfe.numero}${nfe.serie ? ' série ' + nfe.serie : ''} — emissão ${_nfeDataBR(nfe.emissao)} — ${nfe.natOp}`);
   L.push(`Chave: ${nfe.chave}`);
-  L.push(`Emitente: ${nfe.emit.nome} — ${_nfeFmtDoc(nfe.emit.doc)}`);
+  L.push(venda ? `Cliente: ${nfe.dest.nome} — ${_nfeFmtDoc(nfe.dest.doc)}` : `Emitente: ${nfe.emit.nome} — ${_nfeFmtDoc(nfe.emit.doc)}`);
   if (nfe.itens.length) {
     L.push('Itens:');
     const max = 15;
@@ -8243,6 +8508,260 @@ function _nfeAoCancelar() {
       modal.style.outline = '';
       const fs = e.dataTransfer && e.dataTransfer.files;
       if (fs && fs.length && [...fs].some(f => /\.xml$/i.test(f.name))) { e.preventDefault(); nfeLerArquivos(fs); }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+})();
+
+
+// ══════════════════════════════════════════════════════════════════
+// IMPORTAR XML DA NF-e DE VENDA → LANÇAMENTO DE CONTAS A RECEBER
+// Mesma leitura do XML de compra (nfeParseXml), mas do lado da venda:
+// o cliente é o DESTINATÁRIO (localizado pelo CNPJ/CPF ou cadastrado),
+// as duplicatas viram as parcelas a receber e o produto de venda é
+// procurado pelo código (SKU) ou nome. Nada é gravado em lançamentos
+// até clicar em "Salvar Lançamento". Aceita vários arquivos (fila) e
+// arrastar o .xml para dentro do modal.
+// ══════════════════════════════════════════════════════════════════
+var _nfeRecFila = [];
+var _nfeRecAtual = null;
+
+function nfeRecEscolherArquivo() {
+  const inp = document.getElementById('nfe-xml-file-rec');
+  if (!inp) return;
+  inp.value = '';
+  inp.click();
+}
+
+async function nfeRecLerArquivos(files) {
+  const lista = Array.from(files || []).filter(f => /\.xml$/i.test(f.name) || /xml/.test(f.type));
+  if (!lista.length) { if (files && files.length) alert('Selecione arquivo(s) .xml de NF-e.'); return; }
+  const lidas = [], erros = [];
+  for (const f of lista) {
+    try { const nfe = nfeParseXml(await _nfeLerTexto(f)); nfe.arquivo = f.name; lidas.push(nfe); }
+    catch (e) { erros.push(`• ${f.name}: ${e.message}`); }
+  }
+  const inp = document.getElementById('nfe-xml-file-rec'); if (inp) inp.value = '';
+  if (erros.length) alert('⚠️ Não foi possível ler ' + (erros.length === 1 ? 'o arquivo' : erros.length + ' arquivos') + ':\n\n' + erros.join('\n'));
+  if (!lidas.length) return;
+  // Mesma nota selecionada duas vezes entra uma vez só
+  const vistas = new Set();
+  _nfeRecFila = lidas.filter(n => { const k = n.chave || (n.emit.doc + '|' + n.numero); if (vistas.has(k)) return false; vistas.add(k); return true; });
+  await _nfeRecProxima();
+}
+
+async function _nfeRecProxima() {
+  while (_nfeRecFila.length) {
+    const nfe = _nfeRecFila.shift();
+    const ok = await nfeRecPreencherLancamento(nfe);
+    if (ok) return;   // modal aberto com esta nota; a próxima vem depois de salvar
+  }
+}
+
+function _nfeRecAposSalvar() {
+  if (_nfeRecFila.length) setTimeout(() => _nfeRecProxima(), 150);
+}
+
+function _nfeRecLimparInfo() {
+  _nfeRecAtual = null;
+  const box = document.getElementById('lr-nfe-info');
+  if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+}
+
+function _nfeRecAoCancelar() {
+  if (!_nfeRecFila.length) return;
+  if (confirm(`Ainda há ${_nfeRecFila.length} nota(s) na fila de importação.\n\nAbrir a próxima?`)) setTimeout(() => _nfeRecProxima(), 150);
+  else _nfeRecFila = [];
+}
+
+// Lançamento a receber já gravado desta mesma nota
+function _nfeRecAcharDuplicado(nfe, cliId) {
+  const numNorm = String(nfe.numero || '').replace(/^0+/, '');
+  return (db.lancreceber || []).find(l =>
+    (nfe.chave && (l.obs || '').indexOf(nfe.chave) > -1) ||
+    (cliId && l.cliente === cliId && numNorm && String(l.nf || '').replace(/\D/g, '').replace(/^0+/, '') === numNorm)
+  ) || null;
+}
+
+// Localiza o cliente pelo CNPJ/CPF (ou nome); se não existir, cadastra com os dados do destinatário
+async function _nfeRecGarantirCliente(dest, infos) {
+  const doc = _nfeSoDigitos(dest.doc);
+  let c = doc ? (db.clientes || []).find(x => _nfeSoDigitos(x.cnpj) === doc) : null;
+  if (c) return c.id;
+  c = dest.nome ? acharPorNomeExato(db.clientes, dest.nome) : null;
+  if (c) {
+    if (!_nfeSoDigitos(c.cnpj) && doc) {
+      const patch = { cnpj: _nfeFmtDoc(doc) };
+      if (!c.tel && dest.fone) patch.tel = _nfeFmtFone(dest.fone);
+      const ok = await sbFetch('clientes', 'PATCH', patch, `?id=eq.${c.id}`);
+      if (ok) { Object.assign(c, patch); infos.push(`CPF/CNPJ ${patch.cnpj} adicionado ao cadastro do cliente "${c.nome}".`); }
+    }
+    return c.id;
+  }
+  if (!dest.nome && !doc) return '';   // NFC-e sem cliente identificado
+  const novo = {
+    id: uid(),
+    nome: dest.nome || ('Cliente ' + _nfeFmtDoc(doc)),
+    cnpj: _nfeFmtDoc(doc),
+    contato: '',
+    tel: _nfeFmtFone(dest.fone),
+    email: dest.email || '',
+    cat: doc.length === 14 ? 'Pessoa Jurídica' : (doc.length === 11 ? 'Pessoa Física' : ''),
+    obs: [dest.ie ? 'IE: ' + dest.ie : '', dest.endereco].filter(Boolean).join(' | ') + ' [cadastrado via XML NF-e]'
+  };
+  const ok = await sbFetch('clientes', 'POST', novo);
+  if (!ok) { alert('❌ Não foi possível cadastrar o cliente "' + novo.nome + '".' + sbErroDetalhe()); return ''; }
+  db.clientes.push(novo);
+  if (typeof bumpDbVer === 'function') bumpDbVer();
+  if (typeof renderClientes === 'function') { try { renderClientes(); } catch (e) {} }
+  populateClienteSelects();
+  infos.push(`Cliente "${novo.nome}" (${novo.cnpj}) cadastrado automaticamente.`);
+  return novo.id;
+}
+
+// Produto de venda que corresponde à nota (código/SKU ou nome do item de maior valor)
+function _nfeRecAcharProduto(nfe) {
+  if (!nfe.itens.length || !(db.prodvenda || []).length) return null;
+  const achar = (it) => (it.cod ? db.prodvenda.find(p => p.sku && String(p.sku).trim() === it.cod) : null) || acharPorNomeExato(db.prodvenda, it.nome) || null;
+  const ordenados = [...nfe.itens].sort((a, b) => b.valor - a.valor);
+  for (const it of ordenados) { const p = achar(it); if (p) return p; }
+  return null;
+}
+
+// Abre o modal de novo lançamento a receber preenchido com a nota. Retorna true se abriu.
+async function nfeRecPreencherLancamento(nfe) {
+  const avisos = [], alertas = [], infos = [];
+
+  // ── Conferências da nota ──
+  if (nfe.modelo && nfe.modelo !== '55' && nfe.modelo !== '65') alertas.push(`Modelo de documento ${nfe.modelo} (esperado 55 — NF-e).`);
+  if (!nfe.prot) alertas.push('XML sem protocolo de autorização da SEFAZ (não é o XML "procNFe" autorizado).');
+  else if (nfe.prot.cStat && !['100', '150'].includes(nfe.prot.cStat)) alertas.push(`Situação na SEFAZ: ${nfe.prot.cStat} — ${nfe.prot.motivo}.`);
+  if (nfe.tpAmb === '2') alertas.push('Nota emitida em HOMOLOGAÇÃO (ambiente de testes), sem valor fiscal.');
+  if (nfe.tpNF === '0') alertas.push('Nota de ENTRADA (tpNF = 0), não de saída/venda.');
+  if (nfe.finNFe === '4') alertas.push('Nota de DEVOLUÇÃO.');
+  if (nfe.finNFe === '2' || nfe.finNFe === '3') alertas.push('Nota complementar/de ajuste.');
+  const ativas = (typeof empresasAtivas === 'function' ? empresasAtivas() : (db.empresas || []));
+  const docEmit = _nfeSoDigitos(nfe.emit.doc);
+  const empEmit = (db.empresas || []).find(x => docEmit && _nfeSoDigitos(x.cnpj) === docEmit) || null;
+  const comCnpj = (db.empresas || []).filter(x => _nfeSoDigitos(x.cnpj));
+  if (!empEmit && comCnpj.length) {
+    if (comCnpj.some(x => _nfeSoDigitos(x.cnpj) === _nfeSoDigitos(nfe.dest.doc))) alertas.push('O DESTINATÁRIO desta nota é a própria empresa — parece uma nota de compra. Use "Importar XML NF-e" em Contas a Pagar.');
+    else alertas.push(`O emitente da nota é ${nfe.emit.nome} (${_nfeFmtDoc(nfe.emit.doc)}), diferente do CNPJ da empresa.`);
+  }
+
+  if (alertas.length && !confirm(`⚠️ NF-e ${nfe.numero} — ${nfe.dest.nome || 'sem destinatário'}\n\n• ${alertas.join('\n• ')}\n\nDeseja importar mesmo assim?`)) return false;
+
+  // Duplicidade (antes de cadastrar qualquer coisa)
+  const docDest = _nfeSoDigitos(nfe.dest.doc);
+  const cliExist = docDest ? (db.clientes || []).find(x => _nfeSoDigitos(x.cnpj) === docDest) : null;
+  const dup = _nfeRecAcharDuplicado(nfe, cliExist ? cliExist.id : '');
+  if (dup && !confirm(`⚠️ A NF-e ${nfe.numero} para ${nfe.dest.nome || 'este cliente'} já parece estar lançada:\n\n${_nfeDataBR(dup.dtvenda)} — ${fmtBRL(dup.valor)}${dup.nf ? ' — NF ' + dup.nf : ''}\n\nImportar de novo?`)) return false;
+
+  const cliId = await _nfeRecGarantirCliente(nfe.dest, infos);
+
+  // ── Valor e parcelas ──
+  let dups = nfe.dups.filter(d => d.valor > 0);
+  const somaDups = _nfeR2(dups.reduce((a, d) => a + d.valor, 0));
+  let valor = nfe.total.nf || nfe.fatLiq || somaDups;
+  if (dups.length && Math.abs(somaDups - valor) >= 0.01) {
+    avisos.push(`Soma das duplicatas (${fmtBRL(somaDups)}) difere do total da NF (${fmtBRL(valor)}); usado o valor das duplicatas.`);
+    valor = somaDups;
+  }
+  const maxParc = document.getElementById('lr-parcelas').options.length;
+  if (dups.length > maxParc) { avisos.push(`A nota tem ${dups.length} duplicatas; o sistema aceita até ${maxParc} — confira as parcelas.`); dups = dups.slice(0, maxParc); }
+  dups.sort((a, b) => (a.venc || '').localeCompare(b.venc || ''));
+
+  // ── Abre o modal limpo e preenche ──
+  clearLancReceber();
+  abrirModalLancReceber();
+  if (typeof populateEmpresaSelects === 'function') populateEmpresaSelects();
+  const selEmp = document.getElementById('lr-empresa');
+  if (selEmp && !selEmp.value && !(typeof empresaAtual === 'function' && empresaAtual())) {
+    const e = (empEmit && ativas.find(x => x.id === empEmit.id)) || (ativas.length === 1 ? ativas[0] : null);
+    if (e) _nfeSetSelect('lr-empresa', e.id);
+  }
+
+  document.getElementById('lr-dtvenda').value = nfe.emissao || today();
+  document.getElementById('lr-nf').value = nfe.numero || '';
+  document.getElementById('lr-valor').value = _nfeR2(valor).toFixed(2);
+  if (cliId) _nfeSetSelect('lr-cliente', cliId);
+  document.getElementById('lr-dtprev').value = dups.length ? dups[0].venc : (nfe.emissao || '');
+
+  // Produto de venda
+  const prod = _nfeRecAcharProduto(nfe);
+  if (prod) _nfeSetSelect('lr-prod', prod.id);
+
+  // Categoria: a do produto de venda; senão, a mais usada com o cliente ou palavra-chave
+  let cat = (prod && prod.cat) ? prod.cat : '';
+  if (!cat || !_nfeSetSelect('lr-catdre', cat)) {
+    cat = sugerirCategoria('receber', null, cliId, nfe.itens.map(i => i.nome).join(' ') + ' ' + nfe.natOp);
+    _nfeSetSelect('lr-catdre', cat);
+  }
+
+  // Forma de recebimento (a de maior valor na nota; ignora "90 - sem pagamento")
+  const pagsValidos = nfe.pags.filter(p => p.tPag && p.tPag !== '90').sort((a, b) => b.valor - a.valor);
+  let forma = pagsValidos.length ? (NFE_TPAG[pagsValidos[0].tPag] || pagsValidos[0].xPag || '') : '';
+  if (!forma && dups.length) forma = 'Boleto';
+  if (forma === 'Cheque') { avisos.push('A nota indica pagamento em cheque: escolha "Cheque" na forma de recebimento para informar os cheques.'); forma = ''; }
+  if (forma && !_nfeSetSelect('lr-tipo-pag', forma)) {
+    const alvo = normText(forma);
+    const el = document.getElementById('lr-tipo-pag');
+    const opt = el ? [...el.options].find(o => normText(o.value) === alvo) : null;
+    if (opt) el.value = opt.value;
+  }
+
+  // Parcelas (duplicatas)
+  const n = Math.max(1, dups.length);
+  document.getElementById('lr-parcelas').value = String(n);
+  toggleParcelaDates('lr-parcelas', 'lr-parcela-dates');
+  if (n > 1) {
+    dups.forEach((d, i) => {
+      const elD = document.getElementById(`lr-parcela-dates-p${i + 1}`);
+      const elV = document.getElementById(`lr-parcela-dates-v${i + 1}`);
+      if (elD && d.venc) elD.value = d.venc;
+      if (elV) elV.value = _nfeR2(d.valor).toFixed(2);
+    });
+    syncTotalParcelaValores('lr-parcela-dates', n, 'lr-parcelas');
+  }
+
+  document.getElementById('lr-obs').value = _nfeMontarObs(nfe, true);
+  if (typeof lrResumo === 'function') lrResumo('lr');
+  _nfeRecAtual = nfe;
+
+  // ── Resumo no topo do modal ──
+  const box = document.getElementById('lr-nfe-info');
+  if (box) {
+    const parcTxt = dups.length
+      ? dups.map((d, i) => `${i + 1}ª ${_nfeDataBR(d.venc)} ${fmtBRL(d.valor)}`).join(' · ')
+      : 'sem duplicatas (à vista) — previsão = data de emissão';
+    box.innerHTML =
+      `<div style="font-weight:700;margin-bottom:2px">🧾 NF-e ${_nfeEsc(nfe.numero)}${nfe.serie ? ' / série ' + _nfeEsc(nfe.serie) : ''} — ${_nfeEsc(nfe.dest.nome || 'Consumidor não identificado')}</div>` +
+      `<div>Emissão ${_nfeDataBR(nfe.emissao)} · Total ${fmtBRL(nfe.total.nf)} · ${nfe.itens.length} item(ns)</div>` +
+      `<div>Parcelas: ${parcTxt}</div>` +
+      (infos.length ? `<div style="margin-top:6px">ℹ️ ${infos.map(_nfeEsc).join('<br>ℹ️ ')}</div>` : '') +
+      (avisos.length ? `<div style="margin-top:6px;color:#9a3412">⚠️ ${avisos.map(_nfeEsc).join('<br>⚠️ ')}</div>` : '') +
+      (_nfeRecFila.length ? `<div style="margin-top:6px;font-weight:600">📂 Mais ${_nfeRecFila.length} nota(s) na fila — abrem em seguida ao salvar.</div>` : '') +
+      `<div style="margin-top:6px;color:#475569">Confira os dados e clique em <b>Salvar Lançamento</b>.</div>`;
+    box.style.display = '';
+  }
+  return true;
+}
+
+// Arrastar e soltar o XML dentro do modal de novo lançamento a receber
+(function () {
+  const ligar = () => {
+    const ov = document.getElementById('modal-novo-lr');
+    if (!ov || ov.dataset.nfeDrop) return;
+    ov.dataset.nfeDrop = '1';
+    const modal = ov.querySelector('.modal') || ov;
+    ov.addEventListener('dragover', e => {
+      if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files')) { e.preventDefault(); modal.style.outline = '3px dashed #16a34a'; }
+    });
+    ov.addEventListener('dragleave', e => { if (e.target === ov) modal.style.outline = ''; });
+    ov.addEventListener('drop', e => {
+      modal.style.outline = '';
+      const fs = e.dataTransfer && e.dataTransfer.files;
+      if (fs && fs.length && [...fs].some(f => /\.xml$/i.test(f.name))) { e.preventDefault(); nfeRecLerArquivos(fs); }
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
@@ -12772,6 +13291,7 @@ async function saveLancReceber() {
   if (_pend) await aplicarComposicao('receber', lanc, Array.from({ length: parcelas }, (_, i) => i + 1), _pend);
   clearLancReceber(); closeModal('modal-novo-lr'); renderLancReceber(); renderAReceber(); renderRecebido();
   populateYearSelectsReceber(); renderDashboard();
+  _nfeRecAposSalvar();
 }
 function clearLancReceber() {
   ['lr-dtvenda','lr-dtprev','lr-nf','lr-obs'].forEach(id=>document.getElementById(id).value='');
@@ -12796,6 +13316,7 @@ function clearLancReceber() {
   if(container) container.style.display='none';
   if(grid) grid.innerHTML='';
   if (typeof lrResumo === 'function') lrResumo('lr');
+  _nfeRecLimparInfo();
 }
 function renderLancReceber() {
   if (!paginaVisivel('lancreceber')) return;
@@ -26706,5 +27227,1100 @@ async function bkRemoverPasta() {
 }
 </script>
 
+<script>
+// ── Leitura do extrato (PDF do Internet Banking Sicoob / OFX) ──
+// Cada movimento: { id, data:'YYYY-MM-DD', doc, hist, det, valor, mov:'entrada'|'saida', tipo:'mov'|'rdc' }
+// Saldos do dia ficam em saldos[data] (só informativos).
+function _aeValorBR(s) {
+  const m = String(s || '').match(/(-?[\d.]+,\d{2})\s*([CD*])?/);
+  if (!m) return null;
+  return { v: Math.round(parseFloat(m[1].replace(/\./g, '').replace(',', '.')) * 100) / 100, cd: m[2] || '' };
+}
+// Agrupa os textos de uma página do pdf.js em linhas (pelo y), cada uma com seus pedaços em ordem de x
+function _aeLinhasPagina(items) {
+  const segs = items.filter(it => it.str && it.str.trim()).map(it => ({ x: it.transform[4], y: it.transform[5], s: it.str.trim() }));
+  segs.sort((a, b) => b.y - a.y || a.x - b.x);
+  const linhas = [];
+  segs.forEach(sg => {
+    const l = linhas.find(L => Math.abs(L.y - sg.y) <= 3);
+    if (l) l.segs.push(sg); else linhas.push({ y: sg.y, segs: [sg] });
+  });
+  linhas.forEach(l => l.segs.sort((a, b) => a.x - b.x));
+  return linhas.sort((a, b) => b.y - a.y);
+}
+// Interpreta as linhas (todas as páginas) do extrato Sicoob
+function _aeInterpretaSicoob(paginas) {
+  const out = { banco: 'Sicoob', conta: '', periodo: null, movs: [], saldos: {}, resumo: {} };
+  let ini = null, fim = null, atual = null, noResumo = false, seq = 0;
+  const anoDe = ddmm => {
+    const [d, m] = ddmm.split('/').map(Number);
+    let y = fim ? fim.y : (new Date()).getFullYear();
+    // data "depois" do fim do período só acontece na virada do ano (ex.: 30/12 num extrato até janeiro)
+    if (fim && (m * 100 + d) > (fim.m * 100 + fim.d) + 5) y--;
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  };
+  paginas.forEach(linhas => linhas.forEach(L => {
+    const txt = L.segs.map(s => s.s).join(' ');
+    if (/Internet Banking|https?:\/\//i.test(txt)) return;
+    if (/^Data\s+Documento\s+Hist/i.test(txt)) return;
+    let m;
+    if ((m = txt.match(/Per[ií]odo:\s*(\d\d)\/(\d\d)\/(\d{4})\s*-\s*(\d\d)\/(\d\d)\/(\d{4})/i))) {
+      ini = { d: +m[1], m: +m[2], y: +m[3] }; fim = { d: +m[4], m: +m[5], y: +m[6] };
+      out.periodo = { de: `${m[3]}-${m[2]}-${m[1]}`, ate: `${m[6]}-${m[5]}-${m[4]}` };
+      return;
+    }
+    if ((m = txt.match(/^Conta:\s*(.+)$/i))) { out.conta = m[1].trim(); return; }
+    if (/^RESUMO$/i.test(txt.trim())) { noResumo = true; atual = null; return; }
+    if (noResumo) {
+      const r = txt.match(/^(.+?):\s*([\d.]+,\d{2}[CD*]?)/);
+      if (r) out.resumo[r[1].trim()] = r[2];
+      return;
+    }
+    const primeiro = L.segs[0];
+    if (primeiro && /^\d\d\/\d\d$/.test(primeiro.s) && primeiro.x < 62) {
+      const data = anoDe(primeiro.s);
+      const resto = L.segs.slice(1);
+      const valSegs = resto.filter(s => s.x >= 440);
+      const meio = resto.filter(s => s.x < 440);
+      const doc = meio.filter(s => s.x < 132).map(s => s.s).join(' ').trim();
+      const hist = meio.filter(s => s.x >= 132).map(s => s.s).join(' ').replace(/\s+/g, ' ').trim();
+      const val = _aeValorBR(valSegs.map(s => s.s).join(' '));
+      atual = null;
+      if (!val) return;
+      if (/^SALDO\b/i.test(hist)) {
+        if (/SALDO DO DIA|SALDO ANTERIOR$/i.test(hist) && val.cd !== '*') out.saldos[data] = val.cd === 'D' ? -val.v : val.v;
+        return;
+      }
+      if (val.cd === '*') return;
+      atual = { id: 'x' + (++seq), data, doc, hist, det: '', valor: val.v, mov: val.cd === 'D' ? 'saida' : 'entrada', tipo: _aeClassifica(hist) };
+      out.movs.push(atual);
+      return;
+    }
+    // linha de complemento (nome de quem pagou/recebeu, observação do Pix…)
+    if (atual && primeiro && primeiro.x >= 120) atual.det = (atual.det ? atual.det + ' ' : '') + txt.trim();
+  }));
+  out.movs.forEach(x => { x.det = x.det.replace(/\s+/g, ' ').replace(/\s+\*\*$/, '**').trim(); });
+  return out;
+}
+// OFX (Sicoob e outros bancos exportam neste formato)
+function _aeInterpretaOFX(txt) {
+  const out = { banco: '', conta: '', periodo: null, movs: [], saldos: {}, resumo: {} };
+  const tag = (bloco, t) => { const m = bloco.match(new RegExp('<' + t + '>([^<\\r\\n]*)', 'i')); return m ? m[1].trim() : ''; };
+  const dt = s => s && s.length >= 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : '';
+  out.banco = tag(txt, 'ORG') || tag(txt, 'BANKID');
+  out.conta = tag(txt, 'ACCTID');
+  const de = dt(tag(txt, 'DTSTART')), ate = dt(tag(txt, 'DTEND'));
+  if (de || ate) out.periodo = { de, ate };
+  let seq = 0;
+  (txt.match(/<STMTTRN>[\s\S]*?(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi) || []).forEach(b => {
+    const v = parseFloat(tag(b, 'TRNAMT').replace(',', '.'));
+    if (isNaN(v) || !v) return;
+    const hist = tag(b, 'NAME') || tag(b, 'TRNTYPE');
+    const memo = tag(b, 'MEMO');
+    out.movs.push({ id: 'x' + (++seq), data: dt(tag(b, 'DTPOSTED')), doc: tag(b, 'CHECKNUM') || tag(b, 'REFNUM') || '',
+      hist: hist || memo, det: hist && memo && memo !== hist ? memo : '', valor: Math.round(Math.abs(v) * 100) / 100,
+      mov: v < 0 ? 'saida' : 'entrada', tipo: _aeClassifica(hist + ' ' + memo) });
+  });
+  if (!out.periodo && out.movs.length) {
+    const ds = out.movs.map(x => x.data).sort();
+    out.periodo = { de: ds[0], ate: ds[ds.length - 1] };
+  }
+  return out;
+}
+
+// ── Leitores de extrato: Itaú (PDF), Viacredi/Ailos (PDF com texto ou imagem → OCR) e genérico ──
+// Aplicação/resgate de investimento: dinheiro que vai e volta entre a conta e a aplicação
+function _aeClassifica(hist) {
+  const h = normText(hist).toUpperCase();
+  if (/RDC AUTOM|RESGATE (CDB|RDC|APLIC|AUT)|APLICACAO (CDB|RDC|AUTOM|FINANC)|^APLIC(\.|ACAO)? /.test(h)) return 'rdc';
+  return 'mov';
+}
+const _AE_RX_VAL = /^-?\d{1,3}(?:\.\d{3})*,\d{2}$/;
+const _aeNum = s => { const v = parseFloat(String(s).replace(/\./g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const _aeISO = dmy => { const m = String(dmy).match(/(\d\d)\/(\d\d)\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+
+// Itaú Empresas — "Lançamentos do período": Data | Lançamentos | Razão Social | CNPJ/CPF | Valor | Saldo.
+// Textos que quebram em 2-3 linhas ficam acima/abaixo da linha da data, por isso lemos pelas posições.
+function _aeInterpretaItau(paginas) {
+  const out = { banco: 'Itaú', conta: '', periodo: null, movs: [], saldos: {}, resumo: {} };
+  let seq = 0;
+  paginas.forEach(items => {
+    const segs = items.filter(i => i.str && i.str.trim()).map(i => ({ x: i.transform[4], y: i.transform[5], w: i.width || 0, s: i.str.trim() }));
+    const tudo = segs.map(s => s.s).join(' ');
+    let m;
+    if (!out.conta && (m = tudo.match(/Ag[êe]ncia\s+(\d+)\s+Conta\s+([\d.-]+)/i))) out.conta = `Ag. ${m[1]} · Conta ${m[2]}`;
+    if (!out.periodo && (m = tudo.match(/per[ií]odo:?\s*(\d\d\/\d\d\/\d{4})\s*(?:até|a)\s*(\d\d\/\d\d\/\d{4})/i))) out.periodo = { de: _aeISO(m[1]), ate: _aeISO(m[2]) };
+    const cab = segs.find(s => /^Data$/i.test(s.s));
+    if (!cab) return;
+    const naLinha = rx => segs.find(s => rx.test(s.s) && Math.abs(s.y - cab.y) < 3);
+    const cLanc = naLinha(/^Lan[çc]amentos$/i), cRaz = naLinha(/^Raz[ãa]o Social$/i), cDoc = naLinha(/^CNPJ\/CPF$/i), cVal = naLinha(/^Valor/i), cSal = naLinha(/^Saldo/i);
+    if (!cLanc || !cVal || !cSal) return;
+    const rVal = cVal.x + cVal.w, rSal = cSal.x + cSal.w;
+    const xRaz = cRaz ? cRaz.x : cVal.x, xDoc = cDoc ? cDoc.x : cVal.x;
+    const fim = segs.find(s => /^aviso:/i.test(s.s));
+    const yMin = fim ? fim.y : -1e9;
+    const ancoras = segs.filter(s => /^\d\d\/\d\d\/\d{4}$/.test(s.s) && Math.abs(s.x - cab.x) < 10 && s.y < cab.y - 2 && s.y > yMin)
+      .map(a => ({ a, lanc: [], raz: [], doc: [], valor: null, saldo: null }));
+    if (!ancoras.length) return;
+    segs.forEach(s => {
+      if (s.y >= cab.y - 2 || s.y <= yMin || ancoras.some(A => A.a === s)) return;
+      let best = null;
+      ancoras.forEach(A => { const d = Math.abs(A.a.y - s.y); if (d <= 14 && (!best || d < best.d)) best = { A, d }; });
+      if (!best) return;
+      const A = best.A, dir = s.x + s.w;
+      if (_AE_RX_VAL.test(s.s) && Math.abs(dir - rSal) < 12) A.saldo = s.s;
+      else if (_AE_RX_VAL.test(s.s) && Math.abs(dir - rVal) < 12) A.valor = s.s;
+      else if (s.x >= xDoc - 3) A.doc.push(s);
+      else if (s.x >= xRaz - 3) A.raz.push(s);
+      else if (s.x >= cLanc.x - 3) A.lanc.push(s);
+    });
+    const junta = arr => arr.sort((a, b) => b.y - a.y || a.x - b.x).map(s => s.s).join(' ').replace(/\s+/g, ' ').trim();
+    ancoras.sort((a, b) => b.a.y - a.a.y).forEach(A => {
+      const data = _aeISO(A.a.s), lanc = junta(A.lanc), raz = junta(A.raz), doc = junta(A.doc);
+      if (/^SALDO/i.test(lanc)) {
+        const v = A.saldo || A.valor;
+        if (v != null) {
+          out.saldos[data] = _aeNum(v);
+          if (/CONTA CORRENTE|SALDO TOTAL$/i.test(lanc)) out.resumo['Saldo em conta'] = v;
+        }
+        return;
+      }
+      if (A.valor == null) return;
+      const v = _aeNum(A.valor);
+      if (!v) return;
+      out.movs.push({ id: 'x' + (++seq), data, doc, hist: lanc, det: raz, valor: Math.round(Math.abs(v) * 100) / 100, mov: v < 0 ? 'saida' : 'entrada', tipo: _aeClassifica(lanc) });
+    });
+  });
+  if (!out.periodo && out.movs.length) { const ds = out.movs.map(x => x.data).sort(); out.periodo = { de: ds[0], ate: ds[ds.length - 1] }; }
+  return out;
+}
+
+// Linhas de texto "DD/MM/AAAA  Descrição  [Documento]  Valor  Saldo" — Viacredi/Ailos e extratos parecidos.
+// Funciona com o texto do PDF e com o resultado do OCR. O saldo de cada linha confirma o valor e o sinal.
+function _aeLimpaOCR(l) {
+  return String(l || '')
+    .replace(/[“”"]/g, '').replace(/,\./g, '.')
+    .replace(/(\d)\s*([.,])\s+(\d)/g, '$1$2$3')        // "520, 00" → "520,00" · "803386 .165" → "803386.165"
+    .replace(/(\d)\s+([.,])(\d)/g, '$1$2$3')
+    .replace(/(^|\s)-\s+(\d)/g, '$1-$2')               // "- 230,00" → "-230,00"
+    .replace(/\s+/g, ' ').trim();
+}
+function _aeInterpretaLinhas(linhas, banco, viaOCR) {
+  const out = { banco: banco || '', conta: '', periodo: null, movs: [], saldos: {}, resumo: {}, ocr: !!viaOCR, linhasConferir: [] };
+  let seq = 0, saldoAnt = null, saldoIni = null, totCred = null, totDeb = null;
+  const rxVal = /-?\d{1,3}(?:\.\d{3})*,\d{2}(?![\d])/g;
+  linhas.map(_aeLimpaOCR).filter(Boolean).forEach(l => {
+    let m;
+    if (!out.periodo && (m = l.match(/Per[ií]odo:?\s*(\d\d\/\d\d\/\d{4})\s*(?:a|até|-)\s*(\d\d\/\d\d\/\d{4})/i))) { out.periodo = { de: _aeISO(m[1]), ate: _aeISO(m[2]) }; return; }
+    if (!out.conta && (m = l.match(/Cooperativa:\s*([^|]+)\|.*Ag[êe]ncia:\s*([\d-]+)\s*\|\s*Conta:\s*([\d.-]+)/i))) { out.conta = `${m[1].trim()} · Ag. ${m[2]} · Conta ${m[3]}`; if (!out.banco) out.banco = m[1].trim(); return; }
+    if ((m = l.match(/^SALDO ANTERIOR\b.*?(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*$/i))) { saldoAnt = saldoIni = _aeNum(m[1]); return; }
+    if ((m = l.match(/^TOTAL\b(.*)$/i))) { const v = (m[1].match(rxVal) || []).map(_aeNum); if (v.length >= 2) { totCred = Math.abs(v[0]); totDeb = Math.abs(v[1]); } return; }
+    if (!(m = l.match(/^(\d\d\/\d\d\/\d{4})\s+(.+)$/))) return;
+    const data = _aeISO(m[1]);
+    const resto = m[2];
+    const vals = resto.match(rxVal) || [];
+    if (!vals.length) return;
+    const temSaldo = vals.length >= 2;
+    const vTxt = temSaldo ? vals[vals.length - 2] : vals[0];
+    const saldo = temSaldo ? _aeNum(vals[vals.length - 1]) : null;
+    const iSal = temSaldo ? resto.lastIndexOf(vals[vals.length - 1]) : resto.length;
+    let desc = resto.slice(0, Math.max(0, resto.lastIndexOf(vTxt, iSal - 1))).trim();
+    let doc = '';
+    const dm = desc.match(/\s([\d.]{1,}[\d])$/);
+    if (dm && desc.length - dm[1].length > 3) { doc = dm[1]; desc = desc.slice(0, -dm[0].length).trim(); }
+    if (/^SALDO\b/i.test(desc)) { if (saldo != null) out.saldos[data] = saldo; return; }
+    const v = Math.abs(_aeNum(vTxt));
+    let mov = /^-/.test(vTxt) ? 'saida' : 'entrada', confere = null;
+    if (saldo != null && saldoAnt != null) {
+      const dif = Math.round((saldo - saldoAnt) * 100) / 100;
+      if (Math.abs(Math.abs(dif) - v) < 0.005) { mov = dif < 0 ? 'saida' : 'entrada'; confere = true; }
+      else confere = false;
+    }
+    const [hist, ...resto2] = desc.split(/\s+-\s+/);
+    const x = { id: 'x' + (++seq), data, doc, hist: hist.trim(), det: resto2.join(' - ').trim(), valor: Math.round(v * 100) / 100, mov, tipo: _aeClassifica(desc) };
+    if (confere === false) { x.conferir = true; out.linhasConferir.push(x.id); }
+    out.movs.push(x);
+    if (saldo != null) { saldoAnt = saldo; out.saldos[data] = saldo; }
+    else if (saldoAnt != null) saldoAnt += mov === 'entrada' ? v : -v;
+  });
+  if (!out.periodo && out.movs.length) { const ds = out.movs.map(x => x.data).sort(); out.periodo = { de: ds[0], ate: ds[ds.length - 1] }; }
+  // saldo anterior entra um dia antes do início, para a conferência dia a dia
+  if (saldoIni != null && out.periodo) {
+    const d = new Date(out.periodo.de + 'T12:00:00'); d.setDate(d.getDate() - 1);
+    out.saldos[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`] = saldoIni;
+  }
+  if (out.movs.length) {
+    const ult = Object.keys(out.saldos).sort().pop();
+    if (ult) out.resumo['Saldo em conta'] = String(out.saldos[ult].toFixed(2)).replace('.', ',');
+  }
+  out.totais = { cred: totCred, deb: totDeb };
+  return out;
+}
+
+// OCR (para PDF que é só imagem): desenha cada página e reconhece o texto com o Tesseract.
+let _aeTessPromise = null;
+function _aeEnsureTesseract() {
+  if (window.Tesseract) return Promise.resolve(true);
+  if (_aeTessPromise) return _aeTessPromise;
+  _aeTessPromise = new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload = () => resolve(!!window.Tesseract);
+    s.onerror = () => { _aeTessPromise = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return _aeTessPromise;
+}
+async function _aeOCR(doc, aviso) {
+  if (!(await _aeEnsureTesseract())) throw new Error('Este PDF é uma imagem (sem texto) e o leitor de imagem (OCR) não pôde ser carregado. Verifique a internet ou exporte o extrato em OFX.');
+  aviso('Preparando a leitura da imagem (OCR)…');
+  const worker = await Tesseract.createWorker('por', 1, {
+    workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+    corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+    langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/por@1.0.0/4.0.0_best_int',
+    logger: m => { if (m.status === 'recognizing text') aviso(`Lendo a imagem do extrato… ${Math.round((m.progress || 0) * 100)}%`); } });
+  await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+  const linhas = [];
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      aviso(`Lendo a imagem do extrato… página ${i} de ${doc.numPages}`);
+      const pg = await doc.getPage(i);
+      const vp = pg.getViewport({ scale: 300 / 72 });
+      const cv = document.createElement('canvas');
+      cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+      const { data } = await worker.recognize(cv);
+      linhas.push(...String(data.text || '').split(/\r?\n/));
+    }
+  } finally { await worker.terminate(); }
+  return linhas;
+}
+
+// Lê um PDF de extrato e escolhe o leitor certo pelo conteúdo
+async function _aeLerPdf(f, aviso) {
+  const ok = await ensurePdfJs();
+  if (!ok || !window.pdfjsLib) throw new Error('Não foi possível carregar o leitor de PDF. Verifique sua conexão com a internet.');
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+  const itens = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    aviso(`Lendo o extrato… página ${i} de ${doc.numPages}`);
+    itens.push((await (await doc.getPage(i)).getTextContent()).items);
+  }
+  const texto = itens.map(p => p.map(i => i.str).join(' ')).join(' ');
+  if (texto.replace(/\s/g, '').length < 40) {
+    const linhas = await _aeOCR(doc, aviso);
+    const r = _aeInterpretaLinhas(linhas, /viacredi|ailos/i.test(linhas.join(' ')) ? 'Viacredi (Ailos)' : '', true);
+    r.modelo = 'ocr';
+    return r;
+  }
+  if (/Lan[çc]amentos do per[ií]odo/i.test(texto) && /Raz[ãa]o Social/i.test(texto)) { const r = _aeInterpretaItau(itens); r.modelo = 'itau'; return r; }
+  if (/SISBR|Sicoob/i.test(texto) && /Hist[óo]rico/i.test(texto)) { const r = _aeInterpretaSicoob(itens.map(_aeLinhasPagina)); r.modelo = 'sicoob'; return r; }
+  // Genérico (inclui Viacredi/Ailos com texto): monta as linhas pela posição e lê "data … valor saldo"
+  const linhas = [];
+  itens.forEach(p => _aeLinhasPagina(p).forEach(L => linhas.push(L.segs.map(s => s.s).join(' '))));
+  const r = _aeInterpretaLinhas(linhas, /viacredi|ailos/i.test(texto) ? 'Viacredi (Ailos)' : '', false);
+  r.modelo = 'texto';
+  return r;
+}
+
+// Movimentos do sistema Stoeck, nas mesmas regras do saldo dos bancos (getBancoSaldo):
+// pagamentos, recebimentos, transferências e movimentos de caixa com clientes/fornecedores.
+// Inclui também o que está em aberto (usado só para explicar por que algo não foi encontrado).
+function _aeLinhasStoeck() {
+  const rows = [];
+  getParcelas(true).concat(getParcelas(false)).forEach(p => {
+    const real = !!p.isPago;
+    rows.push({ mov: 'saida', origem: 'pagar', p, banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false,
+      nome: getFornNome(p.forn) || '—', item: p.prod ? getProdNome(p.prod) : '', catId: p.catId || '',
+      comp: p.dtcompra || '', venc: p.venc || '', pgto: real ? (p.dtpago || '') : '', real, nf: p.nf || '' });
+  });
+  getParcelasReceber(true).concat(getParcelasReceber(false)).forEach(p => {
+    const real = !!p.isRecebido;
+    rows.push({ mov: 'entrada', origem: 'receber', p, banco: p.banco || '', valor: p.valParc || 0, forma: p.tipoPag || '', multi: false,
+      nome: getClienteNome(p.cliente) || '—', item: p.prod ? getProdVendaNome(p.prod) : '', catId: p.catId || '',
+      comp: p.dtvenda || '', venc: p.venc || '', pgto: real ? (p.dtrecebido || '') : '', real, nf: p.nf || '' });
+  });
+  (db.transferencias || []).forEach(t => {
+    if (!t.data) return;
+    const base = { origem: 'transf', t, valor: Number(t.valor) || 0, forma: 'Transferência', catId: '', comp: t.data, venc: t.data, pgto: t.data, real: true, nf: '', item: t.obs || '' };
+    if (t.origem) rows.push(Object.assign({}, base, { mov: 'saida', banco: t.origem, nome: 'Transferência → ' + getBancoNome(t.destino) }));
+    if (t.destino) rows.push(Object.assign({}, base, { mov: 'entrada', banco: t.destino, nome: 'Transferência ← ' + getBancoNome(t.origem) }));
+  });
+  (db.conta_terceiros || []).forEach(e => {
+    const v = Number(e.caixa) || 0;
+    if (!v || !e.data) return;
+    const nome = (e.tipo === 'fornecedor' ? getFornNome(e.pessoa) : getClienteNome(e.pessoa)) || (e.tipo === 'fornecedor' ? 'Fornecedor' : 'Cliente');
+    rows.push({ mov: v > 0 ? 'entrada' : 'saida', origem: 'terceiros', banco: e.banco || '', valor: Math.abs(v), forma: '', multi: false, catId: '',
+      comp: e.data, venc: e.data, pgto: e.data, real: true, nf: '', nome, item: e.descricao || 'Movimento com ' + (e.tipo === 'fornecedor' ? 'fornecedor' : 'cliente') });
+  });
+  return rows;
+}
+// Escapa texto para HTML (o Stoeck não tem essa função)
+function cpEscSafe(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// Conta do sistema que corresponde ao banco do extrato (pelo nome)
+function _aeContaPeloBanco(banco) {
+  const chave = /ita[uú]/i.test(banco) ? /ita[uú]/ : /viacredi|ailos/i.test(banco) ? /viacredi|ailos/ : /sicoob/i.test(banco) ? /sicoob/ : null;
+  if (!chave) return '';
+  const cs = db.bancos.filter(b => chave.test(normText(b.nome)));
+  return cs.length === 1 ? cs[0].id : '';
+}
+// Lançamentos do sistema na conta escolhida (mesma base da Movimentação por Banco)
+function _aeSistema(bancoId, por, sit, semBanco, linhas) {
+  return (linhas || _aeLinhasStoeck()).filter(r => {
+    if (r.banco !== bancoId && !(semBanco && !r.banco)) return false;
+    if (sit === 'real' && !r.real) return false;
+    return !!(por === 'venc' ? r.venc : r.pgto);
+  }).map((r, i) => {
+    const p = r.p;
+    const sub = [r.item, r.catId ? getDfcCatNome(r.catId) : '', p ? `parc. ${p.parcIdx}/${p.totalParc}` : '', r.forma, r.nf ? 'NF ' + r.nf : '',
+      por === 'venc' ? (r.pgto ? 'pago/receb. ' + fmtDate(r.pgto) : 'em aberto') : 'venc. ' + fmtDate(r.venc),
+      r.banco ? '' : 'sem banco', r.multi ? 'pagamento dividido' : ''].filter(Boolean).join(' · ');
+    return { id: 's' + i, lado: 'S', data: por === 'venc' ? r.venc : r.pgto, mov: r.mov, valor: _aeC(r.valor) / 100, c: _aeC(r.valor),
+      nome: r.nome || '—', sub, origem: r.origem, real: r.real, venc: r.venc, pgto: r.pgto, ref: r };
+  });
+}
+
+// Palavras do nome para desempatar pares de mesmo valor
+const _AE_STOP = new Set(['pix','recebimento','recebido','enviado','transferencia','transf','ltda','me','eireli','epp','sa','de','da','do','dos','das','e','rem','outra','if','sicoob','0001','cred','deb','pagamento','pgto','ted','doc','com','para']);
+function _aeTokens(s) { return new Set(normText(s).split(/[^a-z0-9]+/).filter(t => t.length >= 3 && !_AE_STOP.has(t) && !/^\*+$/.test(t))); }
+function _aeSim(a, b) { let n = 0; a.forEach(t => { if (b.has(t)) n++; }); return n; }
+
+// Subconjunto de "cands" cuja soma (em centavos) é exatamente "alvo" — busca limitada
+function _aeSomaExata(cands, alvo, maxNos) {
+  const arr = cands.slice().sort((a, b) => b.c - a.c);
+  const suf = []; let acc = 0;
+  for (let i = arr.length - 1; i >= 0; i--) { acc += arr[i].c; suf[i] = acc; }
+  let nos = 0, achou = null;
+  const pilha = [];
+  const dfs = (i, resto) => {
+    if (achou || ++nos > maxNos) return;
+    if (resto === 0) { if (pilha.length >= 2) achou = pilha.slice(); return; }
+    if (i >= arr.length || suf[i] < resto) return;
+    for (let j = i; j < arr.length && !achou; j++) {
+      if (arr[j].c > resto) continue;
+      if (suf[j] < resto) return;
+      pilha.push(arr[j]); dfs(j + 1, resto - arr[j].c); pilha.pop();
+    }
+  };
+  dfs(0, alvo);
+  return achou;
+}
+
+// Concilia extrato (E) x sistema (S). Marca em cada item: st, par (ids), dd (dias de diferença)
+function _aeConciliar(E, S, tol, grupos) {
+  [...E, ...S].forEach(x => { x.st = null; x.par = []; x.dd = 0; if (!x.tk) x.tk = _aeTokens(x.lado === 'E' ? x.hist + ' ' + x.det : x.nome); });
+  const idx = {};
+  S.forEach(s => { const k = s.mov + '|' + s.c; (idx[k] = idx[k] || []).push(s); });
+  const casar = (e, s) => {
+    const dd = _aeDias(s.data, e.data);
+    e.st = s.st = dd === 0 ? 'ok' : 'ok-dia'; e.par = [s.id]; s.par = [e.id]; e.dd = dd; s.dd = -dd;
+  };
+  const Eord = E.filter(e => e.tipo !== 'rdc').sort((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor);
+  // 1) Pares de mesmo valor dentro da tolerância, escolhidos pela melhor pontuação:
+  //    data de pagamento do sistema = data do banco  >  mesmo dia  >  nome parecido  >  menor distância
+  const pares = [];
+  Eord.forEach(e => (idx[e.mov + '|' + e.c] || []).forEach(s => {
+    const dd = _aeDias(s.data, e.data);
+    if (Math.abs(dd) > tol) return;
+    pares.push({ e, s, p: (s.pgto && s.pgto === e.data ? 1000 : 0) + (dd === 0 ? 100 : 0) + Math.min(_aeSim(e.tk, s.tk), 5) * 40 - Math.abs(dd) * 10 });
+  }));
+  pares.sort((a, b) => b.p - a.p || a.e.data.localeCompare(b.e.data));
+  pares.forEach(({ e, s }) => { if (!e.st && !s.st) casar(e, s); });
+  if (!grupos) return;
+  // 3) um lançamento de um lado = soma de vários do outro (ex.: liquidação de cobrança = vários boletos).
+  //    Só soma itens do MESMO dia de movimento (data do banco = data de pagamento/recebimento no sistema),
+  //    para não "achar" somas por coincidência.
+  const diaMov = x => x.lado === 'E' ? x.data : (x.pgto || '');
+  const agrupar = (um, varios) => {
+    um.forEach(a => {
+      if (a.st || a.tipo === 'rdc' || !diaMov(a)) return;
+      let cands = varios.filter(b => !b.st && b.tipo !== 'rdc' && b.mov === a.mov && b.c < a.c && diaMov(b) === diaMov(a));
+      if (cands.length < 2 || cands.reduce((t, b) => t + b.c, 0) < a.c) return;
+      if (cands.length > 30) cands = cands.sort((x, y) => _aeSim(a.tk, y.tk) - _aeSim(a.tk, x.tk) || y.c - x.c).slice(0, 30);
+      const sel = _aeSomaExata(cands, a.c, 60000);
+      if (!sel) return;
+      a.st = 'grupo'; a.par = sel.map(b => b.id); a.dd = _aeDias(sel[0].data, a.data);
+      sel.forEach(b => { b.st = 'grupo'; b.par = [a.id]; b.dd = _aeDias(a.data, b.data); });
+    });
+  };
+  agrupar(Eord, S);
+  agrupar(S.slice().sort((a, b) => a.data.localeCompare(b.data) || b.valor - a.valor), Eord);
+}
+
+// Para quem ficou sem par: sugere um "possível par" do outro lado (só informativo)
+function _aeSugerir(E, S) {
+  const livresE = E.filter(x => !x.st && x.tipo !== 'rdc'), livresS = S.filter(x => !x.st);
+  const sug = (x, outros) => {
+    x.sug = null;
+    let best = null;
+    outros.forEach(o => {
+      if (o.mov !== x.mov) return;
+      const dd = Math.abs(_aeDias(o.data, x.data));
+      if (o.c === x.c && dd <= 45) { const p = 500 - dd; if (!best || p > best.p) best = { o, p, tipo: 'valor' }; return; }
+      if (dd > 10) return;
+      const sim = _aeSim(x.tk, o.tk);
+      if (sim < 2 && !(sim === 1 && x.tk.size === 1)) return;
+      const dv = Math.abs(o.c - x.c) / Math.max(o.c, x.c);
+      if (dv > 0.5) return;
+      const p = sim * 50 - dd * 5 - dv * 100;
+      if (!best || p > best.p) best = { o, p, tipo: 'nome' };
+    });
+    if (best) x.sug = { id: best.o.id, tipo: best.tipo };
+  };
+  livresE.forEach(x => sug(x, livresS));
+  livresS.forEach(x => sug(x, livresE));
+}
+
+
+// ══════════════════════════════════════════
+// ANÁLISE DE EXTRATO FINANCEIRO — tela de estudo.
+// Importa o extrato do banco (PDF do Itaú, Viacredi/Ailos, Sicoob ou OFX), confronta dia a dia com os
+// lançamentos pagos/recebidos da conta no sistema (por vencimento ou pagamento)
+// e encontra o par de cada lançamento. Não grava nada no banco de dados: o
+// extrato importado e as opções ficam só neste navegador (localStorage).
+// ══════════════════════════════════════════
+const AE_LS = 'torr_ae_extrato', AE_LS_OP = 'torr_ae_op';
+let _aeExt = null;          // extrato importado
+let _aeCache = null;        // última conciliação
+let _aeUltimo = null;       // último cálculo exibido (para o Excel)
+let _aeAba = 'lado';
+let _aeErro = '';
+let _aeLendo = '';
+const _aeAbertos = new Set();
+const _aeF = { soDif: true, busca: '', tipo: '', ver: 'todos' };
+const _AE_OP_PADRAO = { abr: 'todo', por: 'venc', sit: 'real', semb: '', rdc: '', tol: '3', grp: '1' };
+let _aeOp = Object.assign({}, _AE_OP_PADRAO);
+
+function _aeSalvarLS() { try { if (_aeExt) localStorage.setItem(AE_LS, JSON.stringify(_aeExt)); else localStorage.removeItem(AE_LS); } catch (e) {} }
+function _aeLerLS() { try { const s = localStorage.getItem(AE_LS); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+const _aeC = v => Math.round((Number(v) || 0) * 100);
+const _aeDias = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 86400000);
+const _aeAdd = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const _aeDM = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+const _aeR = c => fmtBRL(c / 100);
+const _aeN = n => Number(n).toLocaleString('pt-BR');
+const _AE_DSEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+// ── Inicialização e controles ──
+function aeInit() {
+  try { const o = JSON.parse(localStorage.getItem(AE_LS_OP) || 'null'); if (o) _aeOp = Object.assign({}, _AE_OP_PADRAO, o, { abr: 'todo' }); } catch (e) {}
+  const el = document.getElementById('ae-banco');
+  const v = el.value;
+  el.innerHTML = '<option value="">Selecione a conta…</option>' + db.bancos.map(b => `<option value="${b.id}">${cpEscSafe(b.nome)}</option>`).join('');
+  if (!_aeExt) _aeExt = _aeLerLS();
+  if (_aeExt && db.bancos.some(b => b.id === _aeExt.bancoId)) el.value = _aeExt.bancoId;
+  else if (v) el.value = v;
+  else { const s = db.bancos.find(b => /sicoob/.test(normText(b.nome))); if (s) el.value = s.id; }
+  if (_aeExt && _aeExt.periodo) _aePreencherDatas(false);
+  _aeMontarToolbar();
+  aeRender();
+}
+function _aePreencherDatas(forcar) {
+  const P = _aeExt.periodo;
+  ['ae-de', 'ae-ate', 'ae-dia'].forEach(id => {
+    const e = document.getElementById(id);
+    e.min = P.de; e.max = P.ate;
+    if (forcar || !e.value || e.value < P.de || e.value > P.ate) e.value = id === 'ae-ate' ? P.ate : id === 'ae-dia' ? (_aeExt.movs[0] ? _aeExt.movs[0].data : P.de) : P.de;
+  });
+}
+function aeSetOp(k, v) {
+  _aeOp[k] = v;
+  try { localStorage.setItem(AE_LS_OP, JSON.stringify(_aeOp)); } catch (e) {}
+  aeRender();
+}
+function aeAlternarOpcoes() {
+  const a = document.getElementById('ae-avancado');
+  const abrir = a.style.display === 'none';
+  a.style.display = abrir ? '' : 'none';
+  document.getElementById('ae-btn-mais').textContent = abrir ? '⚙ Menos opções' : '⚙ Mais opções';
+}
+function _aeSincronizar() {
+  document.querySelectorAll('#page-analise-extrato .ae-seg[data-op]').forEach(g => {
+    g.querySelectorAll('button').forEach(b => b.classList.toggle('ativo', _aeOp[g.dataset.op] === b.dataset.v));
+  });
+  document.querySelectorAll('#page-analise-extrato select[data-op]').forEach(s => { s.value = _aeOp[s.dataset.op]; });
+  document.querySelectorAll('#page-analise-extrato .ae-f-dia').forEach(e => e.style.display = _aeOp.abr === 'dia' ? '' : 'none');
+  document.querySelectorAll('#page-analise-extrato .ae-f-per').forEach(e => e.style.display = _aeOp.abr === 'periodo' ? '' : 'none');
+}
+function aeTrocarBanco() {
+  if (_aeExt) { _aeExt.bancoId = document.getElementById('ae-banco').value; _aeSalvarLS(); }
+  aeRender();
+}
+function aeDescartarExtrato() {
+  if (!confirm('Remover o extrato importado desta tela?\n\nNada no sistema é alterado.')) return;
+  _aeExt = null; _aeCache = null; _aeErro = ''; _aeAbertos.clear(); _aeSalvarLS();
+  aeRender();
+}
+function aeSoltar(ev) {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove('over');
+  const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+  if (f) aeImportar(f);
+}
+
+// ── Importação ──
+async function aeImportar(f) {
+  if (!f) return;
+  let bancoId = document.getElementById('ae-banco').value;
+  const ehPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+  _aeErro = ''; _aeLendo = 'Lendo o extrato…'; _aeRenderFonte();
+  try {
+    let r;
+    if (ehPdf) {
+      r = await _aeLerPdf(f, msg => { _aeLendo = msg; _aeRenderFonte(); });
+    } else {
+      r = _aeInterpretaOFX(await f.text()); r.modelo = 'ofx';
+    }
+    if (!r.movs.length) throw new Error(ehPdf
+      ? 'Nenhum lançamento encontrado neste PDF. Os modelos reconhecidos são: Itaú (Lançamentos do período), Viacredi/Ailos e Sicoob. Se for de outro banco, exporte o extrato em OFX.'
+      : 'Nenhum lançamento encontrado no arquivo OFX.');
+    // Conferência da leitura: saldo anterior + movimentos = "SALDO DO DIA" impresso no extrato
+    const dias = Object.keys(r.saldos).sort();
+    let conf = null;
+    if (dias.length > 1) {
+      let s = r.saldos[dias[0]], certos = 0; const errados = [], porDia = {};
+      r.movs.forEach(m => { (porDia[m.data] = porDia[m.data] || []).push(m); });
+      Object.keys(porDia).sort().forEach(d => {
+        porDia[d].forEach(m => { s += m.mov === 'entrada' ? m.valor : -m.valor; });
+        if (r.saldos[d] != null) { if (Math.abs(s - r.saldos[d]) < 0.005) certos++; else errados.push(d); s = r.saldos[d]; }
+      });
+      conf = { certos, errados };
+    }
+    if (!r.periodo) { const ds = r.movs.map(x => x.data).sort(); r.periodo = { de: ds[0], ate: ds[ds.length - 1] }; }
+    // Conta escolhida automaticamente pelo banco do extrato, quando há uma só conta com esse nome
+    const sug = _aeContaPeloBanco(r.banco || '');
+    let contaAuto = false;
+    if (sug && sug !== bancoId) {
+      const atual = db.bancos.find(b => b.id === bancoId);
+      if (!atual || !_aeContaPeloBanco(atual.nome)) { bancoId = sug; contaAuto = true; }
+    }
+    document.getElementById('ae-banco').value = bancoId || '';
+    _aeExt = Object.assign(r, { arquivo: f.name, bancoId, importadoEm: new Date().toISOString(), conferencia: conf, contaAuto });
+    _aeSalvarLS(); _aeCache = null; _aeAbertos.clear();
+    _aeOp.abr = 'todo';
+    _aePreencherDatas(true);
+  } catch (e) {
+    console.error(e);
+    _aeErro = e && e.message ? e.message : 'Não foi possível ler o arquivo.';
+  }
+  _aeLendo = '';
+  aeRender();
+}
+
+function _aeRenderFonte() {
+  const box = document.getElementById('ae-arquivo-box');
+  const drop = (tit, sub) => `<div class="ae-drop" onclick="document.getElementById('ae-arquivo').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="aeSoltar(event)">
+      <span class="ic">📥</span><span><b>${tit}</b><small>${sub}</small></span></div>`;
+  if (_aeLendo) { box.innerHTML = drop('⏳ ' + _aeLendo, 'Aguarde, isso leva alguns segundos.'); return; }
+  const erro = _aeErro ? `<div class="ae-msg-erro">❌ ${cpEscSafe(_aeErro)}</div>` : '';
+  if (!_aeExt) {
+    box.innerHTML = drop('Importar extrato — clique ou arraste o arquivo aqui', 'PDF do Itaú, Viacredi/Ailos ou Sicoob (também PDF em imagem) ou arquivo OFX de qualquer banco') + erro;
+    return;
+  }
+  const X = _aeExt, P = X.periodo, c = X.conferencia;
+  const nRdc = X.movs.filter(m => m.tipo === 'rdc').length;
+  const nConf = (X.linhasConferir || []).length;
+  const t = X.totais, soma = k => X.movs.filter(m => m.mov === k).reduce((a, m) => a + m.valor, 0);
+  const totOk = t && t.cred != null ? Math.abs(soma('entrada') - t.cred) < 0.01 && Math.abs(soma('saida') - t.deb) < 0.01 : null;
+  let selo = '';
+  if (nConf) selo += `<span class="ae-selo err">⚠ ${nConf} linha(s) não conferem com o saldo — confira os valores marcados com ⚠</span> `;
+  else if (c) selo += c.errados.length
+    ? `<span class="ae-selo err">⚠ Saldo diário não confere em ${c.errados.map(_aeDM).join(', ')}</span> `
+    : `<span class="ae-selo ok">✓ Leitura conferida com ${X.ocr ? 'o saldo de cada linha' : `os ${c.certos} saldos diários do banco`}</span> `;
+  if (totOk === true) selo += '<span class="ae-selo ok">✓ Totais iguais aos do extrato</span> ';
+  if (totOk === false) selo += '<span class="ae-selo err">⚠ Totais diferentes da linha TOTAL do extrato</span> ';
+  if (X.ocr) selo += '<span class="ae-selo neutro" title="O PDF é uma imagem; o texto foi reconhecido automaticamente (OCR)">🔍 lido da imagem (OCR)</span> ';
+  if (X.contaAuto) selo += `<span class="ae-selo neutro">conta escolhida pelo banco do extrato</span>`;
+  box.innerHTML = `<div class="ae-arq"><div class="ic ${X.modelo === 'ofx' ? 'ofx' : ''}">${X.modelo === 'ofx' ? 'OFX' : 'PDF'}</div>
+      <div class="info"><b title="${cpEscSafe(X.arquivo)}">${X.banco ? cpEscSafe(X.banco) + ' — ' : ''}${cpEscSafe(X.arquivo)}</b>
+        <span>${X.conta ? cpEscSafe(X.conta) + ' · ' : ''}${fmtDate(P.de)} a ${fmtDate(P.ate)} · ${_aeN(X.movs.length)} lançamentos${nRdc ? ` (${nRdc} de aplicação/resgate)` : ''}</span><br>${selo}</div>
+      <div class="acoes"><button class="ae-btn" onclick="document.getElementById('ae-arquivo').click()">Trocar arquivo</button><button class="ae-btn perigo" onclick="aeDescartarExtrato()">Remover</button></div></div>` + erro
+    + (document.getElementById('ae-banco').value ? '' : '<div class="ae-msg-erro" style="background:#fffbeb;border-color:#fde68a;color:#92400e">👉 Escolha ao lado a <b>conta no sistema</b> que corresponde a este extrato para ver a análise.</div>');
+}
+
+// ── Cálculo ──
+function _aeFaixa() {
+  const P = _aeExt.periodo;
+  if (_aeOp.abr === 'dia') { const d = document.getElementById('ae-dia').value || P.de; return { de: d, ate: d, rot: `${_AE_DSEM[new Date(d + 'T12:00:00').getDay()]}, ${fmtDate(d)}` }; }
+  if (_aeOp.abr === 'periodo') {
+    let de = document.getElementById('ae-de').value || P.de, ate = document.getElementById('ae-ate').value || P.ate;
+    if (de > ate) [de, ate] = [ate, de];
+    return { de, ate, rot: `${fmtDate(de)} a ${fmtDate(ate)}` };
+  }
+  return { de: P.de, ate: P.ate, rot: `todo o extrato (${fmtDate(P.de)} a ${fmtDate(P.ate)})` };
+}
+function _aeCalcular(bancoId) {
+  const X = _aeExt, P = X.periodo, o = _aeOp;
+  const tol = parseInt(o.tol) || 0, usaRdc = o.rdc === '1';
+  const chave = [bancoId, o.por, o.sit, o.semb, o.rdc, o.tol, o.grp, typeof _dbVer !== 'undefined' ? _dbVer : '', X.importadoEm].join('|');
+  if (!_aeCache || _aeCache.chave !== chave) {
+    const E = X.movs.map(m => Object.assign({}, m, { lado: 'E', c: _aeC(m.valor), tipo: usaRdc ? 'mov' : m.tipo }));
+    const linhas = _aeLinhasStoeck();
+    const S = _aeSistema(bancoId, o.por, o.sit, o.semb === '1', linhas).filter(s => s.data >= _aeAdd(P.de, -tol) && s.data <= _aeAdd(P.ate, tol));
+    _aeConciliar(E, S, tol, o.grp === '1');
+    _aeSugerir(E, S);
+    _aeMotivos(E, S, linhas, bancoId, o.por, tol);
+    const mapa = {}; E.forEach(x => mapa[x.id] = x); S.forEach(x => mapa[x.id] = x);
+    _aeCache = { chave, E, S, mapa };
+  }
+  const { E, S, mapa } = _aeCache;
+  const F = _aeFaixa();
+  const naFaixa = x => x.data >= F.de && x.data <= F.ate;
+  const Ef = E.filter(naFaixa), Sf = S.filter(naFaixa);
+  const dias = {};
+  const dia = d => dias[d] || (dias[d] = { d, eE: 0, eS: 0, sE: 0, sS: 0, pE: 0, pS: 0, rdc: 0, nE: 0, nS: 0 });
+  Ef.forEach(x => {
+    const g = dia(x.data);
+    if (x.tipo === 'rdc') { g.rdc++; return; }
+    if (x.mov === 'entrada') g.eE += x.c; else g.eS += x.c;
+    g.nE++; if (!x.st) g.pE++;
+  });
+  Sf.forEach(x => { const g = dia(x.data); if (x.mov === 'entrada') g.sE += x.c; else g.sS += x.c; g.nS++; if (!x.st) g.pS++; });
+  const lista = Object.values(dias).sort((a, b) => a.d.localeCompare(b.d));
+  lista.forEach(g => { g.dE = g.eE - g.sE; g.dS = g.eS - g.sS; g.dL = g.dE - g.dS; g.dif = g.dE !== 0 || g.dS !== 0; });
+  const tot = lista.reduce((t, g) => { ['eE', 'eS', 'sE', 'sS', 'pE', 'pS', 'nE', 'nS'].forEach(k => t[k] += g[k]); return t; }, { eE: 0, eS: 0, sE: 0, sS: 0, pE: 0, pS: 0, nE: 0, nS: 0 });
+  const pendE = Ef.filter(x => !x.st && x.tipo !== 'rdc'), pendS = Sf.filter(x => !x.st);
+  // Saldo final (só quando a análise vai até o fim do extrato e o extrato traz o resumo)
+  let saldo = null;
+  const sc = X.resumo && X.resumo['Saldo em conta'], sr = X.resumo && X.resumo['Saldo em RDC automático'];
+  if (sc && F.ate === P.ate) {
+    const vb = s => { const r = _aeValorBR(s); return r ? (r.cd === 'D' ? -r.v : r.v) : 0; };
+    const b = db.bancos.find(x => x.id === bancoId);
+    let sis = (Number(b && b.saldo_inicial) || 0) + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(bancoId) : 0);
+    bkMovimentos().forEach(m => { if (m.banco === bancoId && m.data && m.data <= P.ate) sis += m.valor; });
+    saldo = { data: P.ate, banco: _aeC(vb(sc) + (sr ? vb(sr) : 0)), conta: _aeC(vb(sc)), rdc: sr ? _aeC(vb(sr)) : null, sis: _aeC(sis) };
+  }
+  return {
+    F, lista, Ef, Sf, mapa, tot, pendE, pendS, saldo, bancoId,
+    nDif: lista.filter(g => g.dif).length,
+    nConf: Ef.filter(x => x.tipo !== 'rdc' && x.st).length,
+    nBanco: Ef.filter(x => x.tipo !== 'rdc').length,
+    outraData: Ef.filter(x => x.st === 'ok-dia').length,
+    rdcE: Ef.filter(x => x.tipo === 'rdc')
+  };
+}
+
+// ── Textos ──
+function _aeLimpa(det) { return String(det || '').replace(/^(Recebimento Pix|Pix recebido|Pix enviado)\s+/i, '').replace(/^REM\.?:\s*/i, '').replace(/\s+Transfer[êe]ncia Pix\b.*$/i, '').trim(); }
+function _aeTitulo(x) { return x.lado === 'E' ? (_aeLimpa(x.det) || x.hist) : x.nome; }
+function _aeSub(x) { return x.lado === 'E' ? [x.det ? x.hist : '', x.doc && x.doc !== 'Pix' ? (/\d{2,3}\.\d{3}\.\d{3}[\/-]/.test(x.doc) ? 'CNPJ/CPF ' : 'doc ') + x.doc : ''].filter(Boolean).join(' · ') : x.sub; }
+function _aeDesc(x) {
+  const t = _aeTitulo(x), s = _aeSub(x);
+  return `<b>${cpEscSafe(t)}</b>${s ? `<small>${cpEscSafe(s)}</small>` : ''}`;
+}
+function _aeValor(x, sinal) {
+  return `<span class="${x.mov === 'entrada' ? 'ent' : 'sai'}">${x.mov === 'entrada' ? '' : (sinal === false ? '' : '− ')}${fmtBRL(x.valor)}</span>`;
+}
+function _aeSt(x) { return x.tipo === 'rdc' ? 'rdc' : (x.st || (x.lado === 'E' ? 'so-extrato' : 'so-sistema')); }
+function _aePill(x) {
+  const s = _aeSt(x);
+  const m = {
+    'ok': ['ok', '✓ Conferido'], 'ok-dia': ['data', '✓ Conferido · outra data'], 'grupo': ['soma', '✓ Conferido · soma'],
+    'so-extrato': ['banco', 'Falta no sistema'], 'so-sistema': ['sis', 'Não está no banco'], 'rdc': ['neutro', 'Aplicação/resgate']
+  }[s];
+  return `<span class="ae-pill ${m[0]}">${m[1]}</span>`;
+}
+function _aeCorr(x, mapa) {
+  const s = _aeSt(x);
+  const o = x.par.length ? mapa[x.par[0]] : null;
+  const onde = o && o.lado === 'E' ? 'no banco' : 'no sistema';
+  if (s === 'rdc') return 'Movimento entre a conta e a aplicação — fora da comparação';
+  if (s === 'ok') return `Mesmo dia ${onde}: ${cpEscSafe(_aeTitulo(o))}`;
+  if (s === 'ok-dia') {
+    const n = Math.abs(x.dd);
+    const lbl = o.lado === 'E' ? 'No banco' : (_aeOp.por === 'venc' ? 'Vencimento no sistema' : 'No sistema');
+    return `${lbl} em ${_aeDM(o.data)} (${n} dia${n > 1 ? 's' : ''} ${x.dd > 0 ? 'antes' : 'depois'}): ${cpEscSafe(_aeTitulo(o))}`;
+  }
+  if (s === 'grupo') {
+    if (x.par.length > 1) return `Soma de ${x.par.length} lançamentos ${x.lado === 'E' ? 'do sistema' : 'do banco'}: ` + x.par.slice(0, 3).map(id => cpEscSafe(_aeTitulo(mapa[id]))).join(', ') + (x.par.length > 3 ? '…' : '');
+    return `Faz parte de ${o.lado === 'E' ? 'um crédito do banco' : 'um lançamento do sistema'} de ${fmtBRL(o.valor)} em ${_aeDM(o.data)}: ${cpEscSafe(_aeTitulo(o))}`;
+  }
+  return x.lado === 'E' && x.mot ? _aeMotivoHtml(x) : _aePista(x, mapa);
+}
+function _aePista(x, mapa) {
+  const o = x.sug && mapa[x.sug.id];
+  if (!o) return '<span class="mut">Nenhum lançamento parecido encontrado</span>';
+  const onde = o.lado === 'E' ? 'no banco' : 'no sistema';
+  const n = Math.abs(_aeDias(o.data, x.data));
+  const quando = n === 0 ? 'no mesmo dia' : `em ${_aeDM(o.data)} (${n} dia${n > 1 ? 's' : ''} ${o.data < x.data ? 'antes' : 'depois'})`;
+  if (x.sug.tipo === 'valor') return `<span class="ae-pista">💡 Mesmo valor ${onde} ${quando}: <b>${cpEscSafe(_aeTitulo(o))}</b></span>`;
+  return `<span class="ae-pista">💡 Mesmo nome ${onde} ${quando} com outro valor: ${fmtBRL(o.valor)} (dif. ${fmtBRL(Math.abs(o.valor - x.valor))})</span>`;
+}
+function _aeDifHtml(c, tipo) {
+  if (c === 0) return '<span class="ae-dif ok">✓ Confere</span>';
+  const quem = c > 0 ? 'a mais no banco' : 'a mais no sistema';
+  return `<span class="ae-dif err">${_aeR(Math.abs(c))}<small>${tipo ? tipo + ' ' : ''}${quem}</small></span>`;
+}
+
+// ── Render principal ──
+function aeRender() {
+  if (!paginaVisivel('analise-extrato')) return;
+  _aeSincronizar();
+  _aeRenderFonte();
+  const bancoId = document.getElementById('ae-banco').value;
+  const corpo = document.getElementById('ae-corpo');
+  const temDados = !!(_aeExt && bancoId);
+  corpo.style.display = temDados ? '' : 'none';
+  document.getElementById('ae-btn-excel').style.display = temDados ? '' : 'none';
+  if (!temDados) { _aeUltimo = null; return; }
+  const U = _aeUltimo = _aeCalcular(bancoId);
+  _aeRenderResultado(U);
+  _aeRenderAbas(U);
+  _aeRenderConteudo();
+}
+
+function _aeRenderResultado(U) {
+  const t = U.tot;
+  const rB = t.eE - t.eS, rS = t.sE - t.sS, dL = rB - rS;
+  const nP = U.pendE.length + U.pendS.length;
+  let cls, ic, tit, txt;
+  if (dL === 0 && t.eE === t.sE && t.eS === t.sS && !nP) {
+    cls = 'ok'; ic = '✓'; tit = 'Banco e sistema conferem';
+    txt = `Todos os ${_aeN(U.nBanco)} lançamentos do banco têm correspondente no sistema e os totais batem.`;
+  } else if (t.eE === t.sE && t.eS === t.sS) {
+    cls = 'atencao'; ic = '!'; tit = 'Os totais batem, mas há lançamentos sem par';
+    txt = `${U.pendE.length} lançamento(s) do banco e ${U.pendS.length} do sistema não têm correspondente — veja a aba <b>Pendências</b>.`;
+  } else {
+    cls = 'alerta'; ic = '!';
+    tit = dL === 0 ? 'Entradas e saídas não batem com o banco' : `Diferença de ${_aeR(Math.abs(dL))} no resultado`;
+    txt = (dL === 0 ? 'O resultado líquido é igual, mas entradas e saídas diferem.' : `O ${dL > 0 ? 'banco' : 'sistema'} mostra ${_aeR(Math.abs(dL))} a mais de resultado (entradas − saídas) que o ${dL > 0 ? 'sistema' : 'banco'}.`)
+      + ` ${U.nDif} de ${U.lista.length} dia(s) com diferença · <b>${U.pendE.length}</b> lançamento(s) do banco faltam no sistema · <b>${U.pendS.length}</b> do sistema não aparecem no banco.`;
+  }
+  const linha = (rot, sub, b, s, tipo) => `<tr><td>${rot}${sub ? `<small>${sub}</small>` : ''}</td><td>${_aeR(b)}</td><td>${_aeR(s)}</td><td>${_aeDifHtml(b - s, tipo)}</td></tr>`;
+  const S = U.saldo;
+  const saldoLinha = S ? `<tr class="saldo"><td>Saldo em ${fmtDate(S.data)}<small>${S.rdc != null ? `banco = conta ${_aeR(S.conta)} + aplicação ${_aeR(S.rdc)}` : 'saldo em conta'}</small></td><td>${_aeR(S.banco)}</td><td>${_aeR(S.sis)}</td><td>${_aeDifHtml(S.banco - S.sis)}</td></tr>` : '';
+  const pct = U.nBanco ? Math.round(U.nConf / U.nBanco * 100) : 0;
+  const somaE = U.pendE.reduce((a, x) => a + (x.mov === 'entrada' ? x.c : -x.c), 0);
+  const somaS = U.pendS.reduce((a, x) => a + (x.mov === 'entrada' ? x.c : -x.c), 0);
+  const notas = [];
+  if (_aeOp.por === 'venc') notas.push(`📅 Comparando pela <b>data de vencimento</b> do sistema. O banco registra o dia em que o dinheiro efetivamente entrou ou saiu — por isso um lançamento pago fora do vencimento gera diferença nos dois dias, mesmo estando correto.${U.outraData ? ` Neste período, <b>${U.outraData}</b> lançamento(s) foram pagos/recebidos em data diferente do vencimento.` : ''}`);
+  else notas.push('📅 Comparando pela <b>data de pagamento/recebimento</b> do sistema com a data do banco — é a comparação que deve bater exatamente.');
+  if (U.rdcE.length && _aeOp.rdc !== '1') notas.push(`🔁 ${U.rdcE.length} aplicação(ões)/resgate(s) de investimento ficaram fora da comparação (entraram ${fmtBRL(U.rdcE.filter(x => x.mov === 'entrada').reduce((a, x) => a + x.valor, 0))} e saíram ${fmtBRL(U.rdcE.filter(x => x.mov === 'saida').reduce((a, x) => a + x.valor, 0))}) — é dinheiro indo e voltando da aplicação.`);
+  document.getElementById('ae-resultado').innerHTML = `
+    <div class="ae-passo"><span>3</span>Resultado <em>· ${cpEscSafe(U.F.rot)} · ${cpEscSafe(getBancoNome(U.bancoId))}</em></div>
+    <div class="ae-veredito ${cls}"><div class="ic">${ic}</div><div><h3>${tit}</h3><p>${txt}</p></div></div>
+    <div class="ae-res-grid">
+      <table class="ae-cmp"><thead><tr><th></th><th class="bc">Banco (extrato)</th><th>Sistema</th><th>Diferença</th></tr></thead><tbody>
+        ${linha('Entradas', '', t.eE, t.sE, '')}
+        ${linha('Saídas', '', t.eS, t.sS, '')}
+        <tr class="tot"><td>Resultado<small>entradas − saídas</small></td><td>${_aeR(rB)}</td><td>${_aeR(rS)}</td><td>${_aeDifHtml(dL)}</td></tr>
+        ${saldoLinha}
+      </tbody></table>
+      <div class="ae-ind">
+        <div class="ae-tile"><div class="t">Dias com diferença</div><div class="v">${U.nDif} <small>de ${U.lista.length}</small></div>
+          <div class="barra"><i style="width:${U.lista.length ? 100 - Math.round(U.nDif / U.lista.length * 100) : 0}%"></i></div><div class="s">${U.lista.length - U.nDif} dia(s) conferem</div></div>
+        <div class="ae-tile"><div class="t">Lançamentos do banco conferidos</div><div class="v">${pct}%</div>
+          <div class="barra"><i style="width:${pct}%"></i></div><div class="s">${_aeN(U.nConf)} de ${_aeN(U.nBanco)}</div></div>
+        <div class="ae-tile banco clic" onclick="aeVerNaoEncontrados('naoE')"><div class="t">Estão no banco, faltam no sistema</div><div class="v">${U.pendE.length}</div>
+          <div class="s">líquido ${_aeR(somaE)}</div><div class="ver">Ver lista →</div></div>
+        <div class="ae-tile sis clic" onclick="aeVerNaoEncontrados('naoS')"><div class="t">Estão no sistema, não no banco</div><div class="v">${U.pendS.length}</div>
+          <div class="s">líquido ${_aeR(somaS)}</div><div class="ver">Ver lista →</div></div>
+      </div>
+    </div>
+    <div class="ae-notas">${notas.map(n => `<div>${n}</div>`).join('')}</div>`;
+}
+
+// ── Por que um lançamento do banco não foi encontrado? ──
+// Procura em TODO o sistema (qualquer conta, situação ou data) e diz o motivo:
+// outra conta, sem conta, em aberto, data fora da tolerância, ou valor diferente.
+function _aeMotivos(E, S, linhas, bancoId, por, tol) {
+  const usados = new Set(S.filter(s => s.st).map(s => s.ref));
+  const dRef = r => r.pgto || r.venc || '';
+  const tk = r => r._tk || (r._tk = _aeTokens(r.nome));
+  const idx = new Map();
+  linhas.forEach(r => {
+    if (usados.has(r) || !dRef(r)) return;
+    const k = r.mov + '|' + _aeC(r.valor);
+    if (!idx.has(k)) idx.set(k, []);
+    idx.get(k).push(r);
+  });
+  E.forEach(x => {
+    x.mot = null;
+    if (x.st || x.tipo === 'rdc') return;
+    const cands = idx.get(x.mov + '|' + x.c) || [];
+    if (cands.length) {
+      cands.sort((a, b) => _aeSim(x.tk, tk(b)) - _aeSim(x.tk, tk(a)) || Math.abs(_aeDias(dRef(a), x.data)) - Math.abs(_aeDias(dRef(b), x.data)));
+      const r = cands[0];
+      const motivos = [], curto = [];
+      if (r.banco !== bancoId) {
+        motivos.push(r.banco ? `está lançado na conta <b>${cpEscSafe(getBancoNome(r.banco))}</b>` : 'está <b>sem conta</b> informada');
+        curto.push(r.banco ? `Está na conta ${getBancoNome(r.banco)}` : 'Lançado sem conta');
+      }
+      if (!r.real) { motivos.push('ainda está <b>em aberto</b> (sem baixa)'); curto.push('Em aberto (sem baixa)'); }
+      const dComp = por === 'venc' ? r.venc : r.pgto;
+      const dist = dComp ? Math.abs(_aeDias(dComp, x.data)) : 0;
+      if (r.real && r.banco === bancoId && dComp && dist > tol) {
+        motivos.push(`${por === 'venc' ? 'o vencimento' : 'a baixa'} está em <b>${fmtDate(dComp)}</b> (${dist} dias de diferença)`);
+        curto.push(`${por === 'venc' ? 'Vencimento' : 'Baixa'} em ${_aeDM(dComp)} — ${dist} dias de diferença`);
+      }
+      if (!motivos.length) { motivos.push('não entrou na comparação com os filtros atuais'); curto.push('Fora dos filtros atuais'); }
+      x.mot = { tipo: 'achou', r, motivos, curto };
+      return;
+    }
+    let best = null;
+    linhas.forEach(r => {
+      if (usados.has(r) || r.mov !== x.mov) return;
+      const d = dRef(r); if (!d) return;
+      const dd = Math.abs(_aeDias(d, x.data)); if (dd > 15) return;
+      const sim = _aeSim(x.tk, tk(r));
+      if (sim < 2 && !(sim === 1 && x.tk.size === 1)) return;
+      const c = _aeC(r.valor), dv = Math.abs(c - x.c) / Math.max(c, x.c);
+      if (dv > 0.6) return;
+      const p = sim * 50 - dd * 3 - dv * 100;
+      if (!best || p > best.p) best = { r, p };
+    });
+    x.mot = best ? { tipo: 'nome', r: best.r, curto: [`Valor diferente (dif. ${fmtBRL(Math.abs(best.r.valor - x.valor))})`].concat(best.r.banco !== bancoId ? [best.r.banco ? `Está na conta ${getBancoNome(best.r.banco)}` : 'Lançado sem conta'] : []).concat(best.r.real ? [] : ['Em aberto (sem baixa)']) } : { tipo: 'nada' };
+  });
+}
+function _aeRefTxt(r) {
+  return `${cpEscSafe(r.nome)} · ${fmtBRL(r.valor)} · venc. ${r.venc ? fmtDate(r.venc) : '—'}`
+    + (r.real ? ` · baixa ${r.pgto ? fmtDate(r.pgto) : 'sem data'}` : ' · em aberto')
+    + ` · ${r.banco ? cpEscSafe(getBancoNome(r.banco)) : 'sem conta'}`;
+}
+function _aeMotivoHtml(x) {
+  const m = x.mot;
+  if (!m) return '';
+  if (m.tipo === 'achou') return `<div class="ae-mot achou"><b>Achei no sistema:</b> ${_aeRefTxt(m.r)}<br>→ ${m.motivos.join(' e ')}</div>`;
+  if (m.tipo === 'nome') return `<div class="ae-mot nome"><b>Mesmo nome, valor diferente:</b> ${_aeRefTxt(m.r)} (diferença ${fmtBRL(Math.abs(m.r.valor - x.valor))})</div>`;
+  return '<div class="ae-mot nada">Não existe lançamento com esse valor no sistema (em nenhuma conta).</div>';
+}
+function _aeMotivoSisHtml(x, mapa) {
+  const o = x.sug && mapa[x.sug.id];
+  if (o && x.sug.tipo === 'valor') {
+    const n = Math.abs(_aeDias(o.data, x.data));
+    return `<div class="ae-mot nome"><b>Valor igual no banco</b> em ${fmtDate(o.data)} (${n} dias de diferença): ${cpEscSafe(_aeTitulo(o))}</div>`;
+  }
+  if (o) return `<div class="ae-mot nome"><b>Mesmo nome no banco, valor diferente:</b> ${cpEscSafe(_aeTitulo(o))} · ${fmtBRL(o.valor)} em ${fmtDate(o.data)}</div>`;
+  return '<div class="ae-mot nada">Não aparece no extrato desta conta.</div>';
+}
+
+// ── Abas ──
+function _aeRenderAbas(U) {
+  const nP = U.pendE.length + U.pendS.length;
+  const aba = (v, rot, n, err) => `<button class="ae-aba ${_aeAba === v ? 'ativa' : ''}" onclick="aeAba('${v}')">${rot}${n != null ? `<span class="n ${err && n ? 'err' : ''}">${_aeN(n)}</span>` : ''}</button>`;
+  document.getElementById('ae-abas').innerHTML = aba('lado', '⇄ Banco × Sistema', nP, true) + aba('dia', '📅 Resumo por dia', U.nDif, true);
+}
+function aeAba(v) { _aeAba = v; _aeMontarToolbar(); _aeRenderAbas(_aeUltimo); _aeRenderConteudo(); }
+function aeVerNaoEncontrados(ver) {
+  _aeF.ver = ver; _aeAba = 'lado';
+  _aeMontarToolbar(); _aeRenderAbas(_aeUltimo); _aeRenderConteudo();
+  const el = document.getElementById('ae-abas');
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+}
+function _aeMontarToolbar() {
+  const tb = document.getElementById('ae-toolbar');
+  const busca = `<input type="text" placeholder="🔍 Cliente, histórico ou valor" value="${cpEscSafe(_aeF.busca)}" oninput="_aeF.busca=this.value;_aeRenderConteudo()" />`;
+  const tipo = `<select onchange="_aeF.tipo=this.value;_aeRenderConteudo()"><option value="">Entradas e saídas</option><option value="entrada" ${_aeF.tipo === 'entrada' ? 'selected' : ''}>Só entradas</option><option value="saida" ${_aeF.tipo === 'saida' ? 'selected' : ''}>Só saídas</option></select>`;
+  if (_aeAba === 'dia') {
+    tb.innerHTML = `<span class="dica">Totais de cada dia. Clique em um dia para ver banco e sistema lado a lado.</span>
+      <label class="ae-chk"><input type="checkbox" ${_aeF.soDif ? 'checked' : ''} onchange="_aeF.soDif=this.checked;_aeRenderConteudo()" /> Só dias com diferença</label>
+      <button class="ae-btn" onclick="aeAbrirTodos(true)">Expandir todos</button><button class="ae-btn" onclick="aeAbrirTodos(false)">Recolher</button>`;
+    return;
+  }
+  const op = [['todos', 'Todos'], ['nao', '✗ Não encontrados'], ['naoE', 'Só no banco'], ['naoS', 'Só no sistema'], ['ok', '✓ Encontrados']];
+  tb.innerHTML = `<div class="ae-seg ae-seg-sm">${op.map(([v, r]) => `<button class="${_aeF.ver === v ? 'ativo' : ''}" onclick="_aeF.ver='${v}';_aeMontarToolbar();_aeRenderConteudo()">${r}</button>`).join('')}</div>
+    <span class="dica"></span>${tipo}${busca}`;
+}
+function _aeRenderConteudo() {
+  const U = _aeUltimo; if (!U) return;
+  const el = document.getElementById('ae-conteudo');
+  el.innerHTML = _aeAba === 'dia' ? _aeHtmlDias(U) : _aeHtmlLadoPrincipal(U);
+}
+
+// ── Linhas "lado a lado": cada linha junta o que é do banco e o que é do sistema ──
+function _aeLinhasLado(U) {
+  const { Ef, Sf, mapa } = U;
+  const usados = new Set(), L = [];
+  const add = (E, S) => {
+    E = E.filter(Boolean); S = S.filter(Boolean);
+    E.forEach(x => usados.add(x.id)); S.forEach(x => usados.add(x.id));
+    const todos = E.concat(S);
+    const st = !E.length ? 'naoS' : !S.length ? 'naoE' : todos.some(x => x.st === 'grupo') ? 'grupo' : todos.some(x => x.st === 'ok-dia') ? 'ok-dia' : 'ok';
+    L.push({ E, S, st, data: (E[0] || S[0]).data, mov: (E[0] || S[0]).mov, valor: (E[0] || S[0]).valor });
+  };
+  Ef.forEach(e => {
+    if (usados.has(e.id) || e.tipo === 'rdc') return;
+    if (!e.st) return add([e], []);
+    if (e.st === 'grupo' && e.par.length === 1) { const s = mapa[e.par[0]]; return add(s.par.map(id => mapa[id]), [s]); }
+    add([e], e.par.map(id => mapa[id]));
+  });
+  Sf.forEach(s => {
+    if (usados.has(s.id)) return;
+    if (!s.st) return add([], [s]);
+    if (s.st === 'grupo' && s.par.length === 1) { const e = mapa[s.par[0]]; return add([e], e.par.map(id => mapa[id])); }
+    add(s.par.map(id => mapa[id]), [s]);
+  });
+  // Um lançamento do sistema que já aparece (em amarelo) ao lado de uma linha do banco não se repete sozinho
+  const jaMostrados = new Set(L.filter(l => l.st === 'naoE' && l.E[0].mot && l.E[0].mot.r).map(l => l.E[0].mot.r));
+  return L.filter(l => !(l.st === 'naoS' && jaMostrados.has(l.S[0].ref)));
+}
+function _aeFiltrarLado(L) {
+  const b = normText(_aeF.busca || '').trim();
+  return L.filter(l => {
+    if (_aeF.tipo && l.mov !== _aeF.tipo) return false;
+    const v = _aeF.ver;
+    if (v === 'nao' && l.st !== 'naoE' && l.st !== 'naoS') return false;
+    if ((v === 'naoE' || v === 'naoS') && l.st !== v) return false;
+    if (v === 'ok' && (l.st === 'naoE' || l.st === 'naoS')) return false;
+    if (b) {
+      const t = normText(l.E.concat(l.S).map(x => [x.hist, x.det, x.nome, fmtBRL(x.valor), String(x.valor).replace('.', ',')].join(' ')).join(' '));
+      if (!t.includes(b)) return false;
+    }
+    return true;
+  });
+}
+function _aeHtmlLadoPrincipal(U) {
+  const todas = _aeLinhasLado(U);
+  const L = _aeFiltrarLado(todas);
+  if (!L.length) return `<div class="ae-vazio">${todas.length ? 'Nenhum lançamento para o filtro escolhido.' : 'Nenhum lançamento no período escolhido.'}</div>`;
+  return _aeTabelaLado(L, true);
+}
+function _aeTabelaLado(L, agruparPorData) {
+  const U = _aeUltimo, por = _aeOp.por;
+  const ord = (a, b) => a.data.localeCompare(b.data) || (a.mov === b.mov ? 0 : a.mov === 'entrada' ? -1 : 1) || b.valor - a.valor;
+  L = L.slice().sort(ord);
+  const esc = cpEscSafe;
+  const lin = (itens, f) => itens.map(x => `<div class="ae-ln">${f(x)}</div>`).join('');
+  const vlr = (v, mov) => `<span class="${mov === 'entrada' ? 'ent' : 'sai'}">${mov === 'entrada' ? '' : '− '}${fmtBRL(v)}</span>`;
+  const ladoBanco = l => `<td class="dt bc">${lin(l.E, x => fmtDate(x.data))}</td>`
+    + `<td class="bc nm">${lin(l.E, x => `<span title="${esc(x.hist + (x.det ? ' · ' + x.det : ''))}">${esc(_aeTitulo(x))}</span>`)}</td>`
+    + `<td class="bc r">${lin(l.E, x => (x.conferir ? '<span class="ae-conf" title="Este valor não fecha com o saldo da linha no extrato — confira a leitura">⚠</span> ' : '') + vlr(x.valor, x.mov))}</td>`;
+  const ladoSis = l => {
+    const ref = l.E[0];
+    return `<td class="dt">${lin(l.S, x => `<span class="${ref && x.data !== ref.data ? 'ae-dtdif' : ''}" title="${por === 'venc' ? 'Vencimento' : 'Pagamento/recebimento'}${x.pgto && por === 'venc' ? ' · baixa ' + fmtDate(x.pgto) : ''}">${fmtDate(x.data)}</span>`)}</td>`
+      + `<td class="nm">${lin(l.S, x => `<span title="${esc(x.sub || '')}">${esc(x.nome)}</span>`)}</td>`
+      + `<td class="r">${lin(l.S, x => vlr(x.valor, x.mov))}</td>`;
+  };
+  // Candidato encontrado em outro lugar (outra conta, em aberto, outra data...) — mostrado esmaecido no lado que faltou
+  const candSis = r => `<td class="dt ae-cand">${fmtDate(por === 'venc' ? r.venc : (r.pgto || r.venc))}</td><td class="nm ae-cand"><div class="ae-ln" title="${esc(_aeRefTxt(r).replace(/<[^>]+>/g, ''))}">${esc(r.nome)}</div></td><td class="r ae-cand">${vlr(r.valor, r.mov)}</td>`;
+  const candBanco = o => `<td class="dt ae-cand">${fmtDate(o.data)}</td><td class="nm ae-cand"><div class="ae-ln" title="${esc(o.hist)}">${esc(_aeTitulo(o))}</div></td><td class="r ae-cand">${vlr(o.valor, o.mov)}</td>`;
+  const vazio = txt => `<td colspan="3" class="ae-vaz">${txt}</td>`;
+  const motivo = arr => arr.map(t => `<div class="ae-mot achou">→ ${esc(t)}</div>`).join('');
+  const linha = l => {
+    let esq, dir, meio, sit, cls = '';
+    if (l.st === 'naoE') {
+      const x = l.E[0], m = x.mot || { tipo: 'nada' };
+      esq = ladoBanco(l);
+      if (m.tipo === 'nada') { dir = vazio('não existe no sistema'); meio = '<span class="x">✗</span>'; sit = '<span class="ae-pill err">✗ Não encontrado</span><div class="ae-mot nada">Nenhum lançamento com esse valor, em nenhuma conta</div>'; cls = 'ae-nao'; }
+      else { dir = candSis(m.r); meio = '<span class="w">!</span>'; sit = '<span class="ae-pill banco">⚠ Encontrado com divergência</span>' + motivo(m.curto); cls = 'ae-div'; }
+    } else if (l.st === 'naoS') {
+      const x = l.S[0], o = x.sug && U.mapa[x.sug.id];
+      dir = ladoSis(l);
+      if (!o) { esq = vazio('não está no extrato'); meio = '<span class="x">✗</span>'; sit = '<span class="ae-pill sis">✗ Não está no extrato</span>'; cls = 'ae-nao'; }
+      else {
+        esq = candBanco(o); meio = '<span class="w">!</span>'; cls = 'ae-div';
+        const n = Math.abs(_aeDias(o.data, x.data));
+        sit = '<span class="ae-pill banco">⚠ Encontrado com divergência</span>'
+          + motivo(x.sug.tipo === 'valor' ? [`Data diferente — ${n} dias (fora da tolerância)`] : [`Valor diferente (dif. ${fmtBRL(Math.abs(o.valor - x.valor))})`]);
+      }
+    } else {
+      esq = ladoBanco(l); dir = ladoSis(l); meio = '<span class="v">✓</span>';
+      sit = '<span class="ae-pill ok">✓ Encontrado</span>';
+      if (l.st === 'ok-dia') { const n = Math.max(...l.E.concat(l.S).map(x => Math.abs(x.dd || 0))); sit += `<div class="ae-mot data">data diferente: ${n} dia${n > 1 ? 's' : ''}</div>`; }
+      if (l.st === 'grupo') sit += `<div class="ae-mot data">${l.E.length > 1 ? `${l.E.length} do banco = 1 do sistema` : `soma de ${l.S.length} do sistema`}</div>`;
+    }
+    return `<tr class="${cls}">${esq}<td class="c ae-meio">${meio}</td>${dir}<td class="sit">${sit}</td></tr>`;
+  };
+  const grupos = {};
+  L.forEach(l => { const g = grupos[l.data] || (grupos[l.data] = { n: 0, nao: 0 }); g.n++; if (l.st === 'naoE' || l.st === 'naoS') g.nao++; });
+  let html = '', dataAtual = null;
+  L.forEach(l => {
+    if (agruparPorData && l.data !== dataAtual) {
+      dataAtual = l.data;
+      const g = grupos[l.data];
+      html += `<tr class="ae-gdata"><td colspan="8">📅 ${fmtDate(l.data)} <span class="ds">${_AE_DSEM[new Date(l.data + 'T12:00:00').getDay()]}</span>
+        <span class="res">${g.n} lançamento(s) · ${g.nao ? `<b class="err">${g.nao} sem par</b>` : '<b class="ok">todos encontrados</b>'}</span></td></tr>`;
+    }
+    html += linha(l);
+  });
+  return `<div class="ae-scroll"><table class="ae-t ae-lado">
+    <colgroup><col style="width:92px"><col><col style="width:118px"><col style="width:30px"><col style="width:92px"><col><col style="width:118px"><col style="width:250px"></colgroup>
+    <thead><tr class="grp"><th colspan="3" class="bc"><span>🏦 Extrato do banco</span></th><th></th><th colspan="3" class="sis"><span>💻 Sistema</span></th><th></th></tr>
+      <tr><th>Data</th><th>Cliente / histórico</th><th class="r">Valor</th><th></th><th>${por === 'venc' ? 'Vencimento' : 'Pgto/Receb.'}</th><th>Cliente / fornecedor</th><th class="r">Valor</th><th>Situação</th></tr></thead>
+    <tbody>${html}</tbody></table></div>
+    <div class="ae-legenda"><span class="ae-pill ok">✓ Encontrado</span> mesmo valor nos dois lados
+      <span class="ae-pill banco">⚠ Encontrado com divergência</span> existe no sistema, mas em outra conta, em aberto, com outra data ou outro valor (em amarelo)
+      <span class="ae-pill err">✗ Não encontrado</span> não existe do outro lado</div>`;
+}
+
+// ── Aba Resumo por dia ──
+function aeAlternarDia(d) { if (_aeAbertos.has(d)) _aeAbertos.delete(d); else _aeAbertos.add(d); _aeRenderConteudo(); }
+function aeAbrirTodos(abrir) {
+  _aeAbertos.clear();
+  if (abrir && _aeUltimo) _aeUltimo.lista.forEach(g => { if (!_aeF.soDif || g.dif) _aeAbertos.add(g.d); });
+  _aeRenderConteudo();
+}
+function _aeHtmlDias(U) {
+  const vis = U.lista.filter(g => !_aeF.soDif || g.dif);
+  if (!vis.length) return `<div class="ae-vazio">${U.lista.length ? '✓ Nenhum dia com diferença no período escolhido.' : 'Nenhum lançamento no período escolhido.'}</div>`;
+  const v = (c, k) => c ? `<span class="${k}">${_aeR(c)}</span>` : '<span class="mut">—</span>';
+  const linhasLado = _aeAbertos.size ? _aeLinhasLado(U) : [];
+  const rows = vis.map(g => {
+    const ab = _aeAbertos.has(g.d);
+    const dt = new Date(g.d + 'T12:00:00');
+    const sub = [g.pE ? `${g.pE} não encontrado(s) no sistema` : '', g.pS ? `${g.pS} não está(ão) no extrato` : ''].filter(Boolean).join(' · ');
+    let h = `<tr class="ae-dia ${ab ? 'aberto' : ''}" onclick="aeAlternarDia('${g.d}')">
+      <td><span class="seta">${ab ? '▼' : '▶'}</span>${fmtDate(g.d)} <span class="mut" style="font-weight:500">${_AE_DSEM[dt.getDay()]}</span></td>
+      <td class="r bc">${v(g.eE, 'ent')}</td><td class="r bc">${v(g.eS, 'sai')}</td>
+      <td class="r">${v(g.sE, 'ent')}</td><td class="r">${v(g.sS, 'sai')}</td>
+      <td class="r">${_aeDifHtml(g.dL)}</td>
+      <td>${g.dif ? '<span class="ae-pill err">Diferença</span>' : '<span class="ae-pill ok">✓ Confere</span>'}${sub ? `<div class="ae-sub-pend">${sub}</div>` : ''}</td></tr>`;
+    if (ab) {
+      const doDia = linhasLado.filter(l => l.E.concat(l.S).some(x => x.data === g.d));
+      h += `<tr class="ae-det"><td colspan="7">${doDia.length ? _aeTabelaLado(doDia, false) : '<div class="ae-vazio-mini">Sem lançamentos neste dia.</div>'}</td></tr>`;
+    }
+    return h;
+  }).join('');
+  const t = vis.reduce((a, g) => { a.eE += g.eE; a.eS += g.eS; a.sE += g.sE; a.sS += g.sS; return a; }, { eE: 0, eS: 0, sE: 0, sS: 0 });
+  return `<div class="ae-scroll"><table class="ae-t">
+    <thead><tr class="grp"><th></th><th colspan="2" class="bc"><span>🏦 Banco (extrato)</span></th><th colspan="2" class="sis"><span>💻 Sistema</span></th><th></th><th></th></tr>
+      <tr><th>Dia</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Diferença do dia</th><th>Situação</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td>Total${_aeF.soDif && vis.length !== U.lista.length ? ` <span class="mut" style="font-weight:500">(${vis.length} dias exibidos)</span>` : ''}</td>
+      <td class="r">${v(t.eE, 'ent')}</td><td class="r">${v(t.eS, 'sai')}</td><td class="r">${v(t.sE, 'ent')}</td><td class="r">${v(t.sS, 'sai')}</td>
+      <td class="r">${_aeDifHtml((t.eE - t.eS) - (t.sE - t.sS))}</td><td></td></tr></tfoot></table></div>
+    <div class="ae-legenda"><span><b>Diferença do dia</b> = resultado do banco − resultado do sistema</span></div>`;
+}
+
+// ── Excel ──
+async function aeExportarExcel() {
+  if (!_aeExt || !_aeUltimo) { alert('Importe um extrato e escolha a conta antes de exportar.'); return; }
+  const U = _aeUltimo;
+  const ok = await ccImpCarregarXLSX().then(() => true, () => false);
+  if (!ok || !window.XLSX) { alert('Não foi possível carregar o gerador de planilhas. Verifique sua conexão e tente novamente.'); return; }
+  const n = c => c / 100;
+  const t = U.tot;
+  const sem = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/^💡\s*/, '');
+  const a0 = [['Análise de Extrato Financeiro'], ['Conta', getBancoNome(U.bancoId)], ['Extrato', _aeExt.arquivo], ['Período analisado', U.F.rot],
+    ['Data usada no sistema', _aeOp.por === 'venc' ? 'Vencimento' : 'Pagamento / recebimento'], [],
+    ['', 'Banco (extrato)', 'Sistema', 'Diferença (banco − sistema)'],
+    ['Entradas', n(t.eE), n(t.sE), n(t.eE - t.sE)], ['Saídas', n(t.eS), n(t.sS), n(t.eS - t.sS)],
+    ['Resultado', n(t.eE - t.eS), n(t.sE - t.sS), n((t.eE - t.eS) - (t.sE - t.sS))]];
+  if (U.saldo) a0.push(['Saldo em ' + fmtDate(U.saldo.data), n(U.saldo.banco), n(U.saldo.sis), n(U.saldo.banco - U.saldo.sis)]);
+  a0.push([], ['Dias com diferença', U.nDif + ' de ' + U.lista.length], ['Lançamentos do banco conferidos', U.nConf + ' de ' + U.nBanco],
+    ['Estão no banco, faltam no sistema', U.pendE.length], ['Estão no sistema, não no banco', U.pendS.length]);
+  const a1 = [['Dia', 'Banco entradas', 'Banco saídas', 'Sistema entradas', 'Sistema saídas', 'Diferença do dia', 'Situação', 'Faltam no sistema', 'Não estão no banco']];
+  U.lista.forEach(g => a1.push([fmtDate(g.d), n(g.eE), n(g.eS), n(g.sE), n(g.sS), n(g.dL), g.dif ? 'Diferença' : 'Confere', g.pE, g.pS]));
+  const rot = { 'ok': 'Conferido', 'ok-dia': 'Conferido em outra data', 'grupo': 'Conferido por soma', 'so-extrato': 'Falta no sistema', 'so-sistema': 'Não está no banco', 'rdc': 'Aplicação/resgate' };
+  const a2 = [['Data', 'Origem', 'Tipo', 'Lançamento', 'Complemento', 'Valor', 'Situação', 'Correspondente / pista']];
+  U.Ef.concat(U.Sf).sort((a, b) => a.data.localeCompare(b.data) || a.lado.localeCompare(b.lado)).forEach(x => a2.push([
+    fmtDate(x.data), x.lado === 'E' ? 'Banco' : 'Sistema', x.mov === 'entrada' ? 'Entrada' : 'Saída', _aeTitulo(x), _aeSub(x),
+    x.mov === 'entrada' ? x.valor : -x.valor, rot[_aeSt(x)], sem(_aeCorr(x, U.mapa))]));
+  const ws0 = XLSX.utils.aoa_to_sheet(a0), ws1 = XLSX.utils.aoa_to_sheet(a1), ws2 = XLSX.utils.aoa_to_sheet(a2);
+  ws0['!cols'] = [{ wch: 34 }, { wch: 18 }, { wch: 18 }, { wch: 26 }];
+  ws1['!cols'] = [{ wch: 12 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 11 }, { wch: 16 }, { wch: 17 }];
+  ws2['!cols'] = [{ wch: 11 }, { wch: 9 }, { wch: 8 }, { wch: 42 }, { wch: 50 }, { wch: 14 }, { wch: 24 }, { wch: 70 }];
+  const fmt = (ws, cols, r0) => { const rg = XLSX.utils.decode_range(ws['!ref']); for (let r = r0; r <= rg.e.r; r++) cols.forEach(c => { const a = ws[XLSX.utils.encode_cell({ r, c })]; if (a && typeof a.v === 'number') a.z = '#,##0.00;[Red]-#,##0.00'; }); };
+  fmt(ws0, [1, 2, 3], 7); fmt(ws1, [1, 2, 3, 4, 5], 1); fmt(ws2, [5], 1);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws0, 'Resumo');
+  XLSX.utils.book_append_sheet(wb, ws1, 'Dia a dia');
+  XLSX.utils.book_append_sheet(wb, ws2, 'Lançamentos');
+  XLSX.writeFile(wb, 'Analise_Extrato_' + U.F.de + (U.F.ate !== U.F.de ? '_a_' + U.F.ate : '') + '.xlsx');
+}
+
+</script>
 </body>
 </html>
