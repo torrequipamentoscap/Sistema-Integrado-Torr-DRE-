@@ -4313,6 +4313,14 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
       </div>
     </div>
     <div id="l-parcela-dates" style="display:none;margin-bottom:16px;">
+      <div id="l-dre-base-wrap" style="margin-bottom:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+        <label for="l-dre-base" style="font-size:12.5px;font-weight:700;color:#334155;display:block;margin-bottom:6px;">Lançar as parcelas na DRE por</label>
+        <select id="l-dre-base" onchange="dreBaseHint('l')" style="max-width:420px">
+          <option value="vencimento" selected>Vencimento — cada parcela no mês em que vence</option>
+          <option value="competencia">Competência — valor total no mês da compra</option>
+        </select>
+        <div id="l-dre-base-hint" style="font-size:12px;color:#64748b;margin-top:6px;line-height:1.4"></div>
+      </div>
       <div style="font-size:12px;font-weight:600;color:#ea580c;margin-bottom:10px;padding:8px 12px;background:#fff1e6;border-radius:6px;border-left:3px solid #ea580c;">
         📅 Datas de vencimento de cada parcela (opcional — substitui a geração automática mensal)
       </div>
@@ -4958,11 +4966,14 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
           </div>
         </div>
     <div id="edit-parcela-dates" style="display:none;margin-bottom:16px;">
-      <label id="edit-dre-venc-wrap" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
-        <input type="checkbox" id="edit-dre-venc" style="width:16px;height:16px;margin:2px 0 0;accent-color:#ea580c;flex-shrink:0;" />
-        <span style="font-size:12.5px;line-height:1.4;color:#334155;"><b>DRE pelo vencimento</b><br>
-        <span style="color:#64748b">A 1ª parcela fica na competência (mês da data da compra) e as demais entram na DRE no mês de vencimento de cada uma. Desligado: o valor total fica no mês da compra.</span></span>
-      </label>
+      <div id="edit-dre-base-wrap" style="margin-bottom:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+        <label for="edit-dre-base" style="font-size:12.5px;font-weight:700;color:#334155;display:block;margin-bottom:6px;">Lançar as parcelas na DRE por</label>
+        <select id="edit-dre-base" onchange="dreBaseHint('edit')" style="max-width:420px">
+          <option value="vencimento" selected>Vencimento — cada parcela no mês em que vence</option>
+          <option value="competencia">Competência — valor total no mês da compra</option>
+        </select>
+        <div id="edit-dre-base-hint" style="font-size:12px;color:#64748b;margin-top:6px;line-height:1.4"></div>
+      </div>
       <div style="font-size:12px;font-weight:600;color:#ea580c;margin-bottom:10px;padding:8px 12px;background:#fff1e6;border-radius:6px;border-left:3px solid #ea580c;">
         📅 Datas de vencimento de cada parcela (opcional)
       </div>
@@ -8048,8 +8059,24 @@ async function saveLancamento() {
     parcela_datas: parcelas > 1 ? buildParcelaDatasPayload('l-parcela-dates', parcelas) : null
   };
   if (parcelas > 1 && pago === 'sim') lanc.parcela_datas = _parcelasTodasQuitadas(lanc.parcela_datas, parcelas, dtpago);
-  const rL = await sbFetch('lancamentos', 'POST', lanc);
+  // "Lançar as parcelas na DRE por": Vencimento (padrão) grava dre_pelo_venc.
+  const _selDVNovo = document.getElementById('l-dre-base');
+  if (parcelas > 1 && _selDVNovo && _selDVNovo.value === 'vencimento') lanc.dre_pelo_venc = true;
+  let rL = await sbFetch('lancamentos', 'POST', lanc);
+  let _semColDreVenc = false;
+  if (!rL && lanc.dre_pelo_venc) {
+    const det = String((_sbUltimoErro && _sbUltimoErro.detalhe) || '').toLowerCase();
+    if (/dre_pelo_venc|column|schema/.test(det)) {
+      delete lanc.dre_pelo_venc;
+      rL = await sbFetch('lancamentos', 'POST', lanc);
+      if (rL) _semColDreVenc = true;
+    }
+  }
   if(!rL) { alert('❌ Erro ao salvar lançamento.' + sbErroDetalhe()); return; }
+  if (_semColDreVenc && !window._avisoDreVencCol) {
+    window._avisoDreVencCol = true;
+    alert('Lançamento salvo, mas a DRE vai mostrar o valor total no mês da compra: falta uma coluna no banco de dados para guardar a opção "Vencimento".\n\nNo Supabase → SQL Editor, rode uma única vez:\n\nalter table lancamentos add column if not exists dre_pelo_venc boolean default false;\n\nDepois recarregue o sistema e salve de novo os lançamentos parcelados que quiser ajustar.');
+  }
   _compPendente = null;
   db.lancamentos.push(lanc);
   if (_pend) await aplicarComposicao('pagar', lanc, Array.from({ length: parcelas }, (_, i) => i + 1), _pend);
@@ -8076,6 +8103,8 @@ function clearLancamento() {
   const grid = document.getElementById('l-parcela-dates-grid');
   if(container) container.style.display='none';
   if(grid) grid.innerHTML='';
+  const _dvNovo = document.getElementById('l-dre-base');
+  if (_dvNovo) { _dvNovo.value = 'vencimento'; dreBaseHint('l'); }
   // Reset conta fixa
   const fixaEl = document.getElementById('l-fixa');
   if (fixaEl) fixaEl.checked = false;
@@ -8994,8 +9023,8 @@ function editLancamento(id) {
   populateDreCatSelects();
   const ecd = document.getElementById('edit-catdre');
   if (ecd) { ecd.innerHTML = _optsCategoriaLanc('saida', l.cat_dre || ''); ecd.value = l.cat_dre || ''; }
-  const _chkDreVenc = document.getElementById('edit-dre-venc');
-  if (_chkDreVenc) _chkDreVenc.checked = !!l.dre_pelo_venc;
+  const _selDreBase = document.getElementById('edit-dre-base');
+  if (_selDreBase) { _selDreBase.value = l.dre_pelo_venc ? 'vencimento' : 'competencia'; dreBaseHint('edit'); }
   // Datas manuais de parcelas no modal
   if (l.parcelas > 1) {
     toggleParcelaDates('edit-parcelas', 'edit-parcela-dates');
@@ -9096,13 +9125,13 @@ async function updateLancamento() {
   }
   // DRE pelo vencimento (só faz sentido parcelado). Precisa da coluna
   // dre_pelo_venc na tabela lancamentos (criada uma única vez no Supabase).
-  const _chkDV = document.getElementById('edit-dre-venc');
-  const _dreVenc = !!(_chkDV && _chkDV.checked && l.parcelas > 1);
+  const _selDV = document.getElementById('edit-dre-base');
+  const _dreVenc = !!(_selDV && _selDV.value === 'vencimento' && l.parcelas > 1);
   const _colDreVenc = db.lancamentos.some(x => x && Object.prototype.hasOwnProperty.call(x, 'dre_pelo_venc'));
   if (_dreVenc && !_colDreVenc) {
     Object.keys(l).forEach(k => { if (!(k in _origLanc)) delete l[k]; });
     Object.assign(l, _origLanc);
-    alert('Para usar "DRE pelo vencimento" é preciso criar a coluna no banco de dados uma única vez.\n\nNo Supabase → SQL Editor, rode:\n\nalter table lancamentos add column if not exists dre_pelo_venc boolean default false;\n\nDepois recarregue o sistema e salve de novo.');
+    alert('Para lançar as parcelas na DRE pelo vencimento é preciso criar a coluna no banco de dados uma única vez.\n\nNo Supabase → SQL Editor, rode:\n\nalter table lancamentos add column if not exists dre_pelo_venc boolean default false;\n\nDepois recarregue o sistema e salve de novo.');
     return;
   }
   if (_colDreVenc) l.dre_pelo_venc = _dreVenc;
@@ -11903,14 +11932,23 @@ function calcularDespesasCpsvParaMetas(ano) {
 // Calcula, para cada mês do ano, o REALIZADO de Venda, CPV, Margem de
 // Contribuição e Lucro Líquido — seguindo exatamente a mesma lógica do DRE
 // (inclusive a variação de estoque somada ao CPV).
-// DRE pelo vencimento (opção do lançamento parcelado): a 1ª parcela fica na
-// competência (data da compra) e as demais no mês de vencimento de cada uma.
+// DRE pelo vencimento (opção do lançamento parcelado): cada parcela, inclusive
+// a 1ª, entra na DRE no mês do seu próprio vencimento.
 // Retorna null quando o lançamento segue a regra normal (total na competência).
 function _dreParcelasPorVenc(l, mapaParc) {
   if (!l || !l.dre_pelo_venc || (l.parcelas || 1) <= 1) return null;
   const ps = (mapaParc.get(l.id) || []).slice().sort((a, b) => a.parcIdx - b.parcIdx);
   if (!ps.length) return null;
-  return ps.map(pc => ({ data: pc.parcIdx === 1 ? (l.dtcompra || pc.venc) : (pc.venc || l.dtcompra), valor: pc.valParc || 0, pc }));
+  return ps.map(pc => ({ data: pc.venc || l.dtcompra, valor: pc.valParc || 0, pc }));
+}
+// Texto de ajuda da escolha "Lançar as parcelas na DRE por" (prefixo l / edit)
+function dreBaseHint(pref) {
+  const sel = document.getElementById(pref + '-dre-base');
+  const hint = document.getElementById(pref + '-dre-base-hint');
+  if (!sel || !hint) return;
+  hint.textContent = sel.value === 'vencimento'
+    ? 'Cada parcela aparece na DRE no mês do seu vencimento (use as datas abaixo para ajustar).'
+    : 'O valor total aparece na DRE no mês da Data da Compra. As parcelas continuam com seus vencimentos no Contas a Pagar.';
 }
 function _dreMapaParcelasPagar() {
   const mapa = new Map();
@@ -12698,6 +12736,7 @@ function toggleParcelaDates(selectId, containerid) {
   const dataBase = (dtprevEl && dtprevEl.value) ? dtprevEl.value : ((dtiniEl && dtiniEl.value) ? dtiniEl.value : '');
 
   container.style.display = '';
+  if (typeof dreBaseHint === 'function') dreBaseHint(prefix);
   // Rebuild grid with date + valor inputs per parcela
   grid.innerHTML = Array.from({length: n}, (_, i) => {
     const vencSugerido = dataBase ? (parcelaVencimento(dataBase, i+1, n) || '') : '';
@@ -15731,8 +15770,7 @@ function renderDre() {
       });
       return;
     }
-    // DRE pelo vencimento (opção do lançamento): 1ª parcela na competência,
-    // demais no mês de vencimento de cada parcela
+    // DRE pelo vencimento (opção do lançamento): cada parcela no mês do seu vencimento
     if (l.dre_pelo_venc && (l.parcelas || 1) > 1) {
       if (!_mapaParcDreVenc) _mapaParcDreVenc = _dreMapaParcelasPagar();
       const rat = _dreParcelasPorVenc(l, _mapaParcDreVenc);
@@ -15751,7 +15789,7 @@ function renderDre() {
           if (catIdR && valoresCatMes[mr][catIdR] !== undefined) valoresCatMes[mr][catIdR] += r.valor;
           itensMes[mr][grupoIdR].push({
             id: l.id, tipo: 'pagar', data: r.data,
-            nome: getFornNome(l.forn) + ` (parc. ${r.pc.parcIdx}/${r.pc.totalParc}${r.pc.parcIdx === 1 ? ' · competência' : ' · vencimento'})`,
+            nome: getFornNome(l.forn) + ` (parc. ${r.pc.parcIdx}/${r.pc.totalParc} · vencimento)`,
             prod: l.prod ? getProdNome(l.prod) : '', valor: r.valor,
             status: r.pc.isPago ? 'Pago' : 'A Pagar', catId: catIdR || null, parc: r.pc.parcIdx
           });
