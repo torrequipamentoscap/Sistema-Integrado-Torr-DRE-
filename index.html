@@ -1107,6 +1107,104 @@ th.ef-th { padding:8px 8px 8px 12px; }
   max-height: 1400px;
   opacity: 1;
 }
+/* ── FATURAMENTO DIÁRIO x META (Dashboard) ── */
+.fdm-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.fdm-sub { font-size:12px; color:#a8a29e; margin-top:4px; }
+.fdm-ctrls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.fdm-seg { display:inline-flex; background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:2px; }
+.fdm-seg button { background:none; border:none; font:inherit; font-size:12px; font-weight:600; color:var(--text2); padding:5px 12px; border-radius:6px; cursor:pointer; }
+.fdm-seg button.on { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.fdm-base-lbl { display:flex; align-items:center; gap:6px; margin:0; font-size:12px; white-space:nowrap; }
+.fdm-base-lbl select { width:auto; padding:5px 8px; font-size:12px; }
+.fdm-aviso { font-size:12.5px; color:#92400e; background:#fef3e2; border:1px solid #fde68a; border-radius:8px; padding:9px 12px; margin-bottom:14px; }
+.fdm-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:18px; }
+.fdm-tile { background:var(--bg3); border-radius:10px; padding:12px 14px; border-left:3px solid var(--border2); }
+.fdm-tile-rot { font-size:11px; font-weight:600; color:#a8a29e; text-transform:uppercase; letter-spacing:.5px; display:flex; align-items:center; gap:6px; }
+.fdm-tile-val { font-family:'DM Mono',monospace; font-size:19px; font-weight:700; color:#1f2937; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fdm-tile-nota { font-size:11px; color:#a8a29e; margin-top:2px; }
+.fdm-dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.fdm-chart-wrap { position:relative; height:320px; }
+.fdm-tbl-wrap { max-height:520px; overflow:auto; border:1px solid #f5f4f2; border-radius:10px; }
+.fdm-tbl { width:100%; border-collapse:collapse; font-size:13px; }
+.fdm-tbl th { white-space:nowrap; }
+.fdm-tbl th.num, .fdm-tbl td.num { text-align:right; }
+.fdm-tbl td { padding:8px 12px; font-family:'DM Mono',monospace; font-size:12.5px; white-space:nowrap; }
+.fdm-tbl td.dia { font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; }
+.fdm-tbl td.dia small { color:#a8a29e; font-weight:500; margin-left:6px; }
+.fdm-tbl tbody tr:hover { background:#faf9f8; }
+.fdm-tbl tr.fdm-hoje td { background:#fff1e6; }
+.fdm-tbl tr.fdm-hoje td.dia::after { content:'hoje'; margin-left:8px; font-size:10px; font-weight:700; color:#fff; background:var(--accent); padding:1px 6px; border-radius:8px; }
+.fdm-tbl tr.fdm-folga td { color:#a8a29e; }
+.fdm-tbl tr.fdm-futuro td { color:#a8a29e; }
+.fdm-tbl tfoot td { position:sticky; bottom:0; background:#f5f4f2; font-weight:700; border-top:2px solid var(--border); }
+.fdm-pct { display:inline-block; min-width:58px; text-align:center; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:10px; }
+.fdm-pct.ok { color:#15803d; background:#e7f6ec; }
+.fdm-pct.med { color:#b45309; background:#fef3e2; }
+.fdm-pct.ruim { color:#b91c1c; background:#fde8e8; }
+.fdm-pct.nd { color:#a8a29e; background:transparent; }
+.fdm-nota { font-size:11px; color:#a8a29e; margin-top:10px; line-height:1.5; }
+@media (max-width: 700px) { .fdm-chart-wrap { height:260px; } .fdm-tile-val { font-size:17px; } }
+
+/* ── DRE PROJETADO ── */
+.dp-rascunho { margin-top:12px; padding:8px 12px; border-radius:8px; background:#fef3e2; border:1px solid #fde68a; color:#92400e; font-size:12.5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.dp-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:16px; }
+.dp-kpi { background:#fff; border:1px solid var(--border); border-radius:var(--radius2); padding:16px 18px; box-shadow:0 1px 4px rgba(26,62,122,0.06); }
+.dp-kpi-rot { font-size:11px; font-weight:600; color:#a8a29e; text-transform:uppercase; letter-spacing:.5px; }
+.dp-kpi-val { font-family:'DM Mono',monospace; font-size:22px; font-weight:700; color:#1f2937; margin:6px 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dp-kpi-sub { font-size:12px; color:#57534e; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.dp-legenda { font-size:11.5px; color:#a8a29e; margin:0 0 12px; line-height:1.6; }
+.dp-var { display:inline-block; font-family:'DM Mono',monospace; font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:10px; white-space:nowrap; }
+.dp-var.pos { color:#15803d; background:#e7f6ec; }
+.dp-var.neg { color:#b91c1c; background:#fde8e8; }
+.dp-var.nd { color:#a8a29e; background:transparent; font-weight:500; }
+.dp-table th.dp-grp { text-align:center !important; border-bottom:1px solid #e7e5e4; }
+.dp-table thead tr:nth-child(2) th { text-align:right !important; min-width:0 !important; }
+.dp-table thead tr:first-child th:first-child { min-width:200px; }
+.dp-table th.dp-sep, .dp-table td.dp-sep { border-left:1px solid #e7e5e4; }
+.dp-table td.dp-av { color:#a8a29e; font-size:11px; }
+.dp-table tr.dp-row-varest td { color:#a8a29e; font-style:italic; }
+.dp-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.dp-tool { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:#57534e; }
+.dp-tool-rot { white-space:nowrap; }
+.dp-edit th { white-space:nowrap; }
+.dp-edit td { padding:3px 4px !important; }
+.dp-edit td:first-child { padding-left:10px !important; min-width:190px; }
+.dp-edit input.dp-in { width:100%; min-width:92px; text-align:right; font-family:'DM Mono',monospace; font-size:12px; padding:5px 7px; border:1px solid #e7e5e4; border-radius:6px; background:#fff; }
+.dp-edit input.dp-in:focus { border-color:#ea580c; outline:none; box-shadow:0 0 0 2px #fff1e6; }
+.dp-edit input.dp-pct { width:62px; min-width:62px; }
+.dp-edit select.dp-modo { width:auto; padding:4px 6px; font-size:11.5px; }
+.dp-edit .dp-calc { display:block; text-align:right; color:#a8a29e; font-family:'DM Mono',monospace; font-size:12px; padding:5px 7px; }
+.dp-edit .dp-tipo { font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:6px; margin-left:6px; text-transform:uppercase; }
+.dp-edit .dp-tipo.ent { color:#166534; background:#dcfce7; }
+.dp-edit .dp-tipo.sai { color:#b91c1c; background:#fde8e8; }
+.dp-edit .dp-acao { background:none; border:1px solid #e7e5e4; border-radius:6px; cursor:pointer; padding:3px 7px; font-size:12px; color:#57534e; }
+.dp-edit .dp-acao:hover { border-color:#ea580c; color:#ea580c; }
+.dp-edit tfoot td { background:#faf9f7; font-weight:700; padding:8px 10px !important; border-top:2px solid #e7e5e4; }
+
+.dp-rot { font-size:11px; color:#a8a29e; font-weight:600; text-transform:uppercase; letter-spacing:.6px; white-space:nowrap; }
+.dp-proj td:first-child { min-width:260px; }
+.dp-proj-edit td.dp-td-in { padding:3px 4px; }
+.dp-proj-edit td:first-child { min-width:330px; }
+.dp-proj input.dp-in { width:100%; min-width:92px; text-align:right; font-family:'DM Mono',monospace; font-size:12px; padding:5px 7px; border:1px solid #e7e5e4; border-radius:6px; background:#fff; }
+.dp-proj input.dp-in:focus { border-color:#ea580c; outline:none; box-shadow:0 0 0 2px #fff1e6; }
+.dp-proj input.dp-pct { width:58px; min-width:58px; padding:3px 6px; }
+.dp-proj .dp-nc { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dp-proj .dp-rt { display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#a8a29e; flex-shrink:0; }
+.dp-proj select.dp-modo { width:auto; padding:2px 4px; font-size:11px; }
+.dp-proj .dp-acao { background:none; border:1px solid #e7e5e4; border-radius:6px; cursor:pointer; padding:1px 6px; font-size:12px; color:#a8a29e; }
+.dp-proj .dp-acao:hover { border-color:#ea580c; color:#ea580c; }
+.dp-proj tr.dp-row-cat td:first-child { padding-left:26px; font-weight:400; color:#78716c; font-size:11px; }
+.dp-table tr.dp-row-cat td { font-size:11px; color:#78716c; }
+.dp-table tr.dp-row-cat td:first-child { padding-left:40px; }
+.dp-table tr.dp-row-varest small { color:#a8a29e; font-size:10px; }
+
+.dp-proj-real th.dp-c-p, .dp-proj-real td.dp-c-p { border-left:1px solid #e7e5e4; }
+.dp-proj-real thead tr:nth-child(2) th { font-size:10px; text-align:right; min-width:0; }
+.dp-proj-real th.dp-grp { text-align:center !important; }
+.dp-proj-real td.dp-c-r { background:#fcfbfa; }
+.dp-proj-real td.dp-c-x { padding-left:4px; padding-right:8px; }
+.dp-proj-real td.dp-c-x .dp-var { font-size:10.5px; padding:1px 5px; }
+
 /* ── FRASE DO DIA (Dashboard) ── */
 .frase-dia {
   position:relative;
@@ -2376,6 +2474,10 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
           Análise por Categoria
         </div>
+        <div class="nav-sub-item" onclick="showPage('dre-projetado')" id="nav-dre-projetado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6" stroke-dasharray="3 2"/><path d="M7 17l4-3 3 2 6-5"/></svg>
+          DRE Projetado
+        </div>
         <div class="nav-sub-item" onclick="showPage('ppr')" id="nav-ppr">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>
           PPR — Participação
@@ -3484,6 +3586,126 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 
     </div>
 
+    <!-- ══ DRE PROJETADO x REALIZADO ══ -->
+    <div class="page" id="page-dre-projetado">
+      <div class="page-header"><div><div class="page-title">DRE Projetado <span class="empresa-tag"></span></div><div class="page-sub" style="margin-bottom:0">DRE projetada no mesmo modelo da DRE real, comparada com o realizado e com a variação em R$ e %</div></div><div class="pdf-acoes"><button class="btn-pdf" onclick="imprimirDreProjetado()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button></div></div>
+
+      <div class="card" style="padding:14px 20px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:#a8a29e;font-weight:600;text-transform:uppercase;letter-spacing:.6px;">Ano:</span>
+          <select id="dp-ano" onchange="dpTrocarAno()" style="width:110px;padding:6px 10px;font-size:13px;"></select>
+          <div class="tab-row" style="margin:0 0 0 auto;">
+            <button type="button" class="tab-btn" id="dp-tab-proj" onclick="dpSetAba('proj')">📋 DRE Projetada</button>
+            <button type="button" class="tab-btn" id="dp-tab-comp" onclick="dpSetAba('comp')">📊 Projetado x Realizado</button>
+          </div>
+        </div>
+        <div id="dp-aviso-rascunho" class="dp-rascunho" style="display:none">⚠️ A DRE Projetada tem alterações <b>não salvas</b>. <button class="btn btn-primary btn-sm" onclick="dpSalvar()">💾 Salvar agora</button></div>
+      </div>
+
+      <!-- ABA 1: DRE PROJETADA (mesmo modelo da DRE real) -->
+      <div id="dp-aba-proj">
+        <div class="card" style="padding:14px 20px;margin-bottom:16px;">
+          <div class="dre-opcoes-row" style="margin-top:0;padding-top:0;border-top:none;">
+            <span class="dp-rot">Modo:</span>
+            <span class="fdm-seg" id="dp-modo-tela">
+              <button type="button" data-v="editar" onclick="dpSetModoTela('editar')">✏️ Editar valores</button>
+              <button type="button" data-v="ver" onclick="dpSetModoTela('ver')">👁 Visualizar</button>
+            </span>
+            <span class="dp-rot">Projetar por:</span>
+            <span class="dre-vis-seg" id="dp-nivel-seg" style="display:inline-flex;border:1px solid #e7e5e4;border-radius:8px;overflow:hidden;">
+              <button type="button" data-v="grupo" class="dre-vis-btn" onclick="dpSetNivel('grupo')" title="Digita direto na linha de cada grupo da DRE, sem categorias">📁 Grupo (sem categorias)</button>
+              <button type="button" data-v="categoria" class="dre-vis-btn" onclick="dpSetNivel('categoria')" title="Digita por categoria; o grupo é a soma">📂 Categoria</button>
+            </span>
+            <span class="dp-rot">Colunas:</span>
+            <span class="dre-vis-seg" id="dp-real-seg" style="display:inline-flex;border:1px solid #e7e5e4;border-radius:8px;overflow:hidden;">
+              <button type="button" data-v="0" class="dre-vis-btn" onclick="dpSetComReal(false)">Só projetado</button>
+              <button type="button" data-v="1" class="dre-vis-btn" onclick="dpSetComReal(true)" title="Cada mês com as colunas Projetado, Realizado e Variação">Projetado x Realizado</button>
+            </span>
+            <span class="dp-rot" id="dp-cats-rot">Exibir:</span>
+            <span class="dre-vis-seg" id="dp-cats-seg" style="display:inline-flex;border:1px solid #e7e5e4;border-radius:8px;overflow:hidden;">
+              <button type="button" data-v="0" class="dre-vis-btn" onclick="dpSetCats(false)">📁 Só grupos</button>
+              <button type="button" data-v="1" class="dre-vis-btn" onclick="dpSetCats(true)">📂 Com categorias</button>
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #f5f4f2;">
+            <span class="dp-rot">Meses visíveis:</span>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-1" checked onchange="renderDreProjetado()" />Jan</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-2" checked onchange="renderDreProjetado()" />Fev</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-3" checked onchange="renderDreProjetado()" />Mar</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-4" checked onchange="renderDreProjetado()" />Abr</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-5" checked onchange="renderDreProjetado()" />Mai</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-6" checked onchange="renderDreProjetado()" />Jun</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-7" checked onchange="renderDreProjetado()" />Jul</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-8" checked onchange="renderDreProjetado()" />Ago</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-9" checked onchange="renderDreProjetado()" />Set</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-10" checked onchange="renderDreProjetado()" />Out</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-11" checked onchange="renderDreProjetado()" />Nov</label>
+          <label class="dre-mes-chip"><input type="checkbox" id="dp-vm-12" checked onchange="renderDreProjetado()" />Dez</label>
+            <button class="btn btn-secondary btn-sm" onclick="dpMesesTodos(true)">Marcar todos</button>
+            <button class="btn btn-secondary btn-sm" onclick="dpMesesTodos(false)">Ocultar todos</button>
+          </div>
+          <div id="dp-ferramentas" style="margin-top:12px;padding-top:12px;border-top:1px solid #f5f4f2;">
+            <div class="dp-tools">
+              <div class="dp-tool">
+                <span class="dp-tool-rot">Preencher com a DRE realizada de</span>
+                <select id="dp-copia-ano" style="width:96px;padding:5px 8px;font-size:12px;"></select>
+                <span class="dp-tool-rot">reajustada em</span>
+                <input id="dp-copia-reaj" type="text" inputmode="decimal" value="0" style="width:64px;padding:5px 8px;font-size:12px;text-align:right;" /> %
+                <button class="btn btn-secondary btn-sm" onclick="dpPreencherDoRealizado()">Aplicar</button>
+              </div>
+              <div class="dp-tool">
+                <button class="btn btn-secondary btn-sm" onclick="dpReceitaDasMetas()" title="Usa as metas de Venda cadastradas em ⚙️ Definir Metas (Dashboard) como Receita projetada">🎯 Receita = Metas de Venda</button>
+                <button class="btn btn-secondary btn-sm" onclick="dpLimpar()">Limpar projeção</button>
+                <button class="btn btn-primary btn-sm" onclick="dpSalvar()">💾 Salvar projeção</button>
+              </div>
+            </div>
+            <div class="dp-legenda" style="margin:10px 0 0;">Digite os valores sempre positivos (a DRE aplica o sinal de Entrada/Saída). Em <b>Projetar por Grupo</b> cada grupo é digitado direto na sua linha, sem categorias; em <b>Categoria</b> o grupo é a soma das categorias + "(Outros / sem categoria)". Em <b>Colunas: Projetado x Realizado</b> cada mês mostra Projetado, Realizado e Var. (o realizado vem da DRE real). Em <b>% Rec.</b> a linha é calculada todo mês sobre a Receita projetada; <b>⇉</b> repete o valor de janeiro no ano todo. A Variação do Estoque (+ ou −) é somada ao CPV, igual à DRE real. Subtotais, %, Resultado e Ponto de Equilíbrio são calculados automaticamente.</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:20px;overflow-x:auto;">
+          <div id="dp-proj-wrap"></div>
+        </div>
+      </div>
+
+      <!-- ABA 2: PROJETADO x REALIZADO -->
+      <div id="dp-aba-comp" style="display:none">
+        <div class="card" style="padding:14px 20px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <span class="dp-rot">Período:</span>
+            <select id="dp-mes" onchange="renderDreProjetado()" style="width:150px;padding:6px 10px;font-size:13px;">
+              <option value="0">Ano inteiro</option>
+              <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
+              <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option>
+              <option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option>
+              <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+            </select>
+            <span class="fdm-seg" id="dp-visao">
+              <button type="button" data-v="mes" onclick="dpSetVisao('mes')" title="Compara só o mês escolhido">Só o mês</button>
+              <button type="button" data-v="acum" onclick="dpSetVisao('acum')" title="Soma de janeiro até o mês escolhido">Acumulado até o mês</button>
+            </span>
+            <span class="dp-rot" id="dp-cats-rot2">Exibir:</span>
+            <span class="dre-vis-seg" style="display:inline-flex;border:1px solid #e7e5e4;border-radius:8px;overflow:hidden;" id="dp-cats-seg2">
+              <button type="button" data-v="0" class="dre-vis-btn" onclick="dpSetCats(false)">📁 Só grupos</button>
+              <button type="button" data-v="1" class="dre-vis-btn" onclick="dpSetCats(true)">📂 Com categorias</button>
+            </span>
+          </div>
+        </div>
+        <div id="dp-kpis" class="dp-kpis"></div>
+        <div class="card" style="margin-bottom:20px;overflow-x:auto;">
+          <div class="card-title" style="margin-bottom:6px;">DRE Projetado x Realizado <span id="dp-per-lbl" style="font-weight:400;color:#a8a29e;text-transform:none;letter-spacing:0;"></span></div>
+          <div class="dp-legenda">Variação = Realizado − Projetado, pelo efeito no resultado: <span class="dp-var pos">▲ verde</span> melhor que o projetado (receita maior ou custo menor) · <span class="dp-var neg">▼ vermelho</span> pior que o projetado. AV% = análise vertical (% sobre a receita). Linhas de % mostram a variação em pontos percentuais (p.p.). O realizado segue as mesmas opções da tela Demonstrativo (DRE).</div>
+          <div id="dp-tabela-wrap"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div class="card-title" style="margin:0;">Projetado x Realizado por mês</div>
+            <label class="fdm-base-lbl">Linha da DRE <select id="dp-graf-linha" onchange="dpRenderGrafico()" style="min-width:220px;"></select></label>
+          </div>
+          <div style="position:relative;height:300px;"><canvas id="chart-dre-proj" aria-label="Gráfico mensal do valor projetado e realizado da linha escolhida da DRE"></canvas></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ══ DRE ANÁLISE POR CATEGORIA ══ -->
     <div class="page" id="page-dre-analise-cat">
       <div class="page-header"><div><div class="page-title">Análise por Grupo e Categoria</div><div class="page-sub" style="margin-bottom:0">Detalhamento mensal (Jan–Dez) de cada categoria, organizada por grupo do DRE</div></div><button class="btn-pdf" onclick="imprimirAnaliseCategoria()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button></div>
@@ -4063,7 +4285,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
       <div class="grid4" id="dash-kpis-top" style="margin-bottom:20px;"></div>
 
       <!-- Filtro de ano/mês dos gráficos -->
-      <div class="card" style="padding:16px 24px;">
+      <div class="card" style="padding:16px 24px;margin-bottom:16px;">
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
           <span style="font-size:12px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Filtro dos Gráficos:</span>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -4081,7 +4303,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
               <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
             </select>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:none;align-items:center;gap:8px;">
             <label style="margin:0;font-size:12px;white-space:nowrap;">Produto (Compras e A Pagar)</label>
             <select id="dash-prod" onchange="renderDashCharts();" style="width:170px;">
               <option value="">Todos</option>
@@ -4090,6 +4312,56 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
         </div>
       </div>
 
+
+      <!-- ══ FATURAMENTO DIÁRIO x META ══ -->
+      <div class="card fdm-card">
+        <div class="fdm-head">
+          <div>
+            <div class="card-title" style="margin:0;">📈 Faturamento Diário x Meta</div>
+            <div id="fdm-sub" class="fdm-sub"></div>
+          </div>
+          <div class="fdm-ctrls">
+            <div class="fdm-seg" id="fdm-visao">
+              <button type="button" data-v="diario" onclick="fdmSetVisao('diario')">Diário</button>
+              <button type="button" data-v="acumulado" onclick="fdmSetVisao('acumulado')">Acumulado</button>
+            </div>
+            <label class="fdm-base-lbl">Meta diária em
+              <select id="fdm-base" onchange="fdmSetBase(this.value)">
+                <option value="corridos">Dias corridos</option>
+                <option value="segsab">Seg a Sáb</option>
+                <option value="segsex">Seg a Sex</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="fdm-aviso" class="fdm-aviso" style="display:none"></div>
+        <div id="fdm-tiles" class="fdm-tiles"></div>
+        <div class="fdm-chart-wrap"><canvas id="chart-fat-diario" aria-label="Gráfico de linha do faturamento por dia e da meta por dia"></canvas></div>
+      </div>
+
+      <!-- ══ TABELA FATURAMENTO x META POR DIA ══ -->
+      <div class="card">
+        <div class="card-title">📋 Faturamento x Meta por Dia <span id="fdm-tbl-per" style="font-weight:400;color:#a8a29e;text-transform:none;letter-spacing:0;"></span></div>
+        <div class="fdm-tbl-wrap">
+          <table class="fdm-tbl">
+            <thead><tr>
+              <th>Dia</th>
+              <th class="num">Faturamento Dia</th>
+              <th class="num">Meta Dia</th>
+              <th class="num">Realizado Dia</th>
+              <th class="num">Acumulado Dia</th>
+              <th class="num">Meta Acumulada</th>
+              <th class="num">Realizado Acum.</th>
+            </tr></thead>
+            <tbody id="fdm-tbody"></tbody>
+            <tfoot id="fdm-tfoot"></tfoot>
+          </table>
+        </div>
+        <div class="fdm-nota">Faturamento = vendas lançadas em Contas a Receber pela <b>data da venda</b>. Meta do mês = meta de <b>Venda</b> cadastrada em ⚙️ Definir Metas, dividida pelos dias escolhidos acima. Realizado = Faturamento ÷ Meta.</div>
+      </div>
+
+      <!-- Seções antigas do Dashboard — ocultas a pedido (mantidas no código para reativar se precisar) -->
+      <div id="dash-secoes-ocultas" style="display:none">
       <!-- Gráfico: Contas a Pagar x Receber -->
       <div class="card">
         <div class="card-title">Contas a Pagar x Receber (Jan–Dez)</div>
@@ -4160,6 +4432,8 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
           <span style="color:#57534e;font-style:italic;">Clique em um dia para ver os detalhes</span>
         </div>
       </div>
+
+      </div><!-- /dash-secoes-ocultas -->
 
       <!-- Faturamento / Recebimentos (oculto a pedido) -->
       <div class="grid2" style="display:none">
@@ -5887,6 +6161,7 @@ const PAGES_CONFIG = [
   { id:'dre-grupos',        label:'DRE Grupos',          grupo:'dre'     },
   { id:'dre-demonstrativo', label:'DRE Demonstrativo',   grupo:'dre'     },
   { id:'dre-analise-cat',   label:'DRE Análise por Categoria', grupo:'dre' },
+  { id:'dre-projetado',     label:'DRE Projetado',       grupo:'dre'     },
   { id:'ppr',               label:'PPR — Participação nos Resultados', grupo:'dre' },
 ];
 
@@ -6559,6 +6834,7 @@ function showPage(p) {
   if (p === 'dre-grupos')        { carregarDreGrupoClasses().then(renderDreGrupos); }
   if (p === 'dre-demonstrativo') { carregarVarEstoque().then(carregarDreGrupoClasses).then(carregarDreCatsEmprestimo).then(renderDre); }
   if (p === 'dre-analise-cat')   { popularCategoriasAnalise(); renderAnaliseCategoria(); }
+  if (p === 'dre-projetado')     { carregarVarEstoque().then(carregarDreGrupoClasses).then(carregarDreCatsEmprestimo).then(carregarDreMetas).then(carregarDreProjetado).then(dpAbrir); }
   if (p === 'ppr')               abrirPaginaPpr();
   if (p === 'usuarios')          renderUsuariosAdmin();
   if (p === 'backup')            { if (typeof renderBackupPage === 'function') { _bkEdit = null; renderBackupPage(true); } }
@@ -6609,6 +6885,7 @@ function renderPaginaAtual() {
   if (p === 'dre-grupos')        { carregarDreGrupoClasses().then(renderDreGrupos); }
   if (p === 'dre-demonstrativo') { carregarVarEstoque().then(carregarDreGrupoClasses).then(carregarDreCatsEmprestimo).then(renderDre); }
   if (p === 'dre-analise-cat')   { popularCategoriasAnalise(); renderAnaliseCategoria(); }
+  if (p === 'dre-projetado')     { carregarVarEstoque().then(carregarDreGrupoClasses).then(carregarDreCatsEmprestimo).then(carregarDreMetas).then(carregarDreProjetado).then(dpAbrir); }
   if (p === 'ppr')               abrirPaginaPpr();
   if (p === 'usuarios')          renderUsuariosAdmin();
   if (p === 'backup')            { if (typeof renderBackupPage === 'function') { _bkEdit = null; renderBackupPage(true); } }
@@ -12265,6 +12542,7 @@ async function salvarMetasDre() {
   }
   closeModal('modal-metas-dre');
   renderMetasGauges();
+  if (typeof renderFaturamentoDiario === 'function') renderFaturamentoDiario();
   alert('✅ Metas do DRE salvas.');
 }
 
@@ -12410,6 +12688,185 @@ function renderDashCharts() {
   if (pagarSub) pagarSub.textContent = prodFiltro ? `Produto (Pagar/Compras): ${prodLabel} — A Receber não é filtrado por produto` : '';
 
   renderGraficosFormas(ano, mesFiltro);
+  renderFaturamentoDiario();
+}
+
+// ══════════════════════════════════════════
+// FATURAMENTO DIÁRIO x META (Dashboard)
+// Faturamento do dia = soma das vendas (Contas a Receber) pela data da venda.
+// Meta do dia = meta mensal de "Venda" (⚙️ Definir Metas) ÷ dias do mês
+// escolhidos (corridos, Seg–Sáb ou Seg–Sex). Usa o "Filtro dos Gráficos".
+// ══════════════════════════════════════════
+const _FDM_DOW = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function _fdmIsoLocal(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function _fdmGet(k, def) { try { return localStorage.getItem(k) || def; } catch(e) { return def; } }
+function fdmSetVisao(v) { try { localStorage.setItem('477_fd_visao', v); } catch(e) {} renderFaturamentoDiario(); }
+function fdmSetBase(v)  { try { localStorage.setItem('477_fd_base', v); } catch(e) {} renderFaturamentoDiario(); }
+
+function calcularFaturamentoDiario(ano, mes, base) {
+  const nDias = new Date(ano, mes, 0).getDate();
+  const pref = `${ano}-${String(mes).padStart(2,'0')}-`;
+  const fat = Array(nDias).fill(0);
+  db.lancreceber.forEach(l => {
+    const d = l.dtvenda || l.dtcompra;
+    if (!d || !d.startsWith(pref)) return;
+    const dia = parseInt(d.slice(8, 10));
+    if (dia >= 1 && dia <= nDias) fat[dia-1] += (parseFloat(l.valor) || 0);
+  });
+  const mm = (dreMetas[ano] || {})[mes] || {};
+  const metaMes = parseFloat(mm.venda) || 0;
+  const conta = dow => base === 'segsex' ? (dow >= 1 && dow <= 5) : base === 'segsab' ? (dow >= 1 && dow <= 6) : true;
+  const hoje = _fdmIsoLocal(new Date());
+  const dias = [];
+  for (let i = 1; i <= nDias; i++) {
+    const dt = new Date(ano, mes-1, i);
+    dias.push({ dia:i, iso:_fdmIsoLocal(dt), dow:dt.getDay(), util:conta(dt.getDay()) });
+  }
+  const nUteis = dias.filter(d => d.util).length || 1;
+  // Dias "futuros" (sem barra/linha): depois de hoje E depois da última venda
+  // lançada no mês — assim vendas com data futura não ficam como pontos soltos.
+  let corte = hoje;
+  dias.forEach((d, i) => { if (fat[i] && d.iso > corte) corte = d.iso; });
+  let acum = 0, metaAcum = 0;
+  dias.forEach((d, i) => {
+    d.fat = fat[i];
+    d.meta = d.util ? metaMes / nUteis : 0;
+    acum += d.fat; metaAcum += d.meta;
+    d.acum = acum; d.metaAcum = metaAcum;
+    d.futuro = d.iso > corte;
+    d.hoje = d.iso === hoje;
+  });
+  return { dias, metaMes, nUteis, totalFat: acum, hoje };
+}
+
+function _fdmPct(real, meta) {
+  if (!meta) return '<span class="fdm-pct nd">—</span>';
+  const p = real / meta * 100;
+  const cls = p >= 100 ? 'ok' : p >= 80 ? 'med' : 'ruim';
+  return `<span class="fdm-pct ${cls}">${p.toFixed(1).replace('.', ',')}%</span>`;
+}
+
+function renderFaturamentoDiario() {
+  const cv = document.getElementById('chart-fat-diario');
+  if (!cv) return;
+  const anoEl = document.getElementById('dash-ano'), mesEl = document.getElementById('dash-mes');
+  const agora = new Date();
+  const ano = parseInt(anoEl && anoEl.value) || agora.getFullYear();
+  let mes = parseInt(mesEl && mesEl.value) || 0;
+  const mesAuto = !mes;
+  if (!mes) mes = (ano === agora.getFullYear()) ? agora.getMonth() + 1 : 12;
+
+  const base = _fdmGet('477_fd_base', 'corridos');
+  const visao = _fdmGet('477_fd_visao', 'diario');
+  const selBase = document.getElementById('fdm-base'); if (selBase) selBase.value = base;
+  document.querySelectorAll('#fdm-visao button').forEach(b => b.classList.toggle('on', b.dataset.v === visao));
+
+  const r = calcularFaturamentoDiario(ano, mes, base);
+  const per = `${meses[mes]} ${ano}`;
+  const baseTxt = { corridos:'dias corridos', segsab:'Seg a Sáb', segsex:'Seg a Sex' }[base] || 'dias corridos';
+  const sub = document.getElementById('fdm-sub');
+  if (sub) sub.textContent = `${per} · meta diária em ${baseTxt} (${r.nUteis} dias)` + (mesAuto ? ' · escolha um mês no filtro para ver outro período' : '');
+  const tper = document.getElementById('fdm-tbl-per'); if (tper) tper.textContent = '— ' + per;
+
+  const aviso = document.getElementById('fdm-aviso');
+  if (aviso) {
+    aviso.style.display = r.metaMes ? 'none' : '';
+    aviso.innerHTML = r.metaMes ? '' : `⚠️ Nenhuma meta de <b>Venda</b> cadastrada para ${per}. Clique em <b>⚙️ Definir Metas</b> (quadro Metas do Mês) para preencher a meta e ver a comparação.`;
+  }
+
+  // ── Quadros de resumo ──
+  const pctMes = r.metaMes ? r.totalFat / r.metaMes * 100 : null;
+  const falta = r.metaMes - r.totalFat;
+  const ehMesAtual = ano === agora.getFullYear() && mes === agora.getMonth() + 1;
+  const restantes = r.dias.filter(d => d.util && d.iso >= r.hoje).length;
+  const passados = r.dias.filter(d => d.iso <= r.hoje).length || r.dias.length;
+  let t5rot, t5val, t5nota;
+  if (ehMesAtual && r.metaMes && falta > 0 && restantes > 0) {
+    t5rot = 'Necessário por dia'; t5val = fmtBRL(falta / restantes); t5nota = `${restantes} dia${restantes === 1 ? '' : 's'} restante${restantes === 1 ? '' : 's'} (incluindo hoje)`;
+  } else {
+    const nd = ehMesAtual ? passados : r.dias.length;
+    t5rot = 'Média diária'; t5val = fmtBRL(r.totalFat / (nd || 1)); t5nota = `Faturado ÷ ${nd} dias`;
+  }
+  const corPct = pctMes == null ? '#a8a29e' : pctMes >= 100 ? '#16a34a' : pctMes >= 80 ? '#d97706' : '#dc2626';
+  const tile = (rot, val, nota, cor, dot) => `<div class="fdm-tile" style="border-left-color:${cor}">
+      <div class="fdm-tile-rot">${dot ? `<span class="fdm-dot" style="background:${cor}"></span>` : ''}${rot}</div>
+      <div class="fdm-tile-val" title="${val}">${val}</div><div class="fdm-tile-nota">${nota}</div></div>`;
+  const tiles = document.getElementById('fdm-tiles');
+  if (tiles) tiles.innerHTML =
+    tile('Faturado no mês', fmtBRL(r.totalFat), per, '#ea580c', true) +
+    tile('Meta do mês', r.metaMes ? fmtBRL(r.metaMes) : '—', r.metaMes ? `${fmtBRL(r.metaMes / r.nUteis)} por dia` : 'Sem meta cadastrada', '#2563eb', true) +
+    tile('Realizado', pctMes == null ? '—' : pctMes.toFixed(1).replace('.', ',') + '%', 'Faturado ÷ Meta do mês', corPct, false) +
+    tile(falta > 0 || !r.metaMes ? 'Falta para a meta' : 'Acima da meta', r.metaMes ? fmtBRL(Math.abs(falta)) : '—', r.metaMes ? (falta > 0 ? 'Meta − Faturado' : '🎉 Meta batida') : '', falta > 0 || !r.metaMes ? '#d6d3d1' : '#16a34a', false) +
+    tile(t5rot, t5val, t5nota, '#d6d3d1', false);
+
+  // ── Gráfico de linha ──
+  if (typeof Chart !== 'undefined') {
+    if (charts['chart-fat-diario']) charts['chart-fat-diario'].destroy();
+    const acumulado = visao === 'acumulado';
+    const labels = r.dias.map(d => String(d.dia).padStart(2, '0'));
+    const serieFat  = r.dias.map(d => d.futuro ? null : (acumulado ? d.acum : d.fat));
+    const serieMeta = r.dias.map(d => acumulado ? d.metaAcum : d.meta);
+    const temMeta = r.metaMes > 0;
+    charts['chart-fat-diario'] = new Chart(cv.getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets: [
+        { label: acumulado ? 'Faturado acumulado' : 'Faturado no dia', data: serieFat,
+          borderColor: '#ea580c', backgroundColor: gradientFill('#ea580c', 0.18, 0.02), fill: true,
+          borderWidth: 2, tension: 0.25, pointRadius: 3, pointHoverRadius: 6,
+          pointBackgroundColor: '#ea580c', pointBorderColor: '#fff', pointBorderWidth: 2, spanGaps: false },
+        ...(temMeta ? [{ label: acumulado ? 'Meta acumulada' : 'Meta do dia', data: serieMeta,
+          borderColor: '#2563eb', backgroundColor: '#2563eb', borderDash: [6, 4], fill: false,
+          borderWidth: 2, tension: 0, pointRadius: 0, pointHoverRadius: 5, stepped: acumulado ? false : 'middle' }] : [])
+      ] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#57534e', font: { size: 12 }, boxWidth: 16, boxHeight: 3,
+            generateLabels: ch => Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l => ({ ...l, fillStyle: l.strokeStyle, lineWidth: 0 })) } },
+          tooltip: { callbacks: {
+            title: items => { const d = r.dias[items[0].dataIndex]; return `${_FDM_DOW[d.dow]}, ${String(d.dia).padStart(2,'0')}/${String(mes).padStart(2,'0')}/${ano}`; },
+            label: c => `${c.dataset.label}: ${fmtBRL(c.parsed.y)}`,
+            afterBody: items => { const d = r.dias[items[0].dataIndex]; if (d.futuro) return '';
+              const re = acumulado ? d.acum : d.fat, me = acumulado ? d.metaAcum : d.meta;
+              return me ? `Realizado: ${(re / me * 100).toFixed(1).replace('.', ',')}%` : ''; }
+          } }
+        },
+        scales: {
+          x: { ticks: { color: '#a8a29e', maxRotation: 0, autoSkip: true }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: '#a8a29e', callback: v => fmtBRLCompacto(v) }, grid: { color: '#f5f4f2' } }
+        }
+      }
+    });
+  }
+
+  // ── Tabela ──
+  const tb = document.getElementById('fdm-tbody'), tf = document.getElementById('fdm-tfoot');
+  if (!tb) return;
+  tb.innerHTML = r.dias.map(d => {
+    const cls = [d.hoje ? 'fdm-hoje' : '', d.futuro ? 'fdm-futuro' : '', !d.util ? 'fdm-folga' : ''].filter(Boolean).join(' ');
+    return `<tr class="${cls}">
+      <td class="dia">${String(d.dia).padStart(2,'0')}/${String(mes).padStart(2,'0')}<small>${_FDM_DOW[d.dow]}</small></td>
+      <td class="num">${d.futuro ? '—' : fmtBRL(d.fat)}</td>
+      <td class="num">${d.meta ? fmtBRL(d.meta) : '—'}</td>
+      <td class="num">${d.futuro ? '<span class="fdm-pct nd">—</span>' : _fdmPct(d.fat, d.meta)}</td>
+      <td class="num">${d.futuro ? '—' : fmtBRL(d.acum)}</td>
+      <td class="num">${d.metaAcum ? fmtBRL(d.metaAcum) : '—'}</td>
+      <td class="num">${d.futuro ? '<span class="fdm-pct nd">—</span>' : _fdmPct(d.acum, d.metaAcum)}</td>
+    </tr>`;
+  }).join('');
+  if (tf) tf.innerHTML = `<tr>
+      <td class="dia">Total</td>
+      <td class="num">${fmtBRL(r.totalFat)}</td>
+      <td class="num">${r.metaMes ? fmtBRL(r.metaMes) : '—'}</td>
+      <td class="num">${_fdmPct(r.totalFat, r.metaMes)}</td>
+      <td class="num">${fmtBRL(r.totalFat)}</td>
+      <td class="num">${r.metaMes ? fmtBRL(r.metaMes) : '—'}</td>
+      <td class="num">${_fdmPct(r.totalFat, r.metaMes)}</td>
+    </tr>`;
+  // Rola a tabela até o dia de hoje (mês atual)
+  const wrapT = tb.closest('.fdm-tbl-wrap'), trHoje = tb.querySelector('tr.fdm-hoje');
+  if (wrapT && trHoje) wrapT.scrollTop = Math.max(0, trHoje.offsetTop - wrapT.clientHeight / 2);
 }
 
 // ══════════════════════════════════════════════════════════
@@ -15420,6 +15877,12 @@ function populateDreYearSelects() {
     el.innerHTML = '<option value="">Selecione</option>' + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
     if (val) el.value = val; else el.value = curYear;
   }
+  const dpEl = document.getElementById('dp-ano');
+  if (dpEl) {
+    const dpVal = dpEl.value;
+    dpEl.innerHTML = sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+    dpEl.value = dpVal || curYear;
+  }
   const acEl = document.getElementById('ac-ano');
   if (acEl) {
     const acVal = acEl.value;
@@ -15658,27 +16121,13 @@ async function salvarCatsEmprestimo() {
   renderDre();
 }
 
-function renderDre() {
-  const ano = parseInt(document.getElementById('dre-ano').value);
-  const somenteClassificados = document.getElementById('dre-somente-classificados').checked;
-  const wrap = document.getElementById('dre-tabela-wrap');
-  if (!wrap) return;
-
-  if (!ano) { wrap.innerHTML = '<div class="empty-state" style="padding:32px">Selecione um ano.</div>'; return; }
-
-  if (!db.dre_grupos.length) {
-    wrap.innerHTML = `<div class="empty-state" style="padding:32px">${mensagemErroOuVazioGrupos()} ${window._dreGruposError ? '' : 'Cadastre os grupos em <b>DRE &rarr; Grupos</b> para visualizar o demonstrativo.'}</div>`;
-    return;
+// Cálculo dos valores REALIZADOS da DRE (mesma regra da tela Demonstrativo).
+// Extraído de renderDre() para ser reaproveitado pelo DRE Projetado.
+// Retorna os valores brutos (sempre positivos) por mês × grupo e por mês × categoria.
+function calcularDreBase(ano, somenteClassificados, gruposValor) {
+  if (!gruposValor) {
+    gruposValor = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0)).filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
   }
-
-  // Ordem completa da estrutura (entrada/saida/subtotal/percentual), na sequência cadastrada
-  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
-  const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
-  if (!gruposValor.length) {
-    wrap.innerHTML = '<div class="empty-state" style="padding:32px">Nenhum grupo do tipo Entrada/Saída cadastrado. Cadastre pelo menos um em <b>DRE &rarr; Grupos</b> para lançar valores.</div>';
-    return;
-  }
-
   // valoresMes[mes][grupoId] = valor bruto lançado (soma direta dos lançamentos, sempre positivo)
   const valoresMes = {};
   for (let m = 1; m <= 12; m++) { valoresMes[m] = {}; gruposValor.forEach(g => valoresMes[m][g.id] = 0); }
@@ -15866,30 +16315,14 @@ function renderDre() {
     }
   }
 
-  // Guarda para o drill-down (abrirDetalheDreGrupo), acessível após o render
-  _dreItensCache = itensMes;
-  _dreAnoCache = ano;
+  return { valoresMes, valoresCatMes, itensMes, grupoBaseId, catsEmprest, varEstGrupoId, cpvGrupoId };
+}
 
-  // Meses visíveis: respeita os checkboxes "Meses visíveis" do topo da tela.
-  // O "DRE Acumulada" agora soma só os meses atualmente visíveis (ex.: se só
-  // Jul-Dez estiverem marcados, acumula só esses; se só 1 mês estiver
-  // marcado, o acumulado é igual ao valor daquele mês).
-  const mesesVisiveis = [];
-  for (let m = 1; m <= 12; m++) {
-    const chk = document.getElementById('dre-mes-' + m);
-    if (!chk || chk.checked) mesesVisiveis.push(m);
-  }
-
-  // Colunas: meses visíveis + Acumulado
-  const COLS = [...mesesVisiveis, 'total'];
-  const valorBruto = (grupoId, col) => {
-    if (col === 'total') { let s=0; mesesVisiveis.forEach(m => s += valoresMes[m][grupoId]||0); return s; }
-    return valoresMes[col][grupoId] || 0;
-  };
-
-  // Grupo-base para os percentuais: o primeiro grupo do tipo "entrada" (ex: Receita Operacional Bruta)
+// Monta os valores de cada linha da DRE (Entradas/Saídas com sinal, Subtotais,
+// Resultados de Bloco e Percentuais) a partir de uma função valorBruto(grupoId, col).
+// Usado pela DRE realizada e pela DRE Projetada — mesma estrutura, mesmas regras.
+function dreCalcularLinhas(grupos, gruposValor, valorBruto, COLS) {
   const grupoBase = gruposValor.find(g => g.tipo === 'entrada') || gruposValor[0];
-
   // linhaCalc[grupoId][col] = valor a exibir (assinado, em R$, para entrada/saida/subtotal; percentual em %)
   const linhaCalc = {};
   grupos.forEach(g => linhaCalc[g.id] = {});
@@ -15935,6 +16368,58 @@ function renderDre() {
       }
     });
   });
+  return linhaCalc;
+}
+
+function renderDre() {
+  const ano = parseInt(document.getElementById('dre-ano').value);
+  const somenteClassificados = document.getElementById('dre-somente-classificados').checked;
+  const wrap = document.getElementById('dre-tabela-wrap');
+  if (!wrap) return;
+
+  if (!ano) { wrap.innerHTML = '<div class="empty-state" style="padding:32px">Selecione um ano.</div>'; return; }
+
+  if (!db.dre_grupos.length) {
+    wrap.innerHTML = `<div class="empty-state" style="padding:32px">${mensagemErroOuVazioGrupos()} ${window._dreGruposError ? '' : 'Cadastre os grupos em <b>DRE &rarr; Grupos</b> para visualizar o demonstrativo.'}</div>`;
+    return;
+  }
+
+  // Ordem completa da estrutura (entrada/saida/subtotal/percentual), na sequência cadastrada
+  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
+  if (!gruposValor.length) {
+    wrap.innerHTML = '<div class="empty-state" style="padding:32px">Nenhum grupo do tipo Entrada/Saída cadastrado. Cadastre pelo menos um em <b>DRE &rarr; Grupos</b> para lançar valores.</div>';
+    return;
+  }
+
+  const { valoresMes, valoresCatMes, itensMes, grupoBaseId, catsEmprest, varEstGrupoId, cpvGrupoId } =
+    calcularDreBase(ano, somenteClassificados, gruposValor);
+
+  // Guarda para o drill-down (abrirDetalheDreGrupo), acessível após o render
+  _dreItensCache = itensMes;
+  _dreAnoCache = ano;
+
+  // Meses visíveis: respeita os checkboxes "Meses visíveis" do topo da tela.
+  // O "DRE Acumulada" agora soma só os meses atualmente visíveis (ex.: se só
+  // Jul-Dez estiverem marcados, acumula só esses; se só 1 mês estiver
+  // marcado, o acumulado é igual ao valor daquele mês).
+  const mesesVisiveis = [];
+  for (let m = 1; m <= 12; m++) {
+    const chk = document.getElementById('dre-mes-' + m);
+    if (!chk || chk.checked) mesesVisiveis.push(m);
+  }
+
+  // Colunas: meses visíveis + Acumulado
+  const COLS = [...mesesVisiveis, 'total'];
+  const valorBruto = (grupoId, col) => {
+    if (col === 'total') { let s=0; mesesVisiveis.forEach(m => s += valoresMes[m][grupoId]||0); return s; }
+    return valoresMes[col][grupoId] || 0;
+  };
+
+  // Grupo-base para os percentuais: o primeiro grupo do tipo "entrada" (ex: Receita Operacional Bruta)
+  const grupoBase = gruposValor.find(g => g.tipo === 'entrada') || gruposValor[0];
+
+  const linhaCalc = dreCalcularLinhas(grupos, gruposValor, valorBruto, COLS);
 
   const mesesHeader = mesesVisiveis.map(m => `<th>${MESES_ABR[m]}</th>`).join('') + '<th class="dfc-col-total">DRE Acumulada</th>';
 
@@ -16096,6 +16581,754 @@ function renderDre() {
   const chkAcum = document.getElementById('dre-mostrar-acumulado');
   if (chkAcum && !chkAcum.checked) wrap.querySelectorAll('.dfc-col-total').forEach(el => el.remove());
   renderDreChart(grupos, gruposValor, linhaCalc, ultimoSubtotalId);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DRE PROJETADO x REALIZADO
+// A DRE Projetada segue o MESMO modelo da DRE real (mesmos grupos, mesmas
+// categorias, linhas de %, subtotais, Variação do Estoque e Ponto de
+// Equilíbrio) — os valores é que são digitados em vez de virem dos lançamentos.
+// Guardada na tabela "config" (key = dre_proj:{ano}), sem tabela nova:
+//   dreProjetado[ano][grupoId]      = valor do grupo sem categoria ("outros")
+//   dreProjetado[ano]['c:'+catId]   = valor de uma categoria
+//   dreProjetado[ano]['__varest']   = Variação do Estoque (somada ao CPV)
+//   dreProjetado[ano]['__cfg']      = { nivel:'grupo'|'categoria' } — projetar por grupo
+//                                     (sem categorias) ou detalhado por categoria
+//   cada item = { modo:'valor'|'pct', v:{1..12}, pct }  ('pct' = % da Receita)
+// O realizado vem de calcularDreBase() — a mesma conta da tela Demonstrativo.
+// ══════════════════════════════════════════════════════════════════
+let dreProjetado = {};
+let _dpRascunho = {};
+let _dpRascunhoAno = null;
+let _dpAlterado = false;
+let _dpAba = 'proj';
+let _dpCache = null;
+const DP_VAREST = '__varest';
+const DP_CFG = '__cfg';
+let _dpRealCtx = null;      // realizado do ano aberto (calculado 1x por render)
+const DP_MESES = [1,2,3,4,5,6,7,8,9,10,11,12];
+
+async function carregarDreProjetado() {
+  try {
+    const rows = await sbFetch('config', 'GET', null, '?key=like.dre_proj:*');
+    if (rows === null) return;
+    dreProjetado = {};
+    (rows || []).forEach(c => {
+      const ano = c.key.split(':')[1];
+      try { dreProjetado[ano] = JSON.parse(c.value) || {}; } catch(e) { dreProjetado[ano] = {}; }
+    });
+  } catch(e) { console.error('Erro ao carregar DRE projetado:', e); }
+}
+// Mesmo cuidado do salvarDreMetasAno: PATCH se a chave já existe, POST se não.
+async function salvarDreProjetadoAno(ano) {
+  const key = 'dre_proj:' + ano;
+  const value = JSON.stringify(dreProjetado[ano] || {});
+  const existentes = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(key)}&select=id`);
+  if (existentes === null) return false;
+  if (existentes.length) {
+    const ok = await sbFetch('config', 'PATCH', { value }, `?key=eq.${encodeURIComponent(key)}`);
+    return !!ok;
+  }
+  const criado = await sbFetch('config', 'POST', { id: uid(), key, value });
+  return !!criado;
+}
+
+// ── Preferências de tela ──
+function _dpPref(k, def) { try { const v = localStorage.getItem('477_dp_' + k); return v == null ? def : v; } catch(e) { return def; } }
+function _dpSetPref(k, v) { try { localStorage.setItem('477_dp_' + k, v); } catch(e) {} }
+function dpSetVisao(v) { _dpSetPref('visao', v); renderDreProjetado(); }
+function dpSetModoTela(v) { _dpSetPref('modo', v); renderDreProjetado(); }
+function dpSetCats(v) { _dpSetPref('cats', v ? '1' : '0'); renderDreProjetado(); }
+function dpSetAba(a) { _dpAba = a; renderDreProjetado(); }
+function dpMesesTodos(m) { DP_MESES.forEach(i => { const el = document.getElementById('dp-vm-' + i); if (el) el.checked = m; }); renderDreProjetado(); }
+function _dpMostrarCats() { return _dpPref('cats', '1') === '1'; }
+function _dpEditando() { return _dpPref('modo', 'editar') === 'editar'; }
+function _dpComReal() { return _dpPref('real', '0') === '1'; }
+function dpSetComReal(v) { _dpSetPref('real', v ? '1' : '0'); renderDreProjetado(); }
+// Nível da projeção do ano aberto: 'grupo' (sem categorias) ou 'categoria'
+function _dpNivel() {
+  const c = _dpRascunho[DP_CFG];
+  if (c && c.nivel) return c.nivel;
+  return Object.keys(_dpRascunho).some(k => k.startsWith('c:')) ? 'categoria' : 'grupo';
+}
+function dpSetNivel(nivel) {
+  if (nivel === _dpNivel()) return;
+  const est = _dpEstrutura();
+  if (nivel === 'grupo') {
+    const temCats = Object.keys(_dpRascunho).some(k => k.startsWith('c:'));
+    if (temCats && !confirm('Projetar por grupo (sem categorias)?\n\nOs valores das categorias serão somados na linha de cada grupo.')) { renderDreProjetado(); return; }
+    est.gruposValor.forEach(g => {
+      const cats = est.catsDe[g.id] || [];
+      if (!cats.some(c => _dpRascunho['c:' + c.id])) return;
+      const novo = { modo: 'valor', v: {} };
+      DP_MESES.forEach(m => {
+        const v = _dpOwn(g.id, m, est) + cats.reduce((s, c) => s + _dpOwn('c:' + c.id, m, est), 0);
+        if (Math.abs(v) >= 0.005) novo.v[m] = Math.round(v * 100) / 100;
+      });
+      _dpRascunho[g.id] = novo;
+    });
+    Object.keys(_dpRascunho).filter(k => k.startsWith('c:')).forEach(k => delete _dpRascunho[k]);
+  }
+  // grupo → categoria: o valor do grupo continua, agora na linha "(Outros / sem categoria)"
+  _dpRascunho[DP_CFG] = { nivel };
+  _dpMarcarAlterado();
+  renderDreProjetado();
+}
+
+function _dpClone(o) { return JSON.parse(JSON.stringify(o || {})); }
+function _dpAno() { return parseInt((document.getElementById('dp-ano') || {}).value) || new Date().getFullYear(); }
+function _dpEstrutura() {
+  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
+  const base = gruposValor.find(g => g.tipo === 'entrada') || gruposValor[0] || null;
+  const subt = grupos.filter(g => g.tipo === 'subtotal');
+  const catsDe = {}, catGrupo = {};
+  gruposValor.forEach(g => { catsDe[g.id] = db.dfc_cats.filter(c => c.grupo === g.id); catsDe[g.id].forEach(c => catGrupo[c.id] = g.id); });
+  const varEstId = getGrupoVarEstoqueId(), cpvId = getGrupoCpvId();
+  return { grupos, gruposValor, baseId: base ? base.id : null, varEstId, cpvId, nivel: _dpNivel(),
+           varNoCpv: !!(varEstId && cpvId), catsDe, catGrupo,
+           ultimoSubtotalId: subt.length ? subt[subt.length - 1].id : null };
+}
+function _dpGarantirRascunho() {
+  const ano = _dpAno();
+  if (_dpRascunhoAno !== ano) {
+    _dpRascunho = _dpClone(dreProjetado[ano]);
+    _dpRascunhoAno = ano;
+    _dpAlterado = false;
+  }
+}
+function _dpMarcarAlterado(v = true) {
+  _dpAlterado = v;
+  const el = document.getElementById('dp-aviso-rascunho');
+  if (el) el.style.display = v ? '' : 'none';
+}
+
+// ── Valores projetados (sempre BRUTOS / positivos, como na DRE real) ──
+function _dpGrupoDaChave(key, est) { return key.startsWith('c:') ? est.catGrupo[key.slice(2)] : key; }
+// Linhas ligadas à Receita-base não podem ser "% da Receita" (seria circular)
+function _dpPodePct(key, est) { return key !== DP_VAREST && _dpGrupoDaChave(key, est) !== est.baseId; }
+function _dpReceitaBase(m, est) {
+  if (!est.baseId) return 0;
+  let s = _dpValorBruto(est.baseId, m);
+  if (est.nivel === 'categoria') (est.catsDe[est.baseId] || []).forEach(c => s += _dpValorBruto('c:' + c.id, m));
+  return s;
+}
+function _dpValorBruto(key, m) { const r = _dpRascunho[key]; return r ? (parseFloat((r.v || {})[m]) || 0) : 0; }
+function _dpOwn(key, m, est) {
+  const r = _dpRascunho[key];
+  if (!r) return 0;
+  if (r.modo === 'pct' && _dpPodePct(key, est)) return (parseFloat(r.pct) || 0) / 100 * _dpReceitaBase(m, est);
+  return parseFloat((r.v || {})[m]) || 0;
+}
+function _dpVarEst(m) { return _dpValorBruto(DP_VAREST, m); }
+function _dpGrupoBruto(gid, m, est) {
+  if (gid === est.varEstId) return est.varNoCpv ? 0 : _dpVarEst(m);
+  let s = _dpOwn(gid, m, est);
+  if (est.nivel === 'categoria') (est.catsDe[gid] || []).forEach(c => s += _dpOwn('c:' + c.id, m, est));
+  if (gid === est.cpvId && est.varNoCpv) s += _dpVarEst(m);
+  return s;
+}
+// Ponto de Equilíbrio (R$) = Custos Fixos × Receita ÷ Margem de Contribuição (mesma regra da DRE)
+function _dpPE(linhas, bruto, col, est) {
+  const mcId = getSubtotalMargemId();
+  if (!mcId || !linhas[mcId]) return null;
+  const mc = linhas[mcId][col] || 0, rec = bruto(est.baseId, col);
+  let cf = 0;
+  est.gruposValor.forEach(g => { if (g.tipo === 'saida' && getGrupoClasse(g.id) === 'fixo') cf += bruto(g.id, col); });
+  if (cf <= 0 || mc <= 0 || rec <= 0) return null;
+  return cf * rec / mc;
+}
+
+// ── Abertura / troca de ano ──
+function dpAbrir() {
+  populateDreYearSelects();
+  const anoEl = document.getElementById('dp-ano');
+  if (anoEl && !anoEl.value) anoEl.value = new Date().getFullYear();
+  const mesEl = document.getElementById('dp-mes');
+  if (mesEl && !mesEl.dataset.init) { mesEl.value = String(new Date().getMonth() + 1); mesEl.dataset.init = '1'; }
+  if (!_dpAlterado) _dpRascunhoAno = null;
+  renderDreProjetado();
+}
+function dpTrocarAno() {
+  if (_dpAlterado && !confirm('A projeção do ano anterior tem alterações não salvas. Descartar e trocar de ano?')) {
+    document.getElementById('dp-ano').value = _dpRascunhoAno;
+    return;
+  }
+  _dpRascunhoAno = null;
+  renderDreProjetado();
+}
+
+// ── Formatação ──
+function _dpFmtVar(v, temBase) {
+  if (!temBase || v == null || !isFinite(v)) return '<span class="dp-var nd">—</span>';
+  if (Math.abs(v) < 0.05) return '<span class="dp-var nd">0,0%</span>';
+  return `<span class="dp-var ${v > 0 ? 'pos' : 'neg'}">${v > 0 ? '▲ +' : '▼ −'}${Math.abs(v).toFixed(1).replace('.', ',')}%</span>`;
+}
+function _dpFmtVarR(v) {
+  if (Math.abs(v) < 0.005) return '<span class="dfc-val-zero">—</span>';
+  return `<span class="${v > 0 ? 'dfc-val-pos' : 'dfc-val-neg'}">${v > 0 ? '+ ' : '− '}${fmtBRL(Math.abs(v))}</span>`;
+}
+function _dpFmtPP(v) {
+  if (Math.abs(v) < 0.05) return '<span class="dp-var nd">0,0 p.p.</span>';
+  return `<span class="dp-var ${v > 0 ? 'pos' : 'neg'}">${v > 0 ? '▲ +' : '▼ −'}${Math.abs(v).toFixed(1).replace('.', ',')} p.p.</span>`;
+}
+function _dpAV(v, rec) { return rec ? (v / rec * 100).toFixed(1).replace('.', ',') + '%' : '—'; }
+function _dpFmtVarEst(v) {
+  if (Math.abs(v) < 0.005) return '<span class="dfc-val-zero">—</span>';
+  return (v > 0 ? '+ ' : '− ') + fmtBRL(Math.abs(v));
+}
+function _dpToggleCats(gid, el) {
+  const rows = document.querySelectorAll('tr[data-dpcat="' + gid + '"]');
+  if (!rows.length) return;
+  const oculto = rows[0].style.display === 'none';
+  rows.forEach(r => { r.style.display = oculto ? '' : 'none'; });
+  if (el) el.textContent = oculto ? '▾' : '▸';
+}
+
+// ══ RENDER PRINCIPAL ══
+function renderDreProjetado() {
+  if (!document.getElementById('dp-proj-wrap')) return;
+  _dpGarantirRascunho();
+  _dpMarcarAlterado(_dpAlterado);
+
+  ['proj','comp'].forEach(a => {
+    document.getElementById('dp-aba-' + a).style.display = _dpAba === a ? '' : 'none';
+    document.getElementById('dp-tab-' + a).classList.toggle('active', _dpAba === a);
+  });
+  const editando = _dpEditando();
+  document.querySelectorAll('#dp-modo-tela button').forEach(b => b.classList.toggle('on', b.dataset.v === (editando ? 'editar' : 'ver')));
+  document.querySelectorAll('#dp-cats-seg button, #dp-cats-seg2 button').forEach(b => b.classList.toggle('ativo', b.dataset.v === (_dpMostrarCats() ? '1' : '0')));
+  const porGrupo = _dpNivel() === 'grupo';
+  document.querySelectorAll('#dp-nivel-seg button').forEach(b => b.classList.toggle('ativo', b.dataset.v === (porGrupo ? 'grupo' : 'categoria')));
+  document.querySelectorAll('#dp-real-seg button').forEach(b => b.classList.toggle('ativo', b.dataset.v === (_dpComReal() ? '1' : '0')));
+  ['dp-cats-seg', 'dp-cats-rot', 'dp-cats-seg2', 'dp-cats-rot2'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = porGrupo ? 'none' : ''; });
+  document.getElementById('dp-ferramentas').style.display = editando ? '' : 'none';
+
+  const msgVazio = !db.dre_grupos.length
+    ? 'Cadastre os grupos em <b>DRE &rarr; Grupos</b> para usar o DRE Projetado.'
+    : (!db.dre_grupos.some(g => g.tipo === 'entrada' || g.tipo === 'saida') ? 'Nenhum grupo do tipo Entrada/Saída cadastrado em <b>DRE &rarr; Grupos</b>.' : '');
+  if (msgVazio) {
+    document.getElementById('dp-proj-wrap').innerHTML = document.getElementById('dp-tabela-wrap').innerHTML = `<div class="empty-state" style="padding:32px">${msgVazio}</div>`;
+    return;
+  }
+  if (_dpAba === 'proj') _dpRenderProjetada();
+  else _dpRenderComparativo();
+}
+
+// ══ ABA 1 — DRE PROJETADA (igual ao modelo da DRE real) ══
+function _dpMesesVisiveis() {
+  const out = DP_MESES.filter(m => { const el = document.getElementById('dp-vm-' + m); return !el || el.checked; });
+  return out;
+}
+function _dpMesFuturo(ano, m) {
+  const h = new Date();
+  return ano > h.getFullYear() || (ano === h.getFullYear() && m > h.getMonth() + 1);
+}
+// Realizado do ano (mesma conta da DRE real) — calculado uma vez por render
+function _dpCalcReal(est) {
+  const ano = _dpAno();
+  const somenteEl = document.getElementById('dre-somente-classificados');
+  const base = calcularDreBase(ano, !!(somenteEl && somenteEl.checked), est.gruposValor);
+  return { ano, base, varAno: dreVarEstoque[ano] || {} };
+}
+function _dpCtx() {
+  const est = _dpEstrutura();
+  const mesesVis = _dpMesesVisiveis();
+  const ano = _dpAno();
+  // 'total' = meses visíveis; 'cmp' = meses visíveis já realizados (base da variação do acumulado)
+  const mesesCmp = mesesVis.filter(m => !_dpMesFuturo(ano, m));
+  const COLS = [...mesesVis, 'total', 'cmp'];
+  const soma = (fn, col) => col === 'total' ? mesesVis.reduce((s, m) => s + fn(m), 0)
+                          : col === 'cmp' ? mesesCmp.reduce((s, m) => s + fn(m), 0) : fn(col);
+  const bruto = (gid, col) => soma(m => _dpGrupoBruto(gid, m, est), col);
+  const linhas = dreCalcularLinhas(est.grupos, est.gruposValor, bruto, COLS);
+  const ctx = { est, ano, mesesVis, mesesCmp, COLS, soma, bruto, linhas, real: null };
+  if (_dpComReal() && _dpRealCtx) {
+    const R = _dpRealCtx.base;
+    const somaR = (fn, col) => (col === 'total' || col === 'cmp') ? mesesCmp.reduce((s, m) => s + fn(m), 0) : (_dpMesFuturo(ano, col) ? 0 : fn(col));
+    const brutoR = (gid, col) => somaR(m => R.valoresMes[m][gid] || 0, col);
+    ctx.real = { somaR, brutoR, linhas: dreCalcularLinhas(est.grupos, est.gruposValor, brutoR, COLS), R, varAno: _dpRealCtx.varAno };
+  }
+  return ctx;
+}
+// Valor de uma linha (com sinal, como aparece na DRE) — lado 'P' projetado ou 'R' realizado
+function _dpValLinha(lado, tipo, id, gid, col, ctx) {
+  const est = ctx.est;
+  if (lado === 'P') {
+    if (tipo === 'g' || tipo === 'p') return ctx.linhas[id][col] || 0;
+    if (tipo === 'o') {
+      const g = db.dre_grupos.find(x => x.id === gid) || {};
+      const sinal = g.tipo === 'entrada' ? 1 : -1;
+      if (id.startsWith('c:')) return sinal * ctx.soma(m => _dpOwn(id, m, est), col);
+      // linha do grupo = grupo inteiro (o CPV já inclui a Variação do Estoque, como na DRE real);
+      // "(Outros)" = grupo − categorias
+      const cats = est.nivel === 'grupo' ? [] : (est.catsDe[gid] || []);
+      return (ctx.linhas[gid][col] || 0) - sinal * cats.reduce((s, c) => s + ctx.soma(m => _dpOwn('c:' + c.id, m, est), col), 0);
+    }
+    if (tipo === 'v') return ctx.soma(m => _dpVarEst(m), col);
+    if (tipo === 'pe') return _dpPE(ctx.linhas, ctx.bruto, col, est);
+  } else {
+    const r = ctx.real;
+    if (tipo === 'g' || tipo === 'p') return r.linhas[id][col] || 0;
+    if (tipo === 'o') {
+      const g = db.dre_grupos.find(x => x.id === gid) || {};
+      const sinal = g.tipo === 'entrada' ? 1 : -1;
+      if (id.startsWith('c:')) return sinal * r.somaR(m => r.R.valoresCatMes[m][id.slice(2)] || 0, col);
+      // linha do grupo (projeção por grupo) = grupo inteiro; "(Outros)" = grupo − categorias
+      if (est.nivel === 'grupo' || !(est.catsDe[gid] || []).length) return r.linhas[gid][col] || 0;
+      return (r.linhas[gid][col] || 0) - sinal * (est.catsDe[gid] || []).reduce((s, c) => s + r.somaR(m => r.R.valoresCatMes[m][c.id] || 0, col), 0);
+    }
+    if (tipo === 'v') return r.somaR(m => parseFloat(r.varAno[m]) || 0, col);
+    if (tipo === 'pe') return _dpPE(r.linhas, r.brutoR, col, est);
+  }
+  return 0;
+}
+function _dpFmtTipo(tipo, v) {
+  if (tipo === 'p') return fmtDrePercent(v || 0);
+  if (tipo === 'v') return _dpFmtVarEst(v || 0);
+  if (tipo === 'pe') return v == null ? '<span class="dfc-val-zero">—</span>' : fmtBRL(v);
+  return fmtDreVal(v || 0);
+}
+// Célula calculada: k = "lado|tipo|id|gid|col" (lado P = projetado, R = realizado, X = variação)
+function _dpCelula(k, ctx) {
+  const [lado, tipo, id, gid, colTxt] = k.split('|');
+  const col = (colTxt === 'total' || colTxt === 'cmp') ? colTxt : parseInt(colTxt);
+  if (lado === 'P') return _dpFmtTipo(tipo, _dpValLinha('P', tipo, id, gid, col, ctx));
+  if (!ctx.real) return '';
+  const futuro = typeof col === 'number' && _dpMesFuturo(ctx.ano, col);
+  if (lado === 'R') return futuro ? '<span class="dfc-val-zero">—</span>' : _dpFmtTipo(tipo, _dpValLinha('R', tipo, id, gid, col, ctx));
+  // Variação (efeito no resultado). No acumulado compara só os meses já realizados.
+  if (futuro || (col === 'total' && !ctx.mesesCmp.length)) return '<span class="dp-var nd">—</span>';
+  const colP = col === 'total' ? 'cmp' : col;
+  const p = _dpValLinha('P', tipo, id, gid, colP, ctx), r = _dpValLinha('R', tipo, id, gid, col, ctx);
+  if (tipo === 'p') return _dpFmtPP(r - p);
+  if (tipo === 'pe') return (p == null || r == null) ? '<span class="dp-var nd">—</span>' : _dpFmtVar((p - r) / p * 100, true);
+  if (tipo === 'v') return _dpFmtVar(Math.abs(p) >= 0.005 ? -(r - p) / Math.abs(p) * 100 : null, true);
+  return _dpFmtVar(Math.abs(p) >= 0.005 ? (r - p) / Math.abs(p) * 100 : null, true);
+}
+function _dpRecalc() {
+  const ctx = _dpCtx();
+  document.querySelectorAll('#dp-proj-wrap [data-k]').forEach(el => {
+    if (el.dataset.k[0] !== 'R') el.innerHTML = _dpCelula(el.dataset.k, ctx);
+  });
+}
+function _dpMontarTabelaProj(editando) {
+  const ctx = _dpCtx();
+  const { est, mesesVis } = ctx;
+  const comReal = !!ctx.real;
+  const porGrupo = est.nivel === 'grupo';
+  const mostrarCats = _dpMostrarCats();
+  const sp = (k) => `<span data-k="${k}">${_dpCelula(k, ctx)}</span>`;
+  // Células de uma coluna (mês ou acumulado): Projetado [+ Realizado + Var.]
+  const cels = (tipo, id, gid, col, projHtml) => {
+    const tot = col === 'total' ? ' dfc-col-total' : '';
+    const p = projHtml != null ? projHtml : `<td class="dp-c-p${tot}">${sp(`P|${tipo}|${id}|${gid}|${col}`)}</td>`;
+    if (!comReal) return p;
+    return p + `<td class="dp-c-r${tot}">${sp(`R|${tipo}|${id}|${gid}|${col}`)}</td><td class="dp-c-x${tot}">${sp(`X|${tipo}|${id}|${gid}|${col}`)}</td>`;
+  };
+  const linhaCalc = (cls, nome, tipo, id, trAttr = '') =>
+    `<tr class="${cls}"${trAttr}><td>${nome}</td>${mesesVis.map(m => cels(tipo, id, '', m)).join('')}${cels(tipo, id, '', 'total')}</tr>`;
+
+  // Linha digitável (grupo na projeção por grupo, categoria ou "outros")
+  const linhaInput = (key, gid, nomeHtml, trAttr) => {
+    const r = _dpRascunho[key] || {};
+    const podePct = _dpPodePct(key, est);
+    const emPct = podePct && r.modo === 'pct';
+    const ferramentas = !editando ? '' : `<span class="dp-rt">
+        ${podePct ? `<select class="dp-modo" onchange="dpSetModo('${key}', this.value)" title="Projetar em R$ ou em % da Receita"><option value="valor"${emPct ? '' : ' selected'}>R$</option><option value="pct"${emPct ? ' selected' : ''}>% Rec.</option></select>` : ''}
+        ${emPct ? `<input class="dp-in dp-pct" type="text" inputmode="decimal" value="${r.pct != null ? String(r.pct).replace('.', ',') : ''}" placeholder="0,0" onfocus="this.select()" onchange="dpSetPct('${key}', this.value)" title="% sobre a Receita projetada de cada mês" />%`
+                : `<button class="dp-acao" title="Repetir o valor de janeiro em todos os meses" onclick="dpRepetir('${key}')">⇉</button>`}
+      </span>`;
+    const cells = mesesVis.map(m => cels('o', key, gid, m, (editando && !emPct)
+      ? `<td class="dp-td-in dp-c-p"><input class="dp-in" type="text" inputmode="decimal" value="${fmtContabil((r.v || {})[m])}" placeholder="0,00" onfocus="this.select()" onchange="dpSetValor('${key}', ${m}, this)" /></td>`
+      : null)).join('');
+    return `<tr${trAttr}><td><div class="dp-nc"><span>${nomeHtml}</span>${ferramentas}</div></td>${cells}${cels('o', key, gid, 'total')}</tr>`;
+  };
+
+  const linhas = est.grupos.map(g => {
+    if (g.tipo === 'percentual') return linhaCalc('dre-row-percent', g.nome, 'p', g.id);
+    if (g.tipo === 'subtotal' || g.tipo === 'parcial') return linhaCalc(g.id === est.ultimoSubtotalId ? 'dre-row-final' : 'dre-row-subtotal', g.nome, 'g', g.id);
+    // Variação do Estoque: digitada (+ ou −) e somada ao CPV, igual à DRE real
+    if (g.id === est.varEstId) {
+      const vr = (_dpRascunho[DP_VAREST] || {}).v || {};
+      const cells = mesesVis.map(m => cels('v', '', '', m, editando
+        ? `<td class="dp-td-in dp-c-p"><input class="dp-in" type="text" inputmode="decimal" value="${fmtContabil(vr[m])}" placeholder="0,00" onfocus="this.select()" onchange="dpSetVar(${m}, this)" title="Variação de estoque projetada (+ soma ao CPV, − reduz o CPV)" style="color:${(parseFloat(vr[m]) || 0) < 0 ? '#dc2626' : '#1f2937'}" /></td>`
+        : null)).join('');
+      return `<tr class="dfc-row-sub"><td>${g.nome}</td>${cells}${cels('v', '', '', 'total')}</tr>`;
+    }
+    const cats = est.catsDe[g.id] || [];
+    // Projeção por GRUPO (sem categorias): a própria linha do grupo é digitada
+    if (porGrupo || !cats.length) return linhaInput(g.id, g.id, g.nome, ' class="dfc-row-sub"');
+    // Projeção por CATEGORIA: a linha do grupo é a soma; as categorias são digitadas
+    const seta = `<span class="dre-cat-toggle" onclick="_dpToggleCats('${g.id}', this)" title="Mostrar/ocultar categorias" style="cursor:pointer;display:inline-block;width:13px;color:#a8a29e;user-select:none;">${mostrarCats ? '▾' : '▸'}</span>`;
+    const linhaGrupo = linhaCalc('dfc-row-sub', seta + g.nome, 'g', g.id);
+    const attrCat = ` class="dre-row-cat dp-row-cat" data-dpcat="${g.id}"${mostrarCats ? '' : ' style="display:none"'}`;
+    const linhasCats = cats.map(c => linhaInput('c:' + c.id, g.id, `↳ ${c.nome}`, attrCat)).join('');
+    const temOutros = DP_MESES.some(m => Math.abs(_dpOwn(g.id, m, est)) >= 0.005);
+    const linhaOutros = (editando || temOutros || comReal) ? linhaInput(g.id, g.id, '<i>↳ (Outros / sem categoria)</i>', attrCat) : '';
+    return linhaGrupo + linhasCats + linhaOutros;
+  }).join('');
+
+  const peRow = linhaCalc('dre-row-pe', 'Ponto de Equilíbrio (R$)', 'pe', '');
+  const titulo = `DRE Projetada ${ctx.ano}`;
+  let thead;
+  if (comReal) {
+    const sub = '<th class="dp-c-p">Projetado</th><th class="dp-c-r">Realizado</th><th class="dp-c-x" title="Realizado − Projetado pelo efeito no resultado">Var.</th>';
+    thead = `<tr><th rowspan="2" style="vertical-align:bottom">${titulo}</th>${mesesVis.map(m => `<th colspan="3" class="dp-grp dp-c-p">${MESES_ABR[m]}</th>`).join('')}<th colspan="3" class="dp-grp dp-c-p dfc-col-total" title="A Var. do acumulado compara só os meses já realizados">DRE Acumulada</th></tr>
+      <tr>${mesesVis.map(() => sub).join('')}${sub}</tr>`;
+  } else {
+    thead = `<tr><th>${titulo}</th>${mesesVis.map(m => `<th>${MESES_ABR[m]}</th>`).join('')}<th class="dfc-col-total">DRE Acumulada</th></tr>`;
+  }
+  return `<table class="dfc-table dp-proj${editando ? ' dp-proj-edit' : ''}${comReal ? ' dp-proj-real' : ''}">
+    <thead>${thead}</thead>
+    <tbody>${linhas}${peRow}</tbody>
+  </table>`;
+}
+function _dpRenderProjetada() {
+  const editando = _dpEditando();
+  const ano = _dpAno();
+  const selC = document.getElementById('dp-copia-ano');
+  if (selC) {
+    const atual = selC.value;
+    const anos = [...document.getElementById('dp-ano').options].map(o => o.value);
+    selC.innerHTML = anos.map(a => `<option value="${a}">${a}</option>`).join('');
+    selC.value = atual && anos.includes(atual) ? atual : String(ano - 1);
+    if (!selC.value) selC.value = String(ano);
+  }
+  if (!_dpMesesVisiveis().length) {
+    document.getElementById('dp-proj-wrap').innerHTML = '<div class="empty-state" style="padding:32px">Marque pelo menos um mês em <b>Meses visíveis</b>.</div>';
+    return;
+  }
+  _dpRealCtx = _dpComReal() ? _dpCalcReal(_dpEstrutura()) : null;
+  document.getElementById('dp-proj-wrap').innerHTML = _dpMontarTabelaProj(editando);
+}
+
+// ── Edição ──
+function _dpItem(key) {
+  if (!_dpRascunho[key]) _dpRascunho[key] = { modo: 'valor', v: {} };
+  if (!_dpRascunho[key].v) _dpRascunho[key].v = {};
+  return _dpRascunho[key];
+}
+function dpSetValor(key, m, input) {
+  const v = parseContabil(input.value);
+  const r = _dpItem(key);
+  if (v) r.v[m] = v; else delete r.v[m];
+  input.value = fmtContabil(v);
+  _dpMarcarAlterado();
+  _dpRecalc();
+}
+function dpSetVar(m, input) {
+  const v = parseContabil(input.value);
+  const r = _dpItem(DP_VAREST);
+  if (v) r.v[m] = v; else delete r.v[m];
+  input.value = fmtContabil(v);
+  input.style.color = v < 0 ? '#dc2626' : '#1f2937';
+  _dpMarcarAlterado();
+  _dpRecalc();
+}
+function dpSetPct(key, txt) { _dpItem(key).pct = parseContabil(txt); _dpMarcarAlterado(); _dpRecalc(); }
+function dpSetModo(key, modo) { _dpItem(key).modo = modo; _dpMarcarAlterado(); _dpRenderProjetada(); }
+function dpRepetir(key) {
+  const r = _dpItem(key);
+  const v1 = parseFloat(r.v[1]) || 0;
+  if (!v1) { alert('Preencha primeiro o valor de janeiro desta linha.'); return; }
+  DP_MESES.forEach(m => r.v[m] = v1);
+  _dpMarcarAlterado();
+  _dpRenderProjetada();
+}
+function dpLimpar() {
+  if (!confirm(`Apagar todos os valores da projeção de ${_dpAno()}? (só vale depois de Salvar)`)) return;
+  _dpRascunho = {};
+  _dpMarcarAlterado();
+  _dpRenderProjetada();
+}
+// Copia a DRE realizada de um ano (grupos, categorias e Variação do Estoque),
+// com reajuste opcional. Linhas em "% da Receita" continuam como estão.
+function dpPreencherDoRealizado() {
+  const anoOrig = parseInt(document.getElementById('dp-copia-ano').value);
+  const reaj = parseContabil(document.getElementById('dp-copia-reaj').value) || 0;
+  if (!anoOrig) return;
+  const est = _dpEstrutura();
+  if (!confirm(`Preencher a projeção de ${_dpAno()} com a DRE realizada de ${anoOrig}${reaj ? ` reajustada em ${String(reaj).replace('.', ',')}%` : ''}?\n\nOs valores em R$ serão substituídos; as linhas em % da Receita continuam como estão.`)) return;
+  const somenteEl = document.getElementById('dre-somente-classificados');
+  const real = calcularDreBase(anoOrig, !!(somenteEl && somenteEl.checked), est.gruposValor);
+  const varAno = dreVarEstoque[anoOrig] || {};
+  const f = 1 + reaj / 100;
+  const arred = v => Math.round(v * f * 100) / 100;
+  const emPct = key => { const r = _dpRascunho[key]; return r && r.modo === 'pct' && _dpPodePct(key, est); };
+  const gravar = (key, fn) => {
+    if (emPct(key)) return;
+    const novo = { modo: 'valor', v: {} };
+    DP_MESES.forEach(m => { const v = arred(fn(m)); if (Math.abs(v) >= 0.005) novo.v[m] = v; });
+    if (Object.keys(novo.v).length) _dpRascunho[key] = novo; else delete _dpRascunho[key];
+  };
+  const porGrupo = est.nivel === 'grupo';
+  est.gruposValor.forEach(g => {
+    if (g.id === est.varEstId) return;
+    const cats = porGrupo ? [] : (est.catsDe[g.id] || []);
+    cats.forEach(c => gravar('c:' + c.id, m => real.valoresCatMes[m][c.id] || 0));
+    gravar(g.id, m => {
+      let resto = (real.valoresMes[m][g.id] || 0) - cats.reduce((s, c) => s + (real.valoresCatMes[m][c.id] || 0), 0);
+      if (g.id === est.cpvId && est.varNoCpv) resto -= (parseFloat(varAno[m]) || 0);
+      return resto;
+    });
+  });
+  if (est.varEstId) gravar(DP_VAREST, m => parseFloat(varAno[m]) || 0);
+  _dpMarcarAlterado();
+  _dpRenderProjetada();
+}
+function dpReceitaDasMetas() {
+  const ano = _dpAno();
+  const est = _dpEstrutura();
+  const metasAno = dreMetas[ano] || {};
+  const r = { modo: 'valor', v: {} };
+  DP_MESES.forEach(m => { const v = parseFloat((metasAno[m] || {}).venda) || 0; if (v) r.v[m] = v; });
+  if (!Object.keys(r.v).length) { alert(`Nenhuma meta de Venda cadastrada para ${ano}. Cadastre em Dashboard → ⚙️ Definir Metas.`); return; }
+  const catsBase = (est.catsDe[est.baseId] || []).filter(c => _dpRascunho['c:' + c.id]);
+  if (catsBase.length && !confirm('A Receita projetada passará a ser a meta de Venda de cada mês, e os valores digitados nas categorias da Receita serão apagados. Continuar?')) return;
+  catsBase.forEach(c => delete _dpRascunho['c:' + c.id]);
+  _dpRascunho[est.baseId] = r;
+  _dpMarcarAlterado();
+  _dpRenderProjetada();
+}
+async function dpSalvar() {
+  const ano = _dpAno();
+  Object.keys(_dpRascunho).forEach(k => {
+    if (k === DP_CFG) return;
+    const r = _dpRascunho[k];
+    const vazio = (!r.v || !Object.keys(r.v).length) && !(r.modo === 'pct' && r.pct);
+    if (vazio) delete _dpRascunho[k];
+  });
+  const anterior = dreProjetado[ano];
+  dreProjetado[ano] = _dpClone(_dpRascunho);
+  const ok = await salvarDreProjetadoAno(ano);
+  if (!ok) {
+    dreProjetado[ano] = anterior;
+    alert('⚠️ Não foi possível confirmar a gravação da projeção no banco de dados. Verifique a conexão e tente de novo (detalhes no console, F12).');
+    return;
+  }
+  _dpMarcarAlterado(false);
+  renderDreProjetado();
+  alert('✅ DRE Projetada salva.');
+}
+
+// ══ ABA 2 — PROJETADO x REALIZADO (com variação) ══
+function _dpMesesPeriodo() {
+  const mes = parseInt((document.getElementById('dp-mes') || {}).value) || 0;
+  const acum = _dpPref('visao', 'mes') === 'acum';
+  if (!mes) return { meses: DP_MESES, mes, acum: false };
+  return { meses: acum ? DP_MESES.slice(0, mes) : [mes], mes, acum };
+}
+function _dpRenderComparativo() {
+  const wrap = document.getElementById('dp-tabela-wrap');
+  const ano = _dpAno();
+  const per = _dpMesesPeriodo();
+  document.querySelectorAll('#dp-visao button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === (per.mes ? _dpPref('visao', 'mes') : 'mes'));
+    b.disabled = !per.mes; b.style.opacity = per.mes ? '' : '.45';
+  });
+  const est = _dpEstrutura();
+  const somenteEl = document.getElementById('dre-somente-classificados');
+  const real = calcularDreBase(ano, !!(somenteEl && somenteEl.checked), est.gruposValor);
+  const varReal = dreVarEstoque[ano] || {};
+
+  const COLS = ['P', ...DP_MESES];
+  const soma = (fn, col) => col === 'P' ? per.meses.reduce((s, m) => s + fn(m), 0) : fn(col);
+  const brutoReal = (gid, col) => soma(m => real.valoresMes[m][gid] || 0, col);
+  const brutoProj = (gid, col) => soma(m => _dpGrupoBruto(gid, m, est), col);
+  const linReal = dreCalcularLinhas(est.grupos, est.gruposValor, brutoReal, COLS);
+  const linProj = dreCalcularLinhas(est.grupos, est.gruposValor, brutoProj, COLS);
+  const recR = brutoReal(est.baseId, 'P'), recP = brutoProj(est.baseId, 'P');
+  _dpCache = { ano, est, linReal, linProj };
+
+  const perTxt = !per.mes ? `Ano ${ano}` : (per.acum ? `Jan a ${mesesAbr[per.mes]}/${ano} (acumulado)` : `${meses[per.mes]} ${ano}`);
+  document.getElementById('dp-per-lbl').textContent = '— ' + perTxt;
+  const temProj = est.gruposValor.some(g => brutoProj(g.id, 'P') > 0.005);
+  const varPct = (r, p) => Math.abs(p) >= 0.005 ? (r - p) / Math.abs(p) * 100 : null;
+  const nd = '<span class="dfc-val-zero">—</span>';
+
+  // ── Quadros de resumo ──
+  const kpi = (rot, vReal, vProj, varHtml, fmt) => `
+    <div class="dp-kpi"><div class="dp-kpi-rot">${rot}</div>
+      <div class="dp-kpi-val" title="Realizado">${fmt(vReal)}</div>
+      <div class="dp-kpi-sub"><span>Projetado: <b>${temProj ? fmt(vProj) : '—'}</b></span>${varHtml}</div></div>`;
+  const resR = est.ultimoSubtotalId ? linReal[est.ultimoSubtotalId].P : 0;
+  const resP = est.ultimoSubtotalId ? linProj[est.ultimoSubtotalId].P : 0;
+  const nomeRes = est.ultimoSubtotalId ? (db.dre_grupos.find(g => g.id === est.ultimoSubtotalId) || {}).nome : 'Resultado';
+  const nomeRec = (db.dre_grupos.find(g => g.id === est.baseId) || {}).nome || 'Receita';
+  const margR = recR ? resR / recR * 100 : 0, margP = recP ? resP / recP * 100 : 0;
+  const fmtPct = v => v.toFixed(1).replace('.', ',') + '%';
+  document.getElementById('dp-kpis').innerHTML =
+    kpi(nomeRec, recR, recP, _dpFmtVar(varPct(recR, recP), temProj), fmtBRL) +
+    kpi(nomeRes || 'Resultado', resR, resP, _dpFmtVar(varPct(resR, resP), temProj), fmtBRL) +
+    kpi('Margem do resultado', margR, margP, temProj && recP && recR ? _dpFmtPP(margR - margP) : '<span class="dp-var nd">—</span>', fmtPct);
+
+  // ── Linhas ──
+  // p, r = valores COM sinal (como aparecem na DRE). Variação = r − p (efeito no resultado).
+  const linhaValores = (cls, nome, p, r, trAttr = '') => `<tr class="${cls}"${trAttr}><td>${nome}</td>
+      <td>${temProj ? fmtDreVal(p) : nd}</td><td class="dp-av">${temProj ? _dpAV(p, recP) : ''}</td>
+      <td class="dp-sep">${fmtDreVal(r)}</td><td class="dp-av">${_dpAV(r, recR)}</td>
+      <td class="dp-sep">${temProj ? _dpFmtVarR(r - p) : nd}</td>
+      <td>${_dpFmtVar(varPct(r, p), temProj)}</td></tr>`;
+  const mostrarCats = _dpMostrarCats();
+  const linhas = est.grupos.map(g => {
+    if (g.tipo === 'percentual') {
+      const p = linProj[g.id].P, r = linReal[g.id].P;
+      return `<tr class="dre-row-percent"><td>${g.nome}</td>
+        <td>${temProj ? fmtDrePercent(p) : nd}</td><td></td><td class="dp-sep">${fmtDrePercent(r)}</td><td></td>
+        <td class="dp-sep"></td><td>${temProj ? _dpFmtPP(r - p) : '<span class="dp-var nd">—</span>'}</td></tr>`;
+    }
+    if (g.tipo === 'subtotal' || g.tipo === 'parcial') {
+      const cls = g.id === est.ultimoSubtotalId ? 'dre-row-final' : 'dre-row-subtotal';
+      return linhaValores(cls, g.nome, linProj[g.id].P, linReal[g.id].P);
+    }
+    if (g.id === est.varEstId) {
+      // Variação do Estoque (+ aumenta o custo): já está somada ao CPV, aqui é só informativa
+      const p = soma(m => _dpVarEst(m), 'P'), r = soma(m => parseFloat(varReal[m]) || 0, 'P');
+      const efeito = -(r - p);
+      return `<tr class="dfc-row-sub dp-row-varest"><td>${g.nome} <small>(já somada ao CPV)</small></td>
+        <td>${temProj ? _dpFmtVarEst(p) : nd}</td><td></td><td class="dp-sep">${_dpFmtVarEst(r)}</td><td></td>
+        <td class="dp-sep">${temProj ? _dpFmtVarR(efeito) : nd}</td><td>${_dpFmtVar(Math.abs(p) >= 0.005 ? efeito / Math.abs(p) * 100 : null, temProj)}</td></tr>`;
+    }
+    const sinal = g.tipo === 'entrada' ? 1 : -1;
+    const cats = est.nivel === 'grupo' ? [] : (est.catsDe[g.id] || []);
+    const seta = cats.length ? `<span class="dre-cat-toggle" onclick="_dpToggleCats('${g.id}', this)" style="cursor:pointer;display:inline-block;width:13px;color:#a8a29e;user-select:none;">${mostrarCats ? '▾' : '▸'}</span>` : '';
+    let html = linhaValores('dfc-row-sub', seta + g.nome, linProj[g.id].P, linReal[g.id].P);
+    if (cats.length) {
+      const attr = ` data-dpcat="${g.id}"${mostrarCats ? '' : ' style="display:none"'}`;
+      let somaCatR = 0;
+      cats.forEach(c => {
+        const p = sinal * soma(m => _dpOwn('c:' + c.id, m, est), 'P');
+        const r = sinal * soma(m => real.valoresCatMes[m][c.id] || 0, 'P');
+        somaCatR += r;
+        if (Math.abs(p) < 0.005 && Math.abs(r) < 0.005) return;
+        html += linhaValores('dre-row-cat dp-row-cat', `↳ ${c.nome}`, p, r, attr);
+      });
+      const pO = sinal * soma(m => _dpOwn(g.id, m, est), 'P');
+      // no realizado, o "sem categoria" do CPV inclui a variação de estoque (igual à DRE)
+      const rO = linReal[g.id].P - somaCatR;
+      if (Math.abs(pO) >= 0.005 || Math.abs(rO) >= 0.005) html += linhaValores('dre-row-cat dp-row-cat', '<i>↳ (Outros / sem categoria)</i>', pO, rO, attr);
+    }
+    return html;
+  }).join('');
+
+  // Ponto de Equilíbrio: quanto MENOR, melhor
+  const peP = _dpPE(linProj, brutoProj, 'P', est), peR = _dpPE(linReal, brutoReal, 'P', est);
+  let peVar = nd, pePct = '<span class="dp-var nd">—</span>';
+  if (temProj && peP != null && peR != null && Math.abs(peR - peP) >= 0.005) {
+    const ef = peP - peR;
+    peVar = `<span class="${ef >= 0 ? 'dfc-val-pos' : 'dfc-val-neg'}">${peR - peP >= 0 ? '+ ' : '− '}${fmtBRL(Math.abs(peR - peP))}</span>`;
+    pePct = _dpFmtVar(ef / peP * 100, true);
+  }
+  const peRow = `<tr class="dre-row-pe"><td>Ponto de Equilíbrio (R$)</td><td>${temProj && peP != null ? fmtBRL(peP) : nd}</td><td></td>
+    <td class="dp-sep">${peR != null ? fmtBRL(peR) : nd}</td><td></td><td class="dp-sep">${peVar}</td><td>${pePct}</td></tr>`;
+
+  wrap.innerHTML = (temProj ? '' : `<div class="fdm-aviso" style="margin-bottom:12px;">Ainda não há projeção para ${ano}. Abra a aba <b>📋 DRE Projetada</b> para preencher — dá para começar copiando a DRE realizada de um ano anterior com reajuste.</div>`) +
+    `<table class="dfc-table dp-table">
+      <thead>
+        <tr><th rowspan="2" style="vertical-align:bottom">DRE</th><th colspan="2" class="dp-grp">Projetado</th><th colspan="2" class="dp-grp dp-sep">Realizado</th><th colspan="2" class="dp-grp dp-sep">Variação</th></tr>
+        <tr><th>R$</th><th>AV%</th><th class="dp-sep">R$</th><th>AV%</th><th class="dp-sep">R$</th><th>%</th></tr>
+      </thead>
+      <tbody>${linhas}${peRow}</tbody>
+    </table>`;
+
+  const sel = document.getElementById('dp-graf-linha');
+  if (sel) {
+    const atual = sel.value;
+    const opcoes = est.grupos.filter(g => g.tipo !== 'percentual' && g.id !== est.varEstId);
+    sel.innerHTML = opcoes.map(g => `<option value="${g.id}">${g.nome}</option>`).join('');
+    sel.value = (atual && opcoes.some(g => g.id === atual)) ? atual : (est.baseId || '');
+  }
+  dpRenderGrafico();
+}
+
+function dpRenderGrafico() {
+  const cv = document.getElementById('chart-dre-proj');
+  if (!cv || !_dpCache || typeof Chart === 'undefined') return;
+  const { ano, linReal, linProj } = _dpCache;
+  const gid = (document.getElementById('dp-graf-linha') || {}).value;
+  if (!gid || !linReal[gid]) return;
+  const g = db.dre_grupos.find(x => x.id === gid) || {};
+  // Saídas aparecem como valor positivo (quanto foi gasto); subtotais mantêm o sinal
+  const sinal = g.tipo === 'saida' ? -1 : 1;
+  const hoje = new Date();
+  const mesFuturo = m => ano > hoje.getFullYear() || (ano === hoje.getFullYear() && m > hoje.getMonth() + 1);
+  const dReal = DP_MESES.map(m => mesFuturo(m) ? null : sinal * (linReal[gid][m] || 0));
+  const dProj = DP_MESES.map(m => sinal * (linProj[gid][m] || 0));
+  if (charts['chart-dre-proj']) charts['chart-dre-proj'].destroy();
+  charts['chart-dre-proj'] = new Chart(cv.getContext('2d'), {
+    data: { labels: mesesAbr.slice(1), datasets: [
+      { type: 'bar', label: 'Realizado', data: dReal, backgroundColor: hexToRgba('#ea580c', 0.85), borderRadius: 4, maxBarThickness: 34, order: 2 },
+      { type: 'line', label: 'Projetado', data: dProj, borderColor: '#2563eb', backgroundColor: '#2563eb', borderDash: [6, 4],
+        borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#2563eb', pointBorderColor: '#fff', pointBorderWidth: 2, tension: 0, order: 1 }
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#57534e', font: { size: 12 }, boxWidth: 14,
+          generateLabels: ch => Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l => l.datasetIndex === 1 ? { ...l, lineDash: [], fillStyle: '#2563eb', strokeStyle: '#2563eb' } : l) } },
+        tooltip: { callbacks: {
+          title: it => `${meses[it[0].dataIndex + 1]} ${ano} — ${g.nome || ''}`,
+          label: c => `${c.dataset.label}: ${c.parsed.y == null ? '—' : fmtBRL(c.parsed.y)}`,
+          afterBody: it => {
+            const m = it[0].dataIndex + 1;
+            if (dReal[m - 1] == null) return '';
+            const sR = linReal[gid][m] || 0, sP = linProj[gid][m] || 0;
+            if (Math.abs(sP) < 0.005) return '';
+            const v = (sR - sP) / Math.abs(sP) * 100;
+            return `Variação: ${v >= 0 ? '▲ +' : '▼ −'}${Math.abs(v).toFixed(1).replace('.', ',')}%`;
+          }
+        } }
+      },
+      scales: {
+        x: { ticks: { color: '#a8a29e' }, grid: { display: false } },
+        y: { ticks: { color: '#a8a29e', callback: v => fmtBRLCompacto(v) }, grid: { color: '#f5f4f2' } }
+      }
+    }
+  });
+}
+
+function imprimirDreProjetado() {
+  let tableHtml, titulo, sub = '';
+  if (_dpAba === 'proj') {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = _dpMontarTabelaProj(false);
+    tmp.querySelectorAll('.dre-cat-toggle').forEach(el => el.remove());
+    tmp.querySelectorAll('tr').forEach(tr => { if (tr.style.display === 'none') tr.remove(); });
+    tableHtml = tmp.querySelector('table').innerHTML;
+    titulo = 'DRE Projetada — ' + _dpAno();
+  } else {
+    const table = document.querySelector('#dp-tabela-wrap table');
+    if (!table) { alert('Nada para imprimir.'); return; }
+    const clone = table.cloneNode(true);
+    clone.querySelectorAll('.dre-cat-toggle').forEach(el => el.remove());
+    clone.querySelectorAll('tr').forEach(tr => { if (tr.style.display === 'none') tr.remove(); });
+    tableHtml = clone.innerHTML;
+    titulo = 'DRE Projetado x Realizado ' + (document.getElementById('dp-per-lbl').textContent || '');
+    sub = document.getElementById('dp-kpis').innerText.replace(/\n+/g, ' · ');
+  }
+  const dataHoje = new Date().toLocaleString('pt-BR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const css = `@page { size: A4 landscape; margin: 10mm; }
+    body { font-family: Arial, sans-serif; color:#1f2937; font-size:10px; }
+    h1 { font-size:14px; margin:0 0 4px; } .sub { color:#78716c; font-size:9.5px; margin-bottom:8px; }
+    table { width:100%; border-collapse:collapse; } th, td { padding:3px 4px; border-bottom:1px solid #eee; text-align:right; white-space:nowrap; font-size:8.5px; }
+    th { background:#f5f4f2; font-size:7.5px; text-transform:uppercase; } th:first-child, td:first-child { text-align:left; }
+    .dfc-row-sub td:first-child { padding-left:10px; } .dre-row-cat td { font-size:7.5px; color:#78716c; } .dre-row-cat td:first-child { padding-left:18px; }
+    .dre-row-subtotal td, .dre-row-final td { font-weight:700; border-top:1px solid #ccc; } .dre-row-subtotal td:first-child { color:#ea580c; text-transform:uppercase; }
+    .dre-row-pe td { font-weight:700; background:#fff7ed; color:#9a3412; }
+    .dre-row-percent td { color:#888; font-style:italic; font-size:7.5px; } .dfc-val-neg, .dp-var.neg { color:#b91c1c; } .dfc-val-pos, .dp-var.pos { color:#15803d; }
+    .dp-av { color:#999; } .dfc-val-zero, .dp-var.nd { color:#aaa; } .dp-sep { border-left:1px solid #ddd; } .dfc-col-total { background:#faf9f7; font-weight:700; }
+    .footer { margin-top:8px; font-size:8px; color:#999; }`;
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + titulo + '</title><style>' + css + '</style></head><body>'
+    + '<h1>' + titulo + '</h1>' + (sub ? '<div class="sub">' + sub + '</div>' : '')
+    + '<table>' + tableHtml + '</table>'
+    + '<div class="footer">' + (_dpAba === 'comp' ? 'Variação = Realizado − Projetado pelo efeito no resultado (▲ melhor, ▼ pior). ' : '') + 'Gerado em ' + dataHoje + '</div>'
+    + '<' + 'script>window.onload=function(){window.print()}<' + '/script></body></html>';
+  const win = window.open('', '_blank', 'width=1200,height=760');
+  if (!win) { alert('Permita pop-ups para este site para gerar o PDF.'); return; }
+  win.document.write(html);
+  win.document.close();
 }
 
 function dreMesesTodos(mostrar) {
